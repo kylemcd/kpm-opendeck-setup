@@ -1,0 +1,24 @@
+{
+  "Name": "Programs for OpenDeck",
+  "Description": "Open or focus applications; hold for one second and release to quit.",
+  "Author": "Kyle",
+  "Version": "1.0.0",
+  "SDKVersion": 2,
+  "Software": { "MinimumVersion": "6.5" },
+  "Nodejs": { "Version": "20" },
+  "CodePath": "plugin.cjs",
+  "Icon": "application",
+  "Category": "Programs",
+  "CategoryIcon": "application",
+  "OS": [{ "Platform": "windows", "MinimumVersion": "10" }],
+  "Actions": [{
+    "UUID": "com.kylemcd.programs.application",
+    "Name": "Open / Focus / Quit Application",
+    "Tooltip": "Tap to open or bring forward. Hold for one second and release to quit.",
+    "Icon": "application",
+    "Controllers": ["Keypad"],
+    "SupportedInMultiActions": false,
+    "DisableAutomaticStates": true,
+    "States": [{ "Image": "application", "ShowTitle": false }]
+  }]
+}

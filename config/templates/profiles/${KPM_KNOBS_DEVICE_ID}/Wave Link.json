@@ -1,0 +1,238 @@
+{
+  "infobars": [],
+  "keys": [],
+  "sliders": [
+    {
+      "action": {
+        "controllers": [
+          "Encoder"
+        ],
+        "disable_automatic_states": true,
+        "encoder": {
+          "background": "",
+          "icon": "",
+          "layout": "$Round240",
+          "stack_color": "#3ca0ff",
+          "trigger_description": {
+            "long_touch": "",
+            "push": "Toggle lights",
+            "rotate": "Adjust brightness",
+            "touch": ""
+          }
+        },
+        "icon": "plugins/com.kylemcd.masterhubknobs.sdPlugin/images/lighting.png",
+        "name": "Sim Lights Knob",
+        "plugin": "com.kylemcd.masterhubknobs.sdPlugin",
+        "property_inspector": "plugins/com.kylemcd.masterhubknobs.sdPlugin/inspector.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "plugins/com.kylemcd.masterhubknobs.sdPlugin/images/lighting.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Turn for brightness. Press to toggle the selected lights.",
+        "uuid": "com.kylemcd.masterhubknobs.lighting",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Encoder.0.0",
+      "current_state": 0,
+      "settings": {
+        "label": "Sim lights",
+        "lightingDeviceId": "${KPM_SIMKIT_DESK_LIGHT_ID}",
+        "lightingProfileId": "${KPM_SIMKIT_LIGHTING_PROFILE_ID}",
+        "stepPercent": 5
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "plugins/com.kylemcd.masterhubknobs.sdPlugin/images/lighting.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Encoder"
+        ],
+        "disable_automatic_states": true,
+        "encoder": {
+          "background": "",
+          "icon": "",
+          "layout": "layouts/now-playing.json",
+          "stack_color": "#00dc5a",
+          "trigger_description": {
+            "long_touch": "",
+            "push": "Play / pause",
+            "rotate": "Next / previous track",
+            "touch": ""
+          }
+        },
+        "icon": "plugins/com.dreadheadhippy.ampdeckplus.sdPlugin/imgs/strip-icon.png",
+        "name": "Now Playing Strip",
+        "plugin": "com.dreadheadhippy.ampdeckplus.sdPlugin",
+        "property_inspector": "plugins/com.dreadheadhippy.ampdeckplus.sdPlugin/pi-strip.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/com.dreadheadhippy.ampdeckplus.sdPlugin/imgs/strip-encoder-icon.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Shows now playing info on the touch strip with configurable dial controls",
+        "uuid": "com.dreadheadhippy.ampdeckplus.strip",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Encoder.1.0",
+      "current_state": 0,
+      "settings": {
+        "dialAction": "skip",
+        "dialPressAction": "playpause",
+        "displayMode": "track",
+        "dynamicColors": false,
+        "fontSize": "16",
+        "showStripLabel": false,
+        "textColor": "#FFFFFF"
+      },
+      "states": [
+        {
+          "alignment": "middle",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/com.dreadheadhippy.ampdeckplus.sdPlugin/imgs/strip-encoder-icon.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Encoder"
+        ],
+        "disable_automatic_states": true,
+        "encoder": {
+          "background": "",
+          "icon": "",
+          "layout": "$Round240",
+          "stack_color": "#ffd700",
+          "trigger_description": {
+            "long_touch": "",
+            "push": "Show current FFB",
+            "rotate": "Adjust FFB strength",
+            "touch": ""
+          }
+        },
+        "icon": "plugins/com.kylemcd.masterhubknobs.sdPlugin/images/ffb.png",
+        "name": "Force Feedback Knob",
+        "plugin": "com.kylemcd.masterhubknobs.sdPlugin",
+        "property_inspector": "plugins/com.kylemcd.masterhubknobs.sdPlugin/inspector.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "plugins/com.kylemcd.masterhubknobs.sdPlugin/images/ffb.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Turn for stronger/weaker FFB. Press to show the value.",
+        "uuid": "com.kylemcd.masterhubknobs.ffb",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Encoder.2.0",
+      "current_state": 0,
+      "settings": {
+        "label": "Force feedback",
+        "stepNm": 1
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "plugins/com.kylemcd.masterhubknobs.sdPlugin/images/ffb.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    }
+  ]
+}

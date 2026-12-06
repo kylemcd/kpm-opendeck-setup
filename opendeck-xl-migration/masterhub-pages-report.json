@@ -1,0 +1,843 @@
+{
+  "keypad": "${KPM_KEYPAD_DEVICE_ID}",
+  "dial": "${KPM_DIAL_DEVICE_ID}",
+  "dialProfile": "Racing Desk/Page Selector",
+  "mainPages": [
+    "Racing Desk/01 Racing",
+    "Racing Desk/04 Streaming",
+    "Racing Desk/02 Audio",
+    "Racing Desk/03 Replay",
+    "Racing Desk/05 Programs",
+    "Racing Desk/06 Tools"
+  ],
+  "pages": [
+    {
+      "profile": "Racing Desk/01 Racing",
+      "name": "Racing",
+      "main": true,
+      "hint": "Pit controls left, six chat messages right",
+      "buttons": 15
+    },
+    {
+      "profile": "Racing Desk/04 Streaming",
+      "name": "Streaming",
+      "main": true,
+      "hint": "Broadcast controls, scenes and dashboards",
+      "buttons": 15
+    },
+    {
+      "profile": "Racing Desk/02 Audio",
+      "name": "Audio",
+      "main": true,
+      "hint": "Microphone first; mute, decrease, increase in each row",
+      "buttons": 15
+    },
+    {
+      "profile": "Racing Desk/03 Replay",
+      "name": "Replay",
+      "main": true,
+      "hint": "Playback, movement pairs and camera folder",
+      "buttons": 15
+    },
+    {
+      "profile": "Racing Desk/05 Programs",
+      "name": "Programs",
+      "main": true,
+      "hint": "Racing apps, supporting tools and streaming apps",
+      "buttons": 15
+    },
+    {
+      "profile": "Racing Desk/06 Tools",
+      "name": "Tools",
+      "main": true,
+      "hint": "Window positions, workspaces, issues and lamp controls",
+      "buttons": 14
+    },
+    {
+      "profile": "Racing Desk/07 Racing extras",
+      "name": "Racing extras",
+      "main": false,
+      "parent": "Racing",
+      "buttons": 5,
+      "hint": "Fuel-target and driver-height pairs"
+    },
+    {
+      "profile": "Racing Desk/08 Cameras",
+      "name": "Cameras",
+      "main": false,
+      "parent": "Replay",
+      "buttons": 12,
+      "hint": "Camera views and car selection"
+    },
+    {
+      "profile": "Racing Desk/09 Stream levels",
+      "name": "Stream levels",
+      "main": false,
+      "parent": "Streaming",
+      "buttons": 13,
+      "hint": "Game, Chat, Music and Browser columns; up, down and mute"
+    }
+  ],
+  "copies": [
+    {
+      "sourceProfile": "Profile 1/01 Racing",
+      "sourcePosition": 1,
+      "destinationProfile": "Racing Desk/01 Racing",
+      "destinationPosition": 0
+    },
+    {
+      "sourceProfile": "Profile 1/01 Racing",
+      "sourcePosition": 8,
+      "destinationProfile": "Racing Desk/01 Racing",
+      "destinationPosition": 1
+    },
+    {
+      "sourceProfile": "Profile 1/01 Racing",
+      "sourcePosition": 2,
+      "destinationProfile": "Racing Desk/01 Racing",
+      "destinationPosition": 2
+    },
+    {
+      "sourceProfile": "Profile 1/01 Racing",
+      "sourcePosition": 3,
+      "destinationProfile": "Racing Desk/01 Racing",
+      "destinationPosition": 3
+    },
+    {
+      "sourceProfile": "Profile 1/01 Racing",
+      "sourcePosition": 4,
+      "destinationProfile": "Racing Desk/01 Racing",
+      "destinationPosition": 4
+    },
+    {
+      "sourceProfile": "Profile 1/01 Racing",
+      "sourcePosition": 16,
+      "destinationProfile": "Racing Desk/01 Racing",
+      "destinationPosition": 5
+    },
+    {
+      "sourceProfile": "Profile 1/01 Racing",
+      "sourcePosition": 17,
+      "destinationProfile": "Racing Desk/01 Racing",
+      "destinationPosition": 6
+    },
+    {
+      "sourceProfile": "Profile 1/01 Racing",
+      "sourcePosition": 10,
+      "destinationProfile": "Racing Desk/01 Racing",
+      "destinationPosition": 7
+    },
+    {
+      "sourceProfile": "Profile 1/01 Racing",
+      "sourcePosition": 11,
+      "destinationProfile": "Racing Desk/01 Racing",
+      "destinationPosition": 8
+    },
+    {
+      "sourceProfile": "Profile 1/01 Racing",
+      "sourcePosition": 12,
+      "destinationProfile": "Racing Desk/01 Racing",
+      "destinationPosition": 9
+    },
+    {
+      "sourceProfile": "Profile 1/01 Racing",
+      "sourcePosition": 9,
+      "destinationProfile": "Racing Desk/01 Racing",
+      "destinationPosition": 10
+    },
+    {
+      "sourceProfile": "Profile 1/01 Racing",
+      "sourcePosition": 0,
+      "destinationProfile": "Racing Desk/01 Racing",
+      "destinationPosition": 11
+    },
+    {
+      "sourceProfile": "Profile 1/01 Racing",
+      "sourcePosition": 18,
+      "destinationProfile": "Racing Desk/01 Racing",
+      "destinationPosition": 12
+    },
+    {
+      "sourceProfile": "Profile 1/01 Racing",
+      "sourcePosition": 24,
+      "destinationProfile": "Racing Desk/01 Racing",
+      "destinationPosition": 13
+    },
+    {
+      "sourceProfile": "Profile 1/04 Streaming",
+      "sourcePosition": 4,
+      "destinationProfile": "Racing Desk/04 Streaming",
+      "destinationPosition": 0
+    },
+    {
+      "sourceProfile": "Profile 1/04 Streaming",
+      "sourcePosition": 2,
+      "destinationProfile": "Racing Desk/04 Streaming",
+      "destinationPosition": 1
+    },
+    {
+      "sourceProfile": "Profile 1/04 Streaming",
+      "sourcePosition": 3,
+      "destinationProfile": "Racing Desk/04 Streaming",
+      "destinationPosition": 2
+    },
+    {
+      "sourceProfile": "Profile 1/04 Streaming",
+      "sourcePosition": 0,
+      "destinationProfile": "Racing Desk/04 Streaming",
+      "destinationPosition": 3
+    },
+    {
+      "sourceProfile": "Profile 1/02 Audio",
+      "sourcePosition": 3,
+      "destinationProfile": "Racing Desk/04 Streaming",
+      "destinationPosition": 4
+    },
+    {
+      "sourceProfile": "Profile 1/04 Streaming",
+      "sourcePosition": 22,
+      "destinationProfile": "Racing Desk/04 Streaming",
+      "destinationPosition": 5
+    },
+    {
+      "sourceProfile": "Profile 1/04 Streaming",
+      "sourcePosition": 13,
+      "destinationProfile": "Racing Desk/04 Streaming",
+      "destinationPosition": 6
+    },
+    {
+      "sourceProfile": "Profile 1/04 Streaming",
+      "sourcePosition": 14,
+      "destinationProfile": "Racing Desk/04 Streaming",
+      "destinationPosition": 7
+    },
+    {
+      "sourceProfile": "Profile 1/04 Streaming",
+      "sourcePosition": 30,
+      "destinationProfile": "Racing Desk/04 Streaming",
+      "destinationPosition": 8
+    },
+    {
+      "sourceProfile": "Profile 1/04 Streaming",
+      "sourcePosition": 5,
+      "destinationProfile": "Racing Desk/04 Streaming",
+      "destinationPosition": 9
+    },
+    {
+      "sourceProfile": "Profile 1/04 Streaming",
+      "sourcePosition": 29,
+      "destinationProfile": "Racing Desk/04 Streaming",
+      "destinationPosition": 10
+    },
+    {
+      "sourceProfile": "Profile 1/04 Streaming",
+      "sourcePosition": 21,
+      "destinationProfile": "Racing Desk/04 Streaming",
+      "destinationPosition": 11
+    },
+    {
+      "sourceProfile": "Profile 1/04 Streaming",
+      "sourcePosition": 1,
+      "destinationProfile": "Racing Desk/04 Streaming",
+      "destinationPosition": 12
+    },
+    {
+      "sourceProfile": "Profile 1/04 Streaming",
+      "sourcePosition": 28,
+      "destinationProfile": "Racing Desk/04 Streaming",
+      "destinationPosition": 13
+    },
+    {
+      "sourceProfile": "Profile 1/03 Replay",
+      "sourcePosition": 5,
+      "destinationProfile": "Racing Desk/03 Replay",
+      "destinationPosition": 0
+    },
+    {
+      "sourceProfile": "Profile 1/03 Replay",
+      "sourcePosition": 4,
+      "destinationProfile": "Racing Desk/03 Replay",
+      "destinationPosition": 1
+    },
+    {
+      "sourceProfile": "Profile 1/03 Replay",
+      "sourcePosition": 30,
+      "destinationProfile": "Racing Desk/03 Replay",
+      "destinationPosition": 2
+    },
+    {
+      "sourceProfile": "Profile 1/03 Replay",
+      "sourcePosition": 22,
+      "destinationProfile": "Racing Desk/03 Replay",
+      "destinationPosition": 3
+    },
+    {
+      "sourceProfile": "Profile 1/03 Replay",
+      "sourcePosition": 14,
+      "destinationProfile": "Racing Desk/03 Replay",
+      "destinationPosition": 4
+    },
+    {
+      "sourceProfile": "Profile 1/03 Replay",
+      "sourcePosition": 13,
+      "destinationProfile": "Racing Desk/03 Replay",
+      "destinationPosition": 6
+    },
+    {
+      "sourceProfile": "Profile 1/03 Replay",
+      "sourcePosition": 29,
+      "destinationProfile": "Racing Desk/03 Replay",
+      "destinationPosition": 5
+    },
+    {
+      "sourceProfile": "Profile 1/03 Replay",
+      "sourcePosition": 20,
+      "destinationProfile": "Racing Desk/03 Replay",
+      "destinationPosition": 7
+    },
+    {
+      "sourceProfile": "Profile 1/03 Replay",
+      "sourcePosition": 21,
+      "destinationProfile": "Racing Desk/03 Replay",
+      "destinationPosition": 8
+    },
+    {
+      "sourceProfile": "Profile 1/03 Replay",
+      "sourcePosition": 19,
+      "destinationProfile": "Racing Desk/03 Replay",
+      "destinationPosition": 9
+    },
+    {
+      "sourceProfile": "Profile 1/03 Replay",
+      "sourcePosition": 28,
+      "destinationProfile": "Racing Desk/03 Replay",
+      "destinationPosition": 10
+    },
+    {
+      "sourceProfile": "Profile 1/03 Replay",
+      "sourcePosition": 12,
+      "destinationProfile": "Racing Desk/03 Replay",
+      "destinationPosition": 11
+    },
+    {
+      "sourceProfile": "Profile 1/03 Replay",
+      "sourcePosition": 27,
+      "destinationProfile": "Racing Desk/03 Replay",
+      "destinationPosition": 12
+    },
+    {
+      "sourceProfile": "Profile 1/03 Replay",
+      "sourcePosition": 11,
+      "destinationProfile": "Racing Desk/03 Replay",
+      "destinationPosition": 13
+    },
+    {
+      "sourceProfile": "Profile 1/05 Programs",
+      "sourcePosition": 4,
+      "destinationProfile": "Racing Desk/05 Programs",
+      "destinationPosition": 0
+    },
+    {
+      "sourceProfile": "Profile 1/05 Programs",
+      "sourcePosition": 29,
+      "destinationProfile": "Racing Desk/05 Programs",
+      "destinationPosition": 1
+    },
+    {
+      "sourceProfile": "Profile 1/05 Programs",
+      "sourcePosition": 20,
+      "destinationProfile": "Racing Desk/05 Programs",
+      "destinationPosition": 2
+    },
+    {
+      "sourceProfile": "Profile 1/05 Programs",
+      "sourcePosition": 21,
+      "destinationProfile": "Racing Desk/05 Programs",
+      "destinationPosition": 3
+    },
+    {
+      "sourceProfile": "Profile 1/05 Programs",
+      "sourcePosition": 24,
+      "destinationProfile": "Racing Desk/05 Programs",
+      "destinationPosition": 4
+    },
+    {
+      "sourceProfile": "Profile 1/05 Programs",
+      "sourcePosition": 14,
+      "destinationProfile": "Racing Desk/05 Programs",
+      "destinationPosition": 5
+    },
+    {
+      "sourceProfile": "Profile 1/05 Programs",
+      "sourcePosition": 27,
+      "destinationProfile": "Racing Desk/05 Programs",
+      "destinationPosition": 6
+    },
+    {
+      "sourceProfile": "Profile 1/05 Programs",
+      "sourcePosition": 12,
+      "destinationProfile": "Racing Desk/05 Programs",
+      "destinationPosition": 7
+    },
+    {
+      "sourceProfile": "Profile 1/05 Programs",
+      "sourcePosition": 28,
+      "destinationProfile": "Racing Desk/05 Programs",
+      "destinationPosition": 8
+    },
+    {
+      "sourceProfile": "Profile 1/05 Programs",
+      "sourcePosition": 13,
+      "destinationProfile": "Racing Desk/05 Programs",
+      "destinationPosition": 9
+    },
+    {
+      "sourceProfile": "Profile 1/05 Programs",
+      "sourcePosition": 18,
+      "destinationProfile": "Racing Desk/05 Programs",
+      "destinationPosition": 10
+    },
+    {
+      "sourceProfile": "Profile 1/05 Programs",
+      "sourcePosition": 10,
+      "destinationProfile": "Racing Desk/05 Programs",
+      "destinationPosition": 11
+    },
+    {
+      "sourceProfile": "Profile 1/05 Programs",
+      "sourcePosition": 26,
+      "destinationProfile": "Racing Desk/05 Programs",
+      "destinationPosition": 12
+    },
+    {
+      "sourceProfile": "Profile 1/05 Programs",
+      "sourcePosition": 16,
+      "destinationProfile": "Racing Desk/05 Programs",
+      "destinationPosition": 13
+    },
+    {
+      "sourceProfile": "Profile 1/05 Programs",
+      "sourcePosition": 8,
+      "destinationProfile": "Racing Desk/05 Programs",
+      "destinationPosition": 14
+    },
+    {
+      "sourceProfile": "Profile 1/06 Utilites",
+      "sourcePosition": 30,
+      "destinationProfile": "Racing Desk/06 Tools",
+      "destinationPosition": 0
+    },
+    {
+      "sourceProfile": "Profile 1/06 Utilites",
+      "sourcePosition": 22,
+      "destinationProfile": "Racing Desk/06 Tools",
+      "destinationPosition": 1
+    },
+    {
+      "sourceProfile": "Profile 1/06 Utilites",
+      "sourcePosition": 14,
+      "destinationProfile": "Racing Desk/06 Tools",
+      "destinationPosition": 2
+    },
+    {
+      "sourceProfile": "Profile 1/06 Utilites",
+      "sourcePosition": 2,
+      "destinationProfile": "Racing Desk/06 Tools",
+      "destinationPosition": 3
+    },
+    {
+      "sourceProfile": "Profile 1/06 Utilites",
+      "sourcePosition": 13,
+      "destinationProfile": "Racing Desk/06 Tools",
+      "destinationPosition": 4
+    },
+    {
+      "sourceProfile": "Profile 1/05 Programs",
+      "sourcePosition": 30,
+      "destinationProfile": "Racing Desk/06 Tools",
+      "destinationPosition": 5
+    },
+    {
+      "sourceProfile": "Profile 1/05 Programs",
+      "sourcePosition": 22,
+      "destinationProfile": "Racing Desk/06 Tools",
+      "destinationPosition": 6
+    },
+    {
+      "sourceProfile": "Profile 1/06 Utilites",
+      "sourcePosition": 4,
+      "destinationProfile": "Racing Desk/06 Tools",
+      "destinationPosition": 7
+    },
+    {
+      "sourceProfile": "Profile 1/06 Utilites",
+      "sourcePosition": 5,
+      "destinationProfile": "Racing Desk/06 Tools",
+      "destinationPosition": 8
+    },
+    {
+      "sourceProfile": "Profile 1/01 Racing",
+      "sourcePosition": 29,
+      "destinationProfile": "Racing Desk/06 Tools",
+      "destinationPosition": 10
+    },
+    {
+      "sourceProfile": "Profile 1/06 Utilites",
+      "sourcePosition": 21,
+      "destinationProfile": "Racing Desk/06 Tools",
+      "destinationPosition": 11
+    },
+    {
+      "sourceProfile": "Profile 1/06 Utilites",
+      "sourcePosition": 16,
+      "destinationProfile": "Racing Desk/06 Tools",
+      "destinationPosition": 12
+    },
+    {
+      "sourceProfile": "Profile 1/06 Utilites",
+      "sourcePosition": 8,
+      "destinationProfile": "Racing Desk/06 Tools",
+      "destinationPosition": 13
+    },
+    {
+      "sourceProfile": "Profile 1/06 Utilites",
+      "sourcePosition": 24,
+      "destinationProfile": "Racing Desk/06 Tools",
+      "destinationPosition": 14
+    },
+    {
+      "sourceProfile": "Profile 1/06 Utilites",
+      "sourcePosition": 28,
+      "destinationProfile": "Racing Desk/07 Racing extras",
+      "destinationPosition": 0
+    },
+    {
+      "sourceProfile": "Profile 1/06 Utilites",
+      "sourcePosition": 20,
+      "destinationProfile": "Racing Desk/07 Racing extras",
+      "destinationPosition": 1
+    },
+    {
+      "sourceProfile": "Profile 1/01 Racing",
+      "sourcePosition": 26,
+      "destinationProfile": "Racing Desk/07 Racing extras",
+      "destinationPosition": 2
+    },
+    {
+      "sourceProfile": "Profile 1/01 Racing",
+      "sourcePosition": 25,
+      "destinationProfile": "Racing Desk/07 Racing extras",
+      "destinationPosition": 3
+    },
+    {
+      "sourceProfile": "Profile 1/03 Replay",
+      "sourcePosition": 25,
+      "destinationProfile": "Racing Desk/08 Cameras",
+      "destinationPosition": 0
+    },
+    {
+      "sourceProfile": "Profile 1/03 Replay",
+      "sourcePosition": 9,
+      "destinationProfile": "Racing Desk/08 Cameras",
+      "destinationPosition": 1
+    },
+    {
+      "sourceProfile": "Profile 1/03 Replay",
+      "sourcePosition": 1,
+      "destinationProfile": "Racing Desk/08 Cameras",
+      "destinationPosition": 2
+    },
+    {
+      "sourceProfile": "Profile 1/03 Replay",
+      "sourcePosition": 17,
+      "destinationProfile": "Racing Desk/08 Cameras",
+      "destinationPosition": 3
+    },
+    {
+      "sourceProfile": "Profile 1/03 Replay",
+      "sourcePosition": 16,
+      "destinationProfile": "Racing Desk/08 Cameras",
+      "destinationPosition": 5
+    },
+    {
+      "sourceProfile": "Profile 1/03 Replay",
+      "sourcePosition": 24,
+      "destinationProfile": "Racing Desk/08 Cameras",
+      "destinationPosition": 6
+    },
+    {
+      "sourceProfile": "Profile 1/03 Replay",
+      "sourcePosition": 0,
+      "destinationProfile": "Racing Desk/08 Cameras",
+      "destinationPosition": 7
+    },
+    {
+      "sourceProfile": "Profile 1/03 Replay",
+      "sourcePosition": 8,
+      "destinationProfile": "Racing Desk/08 Cameras",
+      "destinationPosition": 8
+    },
+    {
+      "sourceProfile": "Profile 1/03 Replay",
+      "sourcePosition": 26,
+      "destinationProfile": "Racing Desk/08 Cameras",
+      "destinationPosition": 10
+    },
+    {
+      "sourceProfile": "Profile 1/03 Replay",
+      "sourcePosition": 10,
+      "destinationProfile": "Racing Desk/08 Cameras",
+      "destinationPosition": 11
+    },
+    {
+      "sourceProfile": "Profile 1/03 Replay",
+      "sourcePosition": 18,
+      "destinationProfile": "Racing Desk/08 Cameras",
+      "destinationPosition": 12
+    },
+    {
+      "sourceProfile": "Profile 1/04 Streaming",
+      "sourcePosition": 11,
+      "destinationProfile": "Racing Desk/09 Stream levels",
+      "destinationPosition": 0
+    },
+    {
+      "sourceProfile": "Profile 1/04 Streaming",
+      "sourcePosition": 9,
+      "destinationProfile": "Racing Desk/09 Stream levels",
+      "destinationPosition": 1
+    },
+    {
+      "sourceProfile": "Profile 1/04 Streaming",
+      "sourcePosition": 10,
+      "destinationProfile": "Racing Desk/09 Stream levels",
+      "destinationPosition": 2
+    },
+    {
+      "sourceProfile": "Profile 1/04 Streaming",
+      "sourcePosition": 8,
+      "destinationProfile": "Racing Desk/09 Stream levels",
+      "destinationPosition": 3
+    },
+    {
+      "sourceProfile": "Profile 1/04 Streaming",
+      "sourcePosition": 19,
+      "destinationProfile": "Racing Desk/09 Stream levels",
+      "destinationPosition": 5
+    },
+    {
+      "sourceProfile": "Profile 1/04 Streaming",
+      "sourcePosition": 17,
+      "destinationProfile": "Racing Desk/09 Stream levels",
+      "destinationPosition": 6
+    },
+    {
+      "sourceProfile": "Profile 1/04 Streaming",
+      "sourcePosition": 18,
+      "destinationProfile": "Racing Desk/09 Stream levels",
+      "destinationPosition": 7
+    },
+    {
+      "sourceProfile": "Profile 1/04 Streaming",
+      "sourcePosition": 16,
+      "destinationProfile": "Racing Desk/09 Stream levels",
+      "destinationPosition": 8
+    },
+    {
+      "sourceProfile": "Profile 1/04 Streaming",
+      "sourcePosition": 27,
+      "destinationProfile": "Racing Desk/09 Stream levels",
+      "destinationPosition": 10
+    },
+    {
+      "sourceProfile": "Profile 1/04 Streaming",
+      "sourcePosition": 25,
+      "destinationProfile": "Racing Desk/09 Stream levels",
+      "destinationPosition": 11
+    },
+    {
+      "sourceProfile": "Profile 1/04 Streaming",
+      "sourcePosition": 26,
+      "destinationProfile": "Racing Desk/09 Stream levels",
+      "destinationPosition": 12
+    },
+    {
+      "sourceProfile": "Profile 1/04 Streaming",
+      "sourcePosition": 24,
+      "destinationProfile": "Racing Desk/09 Stream levels",
+      "destinationPosition": 13
+    },
+    {
+      "sourceProfile": "Profile 1/02 Audio",
+      "sourcePosition": 24,
+      "destinationProfile": "Racing Desk/02 Audio",
+      "destinationPosition": 0
+    },
+    {
+      "sourceProfile": "Profile 1/02 Audio",
+      "sourcePosition": 16,
+      "destinationProfile": "Racing Desk/02 Audio",
+      "destinationPosition": 1
+    },
+    {
+      "sourceProfile": "Profile 1/02 Audio",
+      "sourcePosition": 8,
+      "destinationProfile": "Racing Desk/02 Audio",
+      "destinationPosition": 2
+    },
+    {
+      "sourceProfile": "Profile 1/02 Audio",
+      "sourcePosition": 4,
+      "destinationProfile": "Racing Desk/02 Audio",
+      "destinationPosition": 3
+    },
+    {
+      "sourceProfile": "Profile 1/02 Audio",
+      "sourcePosition": 5,
+      "destinationProfile": "Racing Desk/02 Audio",
+      "destinationPosition": 4
+    },
+    {
+      "sourceProfile": "Profile 1/02 Audio",
+      "sourcePosition": 25,
+      "destinationProfile": "Racing Desk/02 Audio",
+      "destinationPosition": 5
+    },
+    {
+      "sourceProfile": "Profile 1/02 Audio",
+      "sourcePosition": 17,
+      "destinationProfile": "Racing Desk/02 Audio",
+      "destinationPosition": 6
+    },
+    {
+      "sourceProfile": "Profile 1/02 Audio",
+      "sourcePosition": 9,
+      "destinationProfile": "Racing Desk/02 Audio",
+      "destinationPosition": 7
+    },
+    {
+      "sourceProfile": "Profile 1/02 Audio",
+      "sourcePosition": 27,
+      "destinationProfile": "Racing Desk/02 Audio",
+      "destinationPosition": 8
+    },
+    {
+      "sourceProfile": "Profile 1/02 Audio",
+      "sourcePosition": 28,
+      "destinationProfile": "Racing Desk/02 Audio",
+      "destinationPosition": 9
+    },
+    {
+      "sourceProfile": "Profile 1/02 Audio",
+      "sourcePosition": 30,
+      "destinationProfile": "Racing Desk/02 Audio",
+      "destinationPosition": 10
+    },
+    {
+      "sourceProfile": "Profile 1/02 Audio",
+      "sourcePosition": 22,
+      "destinationProfile": "Racing Desk/02 Audio",
+      "destinationPosition": 11
+    },
+    {
+      "sourceProfile": "Profile 1/02 Audio",
+      "sourcePosition": 14,
+      "destinationProfile": "Racing Desk/02 Audio",
+      "destinationPosition": 12
+    },
+    {
+      "sourceProfile": "Profile 1/02 Audio",
+      "sourcePosition": 29,
+      "destinationProfile": "Racing Desk/02 Audio",
+      "destinationPosition": 13
+    },
+    {
+      "sourceProfile": "Profile 1/02 Audio",
+      "sourcePosition": 26,
+      "destinationProfile": "Racing Desk/02 Audio",
+      "destinationPosition": 14
+    }
+  ],
+  "omitted": [
+    "Profile 1/02 Audio:10",
+    "Profile 1/02 Audio:11",
+    "Profile 1/02 Audio:12",
+    "Profile 1/02 Audio:13",
+    "Profile 1/02 Audio:18",
+    "Profile 1/02 Audio:19",
+    "Profile 1/02 Audio:20",
+    "Profile 1/02 Audio:21",
+    "Profile 1/01 Racing:22",
+    "Profile 1/01 Racing:30",
+    "Profile 1/01 Racing:14",
+    "Profile 1/06 Utilites:19",
+    "Profile 1/06 Utilites:27",
+    "Profile 1/06 Utilites:25",
+    "Profile 1/01 Racing:5",
+    "Profile 1/01 Racing:13",
+    "Profile 1/06 Utilites:9",
+    "Profile 1/06 Utilites:17",
+    "Profile 1/01 Racing:28",
+    "Profile 1/01 Racing:19",
+    "Profile 1/01 Racing:27"
+  ],
+  "statusButtons": [
+    "514b4e16-8897-4aae-ad9f-6620eb03fec4",
+    "db870ac3-17e6-4dac-a0cc-338295a0dba1"
+  ],
+  "preservedAudioDevices": [
+    "${KPM_FADERS_DEVICE_ID}",
+    "${KPM_KNOBS_DEVICE_ID}",
+    "${KPM_ROLLERS_DEVICE_ID}"
+  ],
+  "presentationOverrides": [
+    {
+      "destinationProfile": "Racing Desk/09 Stream levels",
+      "destinationPosition": 0,
+      "actionStyle": "SliderAndLevelmeterVertical",
+      "faderPart": "first"
+    },
+    {
+      "destinationProfile": "Racing Desk/09 Stream levels",
+      "destinationPosition": 1,
+      "actionStyle": "SliderAndLevelmeterVertical",
+      "faderPart": "first"
+    },
+    {
+      "destinationProfile": "Racing Desk/09 Stream levels",
+      "destinationPosition": 2,
+      "actionStyle": "SliderAndLevelmeterVertical",
+      "faderPart": "first"
+    },
+    {
+      "destinationProfile": "Racing Desk/09 Stream levels",
+      "destinationPosition": 3,
+      "actionStyle": "SliderAndLevelmeterVertical",
+      "faderPart": "first"
+    },
+    {
+      "destinationProfile": "Racing Desk/09 Stream levels",
+      "destinationPosition": 5,
+      "actionStyle": "SliderAndLevelmeterVertical",
+      "faderPart": "second"
+    },
+    {
+      "destinationProfile": "Racing Desk/09 Stream levels",
+      "destinationPosition": 6,
+      "actionStyle": "SliderAndLevelmeterVertical",
+      "faderPart": "second"
+    },
+    {
+      "destinationProfile": "Racing Desk/09 Stream levels",
+      "destinationPosition": 7,
+      "actionStyle": "SliderAndLevelmeterVertical",
+      "faderPart": "second"
+    },
+    {
+      "destinationProfile": "Racing Desk/09 Stream levels",
+      "destinationPosition": 8,
+      "actionStyle": "SliderAndLevelmeterVertical",
+      "faderPart": "second"
+    }
+  ]
+}

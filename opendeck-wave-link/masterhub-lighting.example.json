@@ -1,0 +1,21 @@
+{
+  "port": 18883,
+  "prefix": "wavelink-masterhub",
+  "fixedLights": {
+    "${KPM_KNOBS_DEVICE_ID}/1": [
+      0,
+      220,
+      90
+    ],
+    "${KPM_KNOBS_DEVICE_ID}/2": [
+      255,
+      215,
+      0
+    ],
+    "${KPM_KNOBS_DEVICE_ID}/0": [
+      60,
+      160,
+      255
+    ]
+  }
+}

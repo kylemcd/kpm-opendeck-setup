@@ -1,0 +1,8 @@
+const {loadMachineEnvironment,expandMachineString}=require('../lib/machine-config.cjs');
+const machineEnv=loadMachineEnvironment(),machinePath=key=>expandMachineString('${'+key+'}',machineEnv);
+const fs=require('node:fs'),path=require('node:path');
+const repo=path.resolve(__dirname,'..'),source=JSON.parse(fs.readFileSync(path.join(repo,'streamerbot/actions.json'))),target=process.argv.find(arg=>arg.startsWith('--file='))?.slice(7)||path.join(machinePath('KPM_STREAMERBOT_DATA_DIR'),'actions.json');
+for(const action of source.actions)for(const sub of action.subActions||[]){if(!sub.byteCode)continue;let code=Buffer.from(sub.byteCode,'base64').toString('utf8');code=code.replace(/Environment\.GetEnvironmentVariable\("(KPM_[A-Z0-9_]+)"\)/g,(original,key)=>machineEnv[key]?JSON.stringify(expandMachineString(machineEnv[key],machineEnv)):original);sub.byteCode=Buffer.from(code).toString('base64');}
+if(!process.argv.includes('--apply')){console.log(JSON.stringify({dryRun:true,target,actions:source.actions.map(a=>a.name),instructions:'Close Streamer.bot, then rerun with --apply. Unrelated actions are preserved.'},null,2));process.exit(0);}
+const existing=JSON.parse(fs.readFileSync(target,'utf8').replace(/^\uFEFF/,'')),ids=new Set(source.actions.map(a=>a.id));existing.actions=[...existing.actions.filter(a=>!ids.has(a.id)),...source.actions];
+const backup=path.join(machinePath('KPM_BACKUP_DIR'),'streamerbot-'+new Date().toISOString().replace(/[:.]/g,'-'));fs.mkdirSync(backup,{recursive:true});fs.copyFileSync(target,path.join(backup,'actions.json'));fs.writeFileSync(target,JSON.stringify(existing,null,2));console.log(JSON.stringify({restored:ids.size,backup}));

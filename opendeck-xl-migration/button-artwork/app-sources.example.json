@@ -1,0 +1,106 @@
+[
+  {
+    "name": "Stream Deck",
+    "path": "${KPM_STREAMDECK_EXE}",
+    "source": "C:/ProgramData/Microsoft/Windows/Start Menu/Programs/Elgato/Stream Deck/Stream Deck.lnk",
+    "processPaths": [
+      "${KPM_STREAMDECK_EXE}"
+    ]
+  },
+  {
+    "name": "Streamer.bot",
+    "path": "${KPM_STREAMERBOT_EXE}",
+    "source": "${KPM_STREAMERBOT_EXE}",
+    "processPaths": [
+      "${KPM_STREAMERBOT_EXE}"
+    ]
+  },
+  {
+    "name": "Trading Paints",
+    "path": "${KPM_TRADING_PAINTS_EXE}",
+    "source": "${KPM_TRADING_PAINTS_EXE}",
+    "processPaths": [
+      "${KPM_TRADING_PAINTS_EXE}"
+    ]
+  },
+  {
+    "name": "Elgato Wave Link",
+    "path": "${KPM_WAVELINK_EXE}",
+    "source": "${KPM_WAVELINK_EXE}",
+    "appId": "${KPM_WAVELINK_APP_ID}",
+    "processPaths": []
+  },
+  {
+    "name": "Firefox",
+    "path": "${KPM_FIREFOX_EXE}",
+    "source": "${USERPROFILE}/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Firefox.lnk",
+    "processPaths": [
+      "${KPM_FIREFOX_EXE}"
+    ]
+  },
+  {
+    "name": "OBS Studio (64bit)",
+    "path": "${KPM_OBS_EXE}",
+    "source": "C:/ProgramData/Microsoft/Windows/Start Menu/Programs/OBS Studio/OBS Studio (64bit).lnk",
+    "processPaths": [
+      "${KPM_OBS_EXE}"
+    ]
+  },
+  {
+    "name": "SimHub",
+    "path": "${KPM_SIMHUB_EXE}",
+    "source": "C:/ProgramData/Microsoft/Windows/Start Menu/Programs/SimHub/SimHub.lnk",
+    "processPaths": [
+      "${KPM_SIMHUB_EXE}"
+    ]
+  },
+  {
+    "name": "SimPro Manager 3",
+    "path": "${KPM_SIMPRO_EXE}",
+    "source": "C:/ProgramData/Microsoft/Windows/Start Menu/Programs/Simagic/Simpro3/SimPro Manager 3.lnk",
+    "processPaths": [
+      "${PROGRAM_FILES_X86}/SIMAGIC/Simpro3/bin/simpro3.exe"
+    ]
+  },
+  {
+    "name": "Steam",
+    "path": "${KPM_STEAM_EXE}",
+    "source": "${USERPROFILE}/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Steam/Steam.lnk",
+    "processPaths": [
+      "${KPM_STEAM_EXE}",
+      "${PROGRAM_FILES_X86}/Steam/bin/cef/cef.win64/steamwebhelper.exe"
+    ]
+  },
+  {
+    "name": "Plexamp",
+    "path": "${KPM_PLEXAMP_EXE}",
+    "source": "${KPM_PLEXAMP_EXE}",
+    "processPaths": [
+      "${KPM_PLEXAMP_EXE}"
+    ]
+  },
+  {
+    "name": "iRacing Screenshot Tool",
+    "path": "${KPM_SCREENSHOT_EXE}",
+    "source": "${USERPROFILE}/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/iRacing Screenshot Tool.lnk",
+    "processPaths": [
+      "${KPM_SCREENSHOT_EXE}"
+    ]
+  },
+  {
+    "name": "Garage 61 Telemetry Agent",
+    "path": "${KPM_GARAGE61_EXE}",
+    "source": "${USERPROFILE}/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Garage 61/Garage 61 Telemetry Agent.lnk",
+    "processPaths": [
+      "${KPM_GARAGE61_EXE}"
+    ]
+  },
+  {
+    "name": "iRacing UI",
+    "path": "${KPM_IRACING_EXE}",
+    "source": "${USERPROFILE}/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/iRacing/iRacing UI.lnk",
+    "processPaths": [
+      "${KPM_IRACING_EXE}"
+    ]
+  }
+]

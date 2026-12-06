@@ -1,0 +1,14 @@
+{
+  "instances": [
+    {
+      "host": "127.0.0.1",
+      "port": 8059,
+      "instanceId": "${KPM_STREAMERBOT_INSTANCE_ID}",
+      "name": "Streamer.bot",
+      "os": "windows",
+      "version": "1.0.7",
+      "source": "streamDeckServer"
+    }
+  ],
+  "numberLocale": "en"
+}

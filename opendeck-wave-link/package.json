@@ -1,0 +1,15 @@
+{
+  "name": "opendeck-wave-link",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local Wave Link 3 controls for OpenDeck",
+  "scripts": {
+    "build": "node build-plugin.cjs",
+    "test": "node --test wave-link-controls.test.cjs masterhub-wave-lighting.test.cjs masterhub-dial-osd.test.cjs simkit-lighting-dial-osd.test.cjs masterhub-music-feedback.test.cjs masterhub-readout-bridge.test.cjs masterhub-music-renderer.test.cjs masterhub-now-playing.test.cjs"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "aedes": "1.2.0",
+    "ws": "8.23.1"
+  }
+}

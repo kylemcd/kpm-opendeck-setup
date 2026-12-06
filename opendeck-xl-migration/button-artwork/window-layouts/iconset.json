@@ -1,0 +1,279 @@
+{
+  "version": 1,
+  "name": "OpenDeck window layouts",
+  "designVersion": "0.1.0",
+  "designLanguage": "docs\\icon-design-language.md",
+  "style": {
+    "viewBox": [
+      0,
+      0,
+      24,
+      24
+    ],
+    "mode": "duotone",
+    "strokeWidth": 1.5,
+    "linecap": "round",
+    "linejoin": "round",
+    "cornerRadius": 1.2,
+    "padding": 1,
+    "minGap": 1,
+    "colorMode": "duotone"
+  },
+  "preview": {
+    "sizes": [
+      48,
+      72,
+      96
+    ],
+    "background": "#141820",
+    "color": "#e6eaf0",
+    "accent": "#63b3ff"
+  },
+  "icons": [
+    {
+      "status": "draft",
+      "name": "left",
+      "file": "icons/left.svg",
+      "description": "Move the active window into the left quarter.",
+      "category": "Window layouts",
+      "mustShow": [
+        "Left quarter filled inside a monitor"
+      ],
+      "mustNotShow": [
+        "App launcher grid"
+      ],
+      "confusableWith": [
+        "center",
+        "right",
+        "desk",
+        "upper"
+      ],
+      "review": {
+        "svgSha256": "951d023fe6f30106be42e4c99ad9cc20937a7396f7802373c2f98af234f8535f",
+        "fingerprint": "ce11812ec5d6db0ed8fc5d8b4c889aa661c25b5f83567cc2ace90ceccaae3e8a",
+        "designVersion": "0.1.0",
+        "captureManifest": {
+          "file": "review/pass-02/evidence.json",
+          "sha256": "4db72a5d96c0ee38aceb279875f072feb00e986645a7c53251600db70fd60c27"
+        },
+        "observer": "Codex visual inspection",
+        "observedMeaning": "Monitor with a filled strip on the left.",
+        "semantic": "pass",
+        "smallSize": "pass",
+        "consistency": "pass",
+        "notes": "Inspected Chromium light DPR 1 and dark DPR 2 at 48, 72 and 96 CSS pixels, plus blind dark recognition sheet. Destination fills remain distinct and outlines are unclipped. Final 72-pixel device buttons were also inspected separately. Application identity and exact destination rely on the final visible labels, especially for the desk and upper-display controls.",
+        "evidence": [
+          {
+            "file": "review/pass-02/matrix-light-dpr1-01.png",
+            "sha256": "2c3de0ac97de7b33cc5b1bd282546d9da0425d8722f89e08c6cb6e3ebb04fa60"
+          },
+          {
+            "file": "review/pass-02/blind-dark-dpr1-01.png",
+            "sha256": "22732d35d10a0ca9864abc7dd171de7a61d0a5fe116c40d037a148659a4bd1d8"
+          },
+          {
+            "file": "review/pass-02/matrix-dark-dpr2-01.png",
+            "sha256": "935aa7e64d41c8b7683a235ec73bd1eb9d2db29eb7fa8b07b516ffd19592246d"
+          }
+        ],
+        "reviewedAt": "2026-12-06T19:05:09.848822+00:00"
+      }
+    },
+    {
+      "status": "draft",
+      "name": "center",
+      "file": "icons/center.svg",
+      "description": "Move the active window into the center half.",
+      "category": "Window layouts",
+      "mustShow": [
+        "Center half filled inside a monitor"
+      ],
+      "mustNotShow": [
+        "App launcher grid"
+      ],
+      "confusableWith": [
+        "left",
+        "right",
+        "desk",
+        "upper"
+      ],
+      "review": {
+        "svgSha256": "d0ebbac063935423b0f2bf51fe385b0d276ceb768bd95eb42336db9c86829c9a",
+        "fingerprint": "e75e4938bdddb5ab4b9b5ced5d315a91036b963bb9188cfde2f1701f58b38972",
+        "designVersion": "0.1.0",
+        "captureManifest": {
+          "file": "review/pass-02/evidence.json",
+          "sha256": "4db72a5d96c0ee38aceb279875f072feb00e986645a7c53251600db70fd60c27"
+        },
+        "observer": "Codex visual inspection",
+        "observedMeaning": "Monitor with a centered filled region.",
+        "semantic": "pass",
+        "smallSize": "pass",
+        "consistency": "pass",
+        "notes": "Inspected Chromium light DPR 1 and dark DPR 2 at 48, 72 and 96 CSS pixels, plus blind dark recognition sheet. Destination fills remain distinct and outlines are unclipped. Final 72-pixel device buttons were also inspected separately. Application identity and exact destination rely on the final visible labels, especially for the desk and upper-display controls.",
+        "evidence": [
+          {
+            "file": "review/pass-02/matrix-light-dpr1-01.png",
+            "sha256": "2c3de0ac97de7b33cc5b1bd282546d9da0425d8722f89e08c6cb6e3ebb04fa60"
+          },
+          {
+            "file": "review/pass-02/blind-dark-dpr1-01.png",
+            "sha256": "22732d35d10a0ca9864abc7dd171de7a61d0a5fe116c40d037a148659a4bd1d8"
+          },
+          {
+            "file": "review/pass-02/matrix-dark-dpr2-01.png",
+            "sha256": "935aa7e64d41c8b7683a235ec73bd1eb9d2db29eb7fa8b07b516ffd19592246d"
+          }
+        ],
+        "reviewedAt": "2026-12-06T19:05:09.876653+00:00"
+      }
+    },
+    {
+      "status": "draft",
+      "name": "right",
+      "file": "icons/right.svg",
+      "description": "Move the active window into the right quarter.",
+      "category": "Window layouts",
+      "mustShow": [
+        "Right quarter filled inside a monitor"
+      ],
+      "mustNotShow": [
+        "App launcher grid"
+      ],
+      "confusableWith": [
+        "left",
+        "center",
+        "desk",
+        "upper"
+      ],
+      "review": {
+        "svgSha256": "c82c13271e7ad7345275994c5db82463c5fb8b2dc8fa4e9d3e34ca96622d8eab",
+        "fingerprint": "07e332e4a63243b5b5696ab540feed03e1bb10117b4a1d4bcba6bd3ed2eefae7",
+        "designVersion": "0.1.0",
+        "captureManifest": {
+          "file": "review/pass-02/evidence.json",
+          "sha256": "4db72a5d96c0ee38aceb279875f072feb00e986645a7c53251600db70fd60c27"
+        },
+        "observer": "Codex visual inspection",
+        "observedMeaning": "Monitor with a filled strip on the right.",
+        "semantic": "pass",
+        "smallSize": "pass",
+        "consistency": "pass",
+        "notes": "Inspected Chromium light DPR 1 and dark DPR 2 at 48, 72 and 96 CSS pixels, plus blind dark recognition sheet. Destination fills remain distinct and outlines are unclipped. Final 72-pixel device buttons were also inspected separately. Application identity and exact destination rely on the final visible labels, especially for the desk and upper-display controls.",
+        "evidence": [
+          {
+            "file": "review/pass-02/matrix-light-dpr1-01.png",
+            "sha256": "2c3de0ac97de7b33cc5b1bd282546d9da0425d8722f89e08c6cb6e3ebb04fa60"
+          },
+          {
+            "file": "review/pass-02/blind-dark-dpr1-01.png",
+            "sha256": "22732d35d10a0ca9864abc7dd171de7a61d0a5fe116c40d037a148659a4bd1d8"
+          },
+          {
+            "file": "review/pass-02/matrix-dark-dpr2-01.png",
+            "sha256": "935aa7e64d41c8b7683a235ec73bd1eb9d2db29eb7fa8b07b516ffd19592246d"
+          }
+        ],
+        "reviewedAt": "2026-12-06T19:05:09.903357+00:00"
+      }
+    },
+    {
+      "status": "draft",
+      "name": "desk",
+      "file": "icons/desk.svg",
+      "description": "Arrange Plexamp, iRacing and OBS across the main display.",
+      "category": "Window layouts",
+      "mustShow": [
+        "Three distinct window regions inside a monitor"
+      ],
+      "mustNotShow": [
+        "App launcher grid"
+      ],
+      "confusableWith": [
+        "left",
+        "center",
+        "right",
+        "upper"
+      ],
+      "review": {
+        "svgSha256": "cfde39a48fff94e9e91fbaa25cf5fa408c0de214090290e8b6fc16f8982faa7d",
+        "fingerprint": "0ba998592d9890889ac512d586ebf8f9a33c2abcf575baa2b8ed950204d4f297",
+        "designVersion": "0.1.0",
+        "captureManifest": {
+          "file": "review/pass-02/evidence.json",
+          "sha256": "4db72a5d96c0ee38aceb279875f072feb00e986645a7c53251600db70fd60c27"
+        },
+        "observer": "Codex visual inspection",
+        "observedMeaning": "Monitor divided into three adjacent regions.",
+        "semantic": "pass",
+        "smallSize": "pass",
+        "consistency": "pass",
+        "notes": "Inspected Chromium light DPR 1 and dark DPR 2 at 48, 72 and 96 CSS pixels, plus blind dark recognition sheet. Destination fills remain distinct and outlines are unclipped. Final 72-pixel device buttons were also inspected separately. Application identity and exact destination rely on the final visible labels, especially for the desk and upper-display controls.",
+        "evidence": [
+          {
+            "file": "review/pass-02/matrix-light-dpr1-01.png",
+            "sha256": "2c3de0ac97de7b33cc5b1bd282546d9da0425d8722f89e08c6cb6e3ebb04fa60"
+          },
+          {
+            "file": "review/pass-02/blind-dark-dpr1-01.png",
+            "sha256": "22732d35d10a0ca9864abc7dd171de7a61d0a5fe116c40d037a148659a4bd1d8"
+          },
+          {
+            "file": "review/pass-02/matrix-dark-dpr2-01.png",
+            "sha256": "935aa7e64d41c8b7683a235ec73bd1eb9d2db29eb7fa8b07b516ffd19592246d"
+          }
+        ],
+        "reviewedAt": "2026-12-06T19:05:09.930498+00:00"
+      }
+    },
+    {
+      "status": "draft",
+      "name": "upper",
+      "file": "icons/upper.svg",
+      "description": "Maximize ChatGPT on the upper display.",
+      "category": "Window layouts",
+      "mustShow": [
+        "Two vertically stacked displays with the upper display filled"
+      ],
+      "mustNotShow": [
+        "App launcher grid"
+      ],
+      "confusableWith": [
+        "left",
+        "center",
+        "right",
+        "desk"
+      ],
+      "review": {
+        "svgSha256": "7183d6393b330cfda3bb5ba72c9fac334f265b4e0a997e5552192b1bcc84555d",
+        "fingerprint": "c96f50ed7fcb05639e3af05b9ed7449a95dbb9ef8d4fbbbb3ff0ada7e2af9a99",
+        "designVersion": "0.1.0",
+        "captureManifest": {
+          "file": "review/pass-02/evidence.json",
+          "sha256": "4db72a5d96c0ee38aceb279875f072feb00e986645a7c53251600db70fd60c27"
+        },
+        "observer": "Codex visual inspection",
+        "observedMeaning": "Two vertically stacked displays with an arrow pointing up into the filled upper display.",
+        "semantic": "pass",
+        "smallSize": "pass",
+        "consistency": "pass",
+        "notes": "Inspected Chromium light DPR 1 and dark DPR 2 at 48, 72 and 96 CSS pixels, plus blind dark recognition sheet. Destination fills remain distinct and outlines are unclipped. Final 72-pixel device buttons were also inspected separately. Application identity and exact destination rely on the final visible labels, especially for the desk and upper-display controls.",
+        "evidence": [
+          {
+            "file": "review/pass-02/matrix-light-dpr1-01.png",
+            "sha256": "2c3de0ac97de7b33cc5b1bd282546d9da0425d8722f89e08c6cb6e3ebb04fa60"
+          },
+          {
+            "file": "review/pass-02/blind-dark-dpr1-01.png",
+            "sha256": "22732d35d10a0ca9864abc7dd171de7a61d0a5fe116c40d037a148659a4bd1d8"
+          },
+          {
+            "file": "review/pass-02/matrix-dark-dpr2-01.png",
+            "sha256": "935aa7e64d41c8b7683a235ec73bd1eb9d2db29eb7fa8b07b516ffd19592246d"
+          }
+        ],
+        "reviewedAt": "2026-12-06T19:05:09.956117+00:00"
+      }
+    }
+  ]
+}

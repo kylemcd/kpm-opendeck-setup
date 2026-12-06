@@ -1,0 +1,8 @@
+{
+  "name": "opendeck-masterhub-controls",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Independent MasterHUB FFB and lighting knobs using Sim Kit's local API",
+  "scripts": { "build": "node build-plugin.cjs", "test": "node --test simkit-knob-controls.test.cjs" },
+  "dependencies": { "@resvg/resvg-js": "2.6.2", "ws": "8.23.1" }
+}

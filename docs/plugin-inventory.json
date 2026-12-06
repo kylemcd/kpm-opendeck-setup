@@ -1,0 +1,105 @@
+{
+  "retained": [
+    {
+      "id": "bot.streamer.streamdeck.sdPlugin",
+      "name": "Streamer.Bot",
+      "version": "1.0.2",
+      "url": "https://streamdeck.streamer.bot"
+    },
+    {
+      "id": "com.amansprojects.starterpack.sdPlugin",
+      "name": "OpenDeck Starter Pack",
+      "version": "2.14.3",
+      "url": null
+    },
+    {
+      "id": "com.barraider.windowsmover.sdPlugin",
+      "name": "Windows Mover & Resizer",
+      "version": "2.5",
+      "url": "https://BarRaider.com/"
+    },
+    {
+      "id": "com.dreadheadhippy.ampdeckplus.sdPlugin",
+      "name": "Ampdeck+",
+      "version": "2.0.23.0",
+      "url": "https://github.com/DreadHeadHippy/Ampdeckplus"
+    },
+    {
+      "id": "com.elgato.obsstudio.sdPlugin",
+      "name": "OBS Studio",
+      "version": "2.2.4",
+      "url": "https://www.elgato.com/en/gaming/stream-deck"
+    },
+    {
+      "id": "com.kylemcd.dictation-to-linear.sdPlugin",
+      "name": "Dictation to Linear",
+      "version": "0.1.0.0",
+      "url": null
+    },
+    {
+      "id": "com.kylemcd.masterhubknobs.sdPlugin",
+      "name": "MasterHUB Sim Kit Knobs",
+      "version": "1.0.0",
+      "url": null
+    },
+    {
+      "id": "com.kylemcd.programs.sdPlugin",
+      "name": "Programs for OpenDeck",
+      "version": "1.0.0",
+      "url": null
+    },
+    {
+      "id": "com.kylemcd.wavelink.sdPlugin",
+      "name": "Wave Link 3 for OpenDeck",
+      "version": "1.0.0",
+      "url": null
+    },
+    {
+      "id": "com.warmuptill.advanced-scene-switcher.sdPlugin",
+      "name": "Advanced Scene Switcher",
+      "version": "1.0.0.0",
+      "url": null
+    },
+    {
+      "id": "me.amankhanna.oadiscord.sdPlugin",
+      "name": "Discord",
+      "version": "0.5.1",
+      "url": null
+    },
+    {
+      "id": "net.simkit.streamdeck.sdPlugin",
+      "name": "Sim Kit",
+      "version": "0.2.45.0",
+      "url": null
+    },
+    {
+      "id": "pl.kobylarek.masterhub.sdPlugin",
+      "name": "Cooler Master MasterHUB",
+      "version": "0.2.0",
+      "url": null
+    }
+  ],
+  "archived": [
+    "com.barraider.spotify.sdPlugin",
+    "com.brunosilva.cockpit-auto-ambient-light.sdPlugin",
+    "com.elgato.clocks.sdPlugin",
+    "com.elgato.discord.sdPlugin",
+    "com.elgato.keycreator.sdPlugin",
+    "com.elgato.openai-codex.sdPlugin",
+    "com.elgato.philipshue.sdPlugin",
+    "com.elgato.tutorial.sdPlugin",
+    "com.elgato.twitch.sdPlugin",
+    "com.elgato.volume-controller.sdPlugin",
+    "com.elgato.wave-link.sdPlugin",
+    "com.elgato.window-mover.sdPlugin",
+    "com.elgato.youtube.sdPlugin",
+    "com.iracedeck.sd.core.sdPlugin",
+    "com.lumiacove.stream.sdPlugin",
+    "com.stellar.steelseries-sonar-controls.sdPlugin",
+    "com.vivremotion.windowscockpit.sdPlugin",
+    "com.wotever.simhubcontrolmapper.sdPlugin",
+    "net.planetrenner.simhub.sdPlugin"
+  ],
+  "originalCount": 32,
+  "currentCount": 13
+}

@@ -1,0 +1,2272 @@
+{
+  "infobars": [],
+  "keys": [
+    null,
+    null,
+    null,
+    null,
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/net.simkit.streamdeck.sdPlugin/images/application.png",
+        "name": "Launch Sim Kit",
+        "plugin": "net.simkit.streamdeck.sdPlugin",
+        "property_inspector": "plugins/net.simkit.streamdeck.sdPlugin/inspector.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "plugins/net.simkit.streamdeck.sdPlugin/images/application.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Launch Sim Kit or show its window. Hold for one second and release to quit.",
+        "uuid": "net.simkit.streamdeck.application",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.4.0",
+      "current_state": 0,
+      "settings": {
+        "action": "simkit.application",
+        "activeAppearance": {
+          "accent": "#0015ed",
+          "background": "",
+          "border": "",
+          "foreground": "",
+          "gradientEnd": "",
+          "icon": "",
+          "palette": "auto",
+          "style": "auto",
+          "text": ""
+        },
+        "attribute": "",
+        "behavior": "action",
+        "cameraGroup": 0,
+        "cameraNumber": 0,
+        "cameraTarget": "number",
+        "car": 0,
+        "colors": "theme",
+        "control": "ABS",
+        "dashboardId": "",
+        "decimals": 1,
+        "ffbReadout": "max-force",
+        "flagOverlay": "none",
+        "font": "auto",
+        "fuelOperation": "add",
+        "fuelUnit": "L",
+        "iconScale": 100,
+        "inactiveAppearance": {
+          "accent": "#0015ed",
+          "background": "",
+          "border": "",
+          "foreground": "",
+          "gradientEnd": "",
+          "icon": "",
+          "palette": "auto",
+          "style": "auto",
+          "text": ""
+        },
+        "inputControl": "PitSpeedLimiter",
+        "inputMethod": "keyboard",
+        "inputPhase": "tap",
+        "label": "",
+        "layout": "auto",
+        "lease": "",
+        "marker": "Highlight",
+        "message": "",
+        "mode": "enable",
+        "operation": "increase",
+        "pageId": "main",
+        "pageOperation": "next",
+        "pressBehavior": "press",
+        "replayOperation": "toggle",
+        "scene": "",
+        "sceneActivity": "target",
+        "shortcut": "",
+        "simhubHold": false,
+        "simhubPort": 8888,
+        "simhubReverseRole": "",
+        "simhubRole": "",
+        "style": "outlined",
+        "target": "preview",
+        "textScale": 100,
+        "textTemplate": "",
+        "threshold": "none",
+        "thresholdValue": 0,
+        "tireOperation": "select",
+        "tires": 15,
+        "value": 1
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "plugins/net.simkit.streamdeck.sdPlugin/images/application.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    null,
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+        "name": "Switch Profile",
+        "plugin": "com.amansprojects.starterpack.sdPlugin",
+        "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/switchProfile.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Switch the selected profile",
+        "uuid": "com.amansprojects.starterpack.switchprofile",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.6.0",
+      "current_state": 0,
+      "settings": {
+        "profile": "Profile 1/Folder from 05 Programs 4090EF32"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "images/streamdeck-xl/builtin/com.elgato.streamdeck.profile.openchild/Images/btn_folder.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+        "name": "Switch Profile",
+        "plugin": "com.amansprojects.starterpack.sdPlugin",
+        "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/switchProfile.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Switch the selected profile",
+        "uuid": "com.amansprojects.starterpack.switchprofile",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.7.0",
+      "current_state": 0,
+      "settings": {
+        "profile": "Profile 1/01 Racing"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "images/streamdeck-xl/builtin/com.elgato.streamdeck.page/Images/btn_goToPage.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": true,
+        "encoder": null,
+        "icon": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+        "name": "Open / Focus / Quit Application",
+        "plugin": "com.kylemcd.programs.sdPlugin",
+        "property_inspector": "",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": "",
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Tap to open or bring forward. Hold for one second and release to quit.",
+        "uuid": "com.kylemcd.programs.application",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.8.0",
+      "current_state": 0,
+      "settings": {
+        "arguments": "",
+        "bringToFront": true,
+        "executable": "${KPM_STREAMDECK_EXE}",
+        "holdMs": 1000,
+        "longPress": "quit",
+        "name": "Stream Deck",
+        "processPaths": [
+          "${KPM_STREAMDECK_EXE}"
+        ],
+        "source": "C:/ProgramData/Microsoft/Windows/Start Menu/Programs/Elgato/Stream Deck/Stream Deck.lnk"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "Stream\nDeck",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    null,
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": true,
+        "encoder": null,
+        "icon": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+        "name": "Open / Focus / Quit Application",
+        "plugin": "com.kylemcd.programs.sdPlugin",
+        "property_inspector": "",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": "",
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Tap to open or bring forward. Hold for one second and release to quit.",
+        "uuid": "com.kylemcd.programs.application",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.10.0",
+      "current_state": 0,
+      "settings": {
+        "arguments": "",
+        "bringToFront": true,
+        "executable": "${KPM_STREAMERBOT_EXE}",
+        "holdMs": 1000,
+        "longPress": "quit",
+        "name": "Streamer.bot",
+        "processPaths": [
+          "${KPM_STREAMERBOT_EXE}"
+        ],
+        "source": "${KPM_STREAMERBOT_EXE}"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "Streamer",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    null,
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": true,
+        "encoder": null,
+        "icon": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+        "name": "Open / Focus / Quit Application",
+        "plugin": "com.kylemcd.programs.sdPlugin",
+        "property_inspector": "",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": "",
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Tap to open or bring forward. Hold for one second and release to quit.",
+        "uuid": "com.kylemcd.programs.application",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.12.0",
+      "current_state": 0,
+      "settings": {
+        "arguments": "",
+        "bringToFront": true,
+        "executable": "${KPM_TRADING_PAINTS_EXE}",
+        "holdMs": 1000,
+        "longPress": "quit",
+        "name": "Trading Paints",
+        "processPaths": [
+          "${KPM_TRADING_PAINTS_EXE}"
+        ],
+        "source": "${KPM_TRADING_PAINTS_EXE}"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "Trading\nPaints",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": true,
+        "encoder": null,
+        "icon": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+        "name": "Open / Focus / Quit Application",
+        "plugin": "com.kylemcd.programs.sdPlugin",
+        "property_inspector": "",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": "",
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Tap to open or bring forward. Hold for one second and release to quit.",
+        "uuid": "com.kylemcd.programs.application",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.13.0",
+      "current_state": 0,
+      "settings": {
+        "appId": "${KPM_WAVELINK_APP_ID}",
+        "arguments": "",
+        "bringToFront": true,
+        "executable": "${KPM_WAVELINK_EXE}",
+        "holdMs": 1000,
+        "longPress": "quit",
+        "name": "Elgato Wave Link",
+        "processPaths": [],
+        "processPrefixes": [
+          {
+            "directory": "${PROGRAM_FILES}/WindowsApps",
+            "filePrefix": "Elgato.WaveLink.exe"
+          }
+        ],
+        "source": "${KPM_WAVELINK_EXE}"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "Elgato\nWave",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/net.simkit.streamdeck.sdPlugin/images/control.png",
+        "name": "Action",
+        "plugin": "net.simkit.streamdeck.sdPlugin",
+        "property_inspector": "plugins/net.simkit.streamdeck.sdPlugin/inspector.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "plugins/net.simkit.streamdeck.sdPlugin/images/control.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Run an iRacing, OBS or dashboard action through Sim Kit.",
+        "uuid": "net.simkit.streamdeck.control",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.14.0",
+      "current_state": 0,
+      "settings": {
+        "action": "simkit.engine-restart",
+        "activeAppearance": {
+          "accent": "",
+          "background": "",
+          "border": "",
+          "foreground": "",
+          "gradientEnd": "",
+          "icon": "",
+          "palette": "auto",
+          "style": "auto",
+          "text": ""
+        },
+        "attribute": "",
+        "behavior": "action",
+        "cameraGroup": 0,
+        "cameraNumber": 0,
+        "cameraTarget": "number",
+        "car": 0,
+        "colors": "theme",
+        "control": "ABS",
+        "dashboardId": "",
+        "decimals": 1,
+        "ffbReadout": "max-force",
+        "flagOverlay": "none",
+        "font": "auto",
+        "fuelOperation": "add",
+        "fuelUnit": "L",
+        "iconScale": 100,
+        "inactiveAppearance": {
+          "accent": "",
+          "background": "",
+          "border": "",
+          "foreground": "",
+          "gradientEnd": "",
+          "icon": "",
+          "palette": "auto",
+          "style": "auto",
+          "text": ""
+        },
+        "inputControl": "PitSpeedLimiter",
+        "inputMethod": "keyboard",
+        "inputPhase": "tap",
+        "label": "",
+        "layout": "auto",
+        "lease": "",
+        "marker": "Highlight",
+        "message": "",
+        "mode": "toggle",
+        "operation": "increase",
+        "pageId": "main",
+        "pageOperation": "next",
+        "pressBehavior": "press",
+        "replayOperation": "toggle",
+        "scene": "",
+        "sceneActivity": "target",
+        "shortcut": "",
+        "simhubHold": false,
+        "simhubPort": 8888,
+        "simhubReverseRole": "",
+        "simhubRole": "",
+        "style": "outlined",
+        "target": "preview",
+        "textScale": 100,
+        "textTemplate": "",
+        "threshold": "none",
+        "thresholdValue": 0,
+        "tireOperation": "select",
+        "tires": 15,
+        "value": 1
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "plugins/net.simkit.streamdeck.sdPlugin/images/control.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+        "name": "Switch Profile",
+        "plugin": "com.amansprojects.starterpack.sdPlugin",
+        "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/switchProfile.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Switch the selected profile",
+        "uuid": "com.amansprojects.starterpack.switchprofile",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.15.0",
+      "current_state": 0,
+      "settings": {
+        "profile": "Profile 1/02 Audio"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "images/streamdeck-xl/builtin/com.elgato.streamdeck.page/Images/btn_goToPage.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": true,
+        "encoder": null,
+        "icon": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+        "name": "Open / Focus / Quit Application",
+        "plugin": "com.kylemcd.programs.sdPlugin",
+        "property_inspector": "",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": "",
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Tap to open or bring forward. Hold for one second and release to quit.",
+        "uuid": "com.kylemcd.programs.application",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.16.0",
+      "current_state": 0,
+      "settings": {
+        "arguments": "",
+        "bringToFront": true,
+        "executable": "${KPM_FIREFOX_EXE}",
+        "holdMs": 1000,
+        "longPress": "quit",
+        "name": "Firefox",
+        "processPaths": [
+          "${KPM_FIREFOX_EXE}"
+        ],
+        "source": "${USERPROFILE}/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Firefox.lnk"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "Firefox",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    null,
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": true,
+        "encoder": null,
+        "icon": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+        "name": "Open / Focus / Quit Application",
+        "plugin": "com.kylemcd.programs.sdPlugin",
+        "property_inspector": "",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": "",
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Tap to open or bring forward. Hold for one second and release to quit.",
+        "uuid": "com.kylemcd.programs.application",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.18.0",
+      "current_state": 0,
+      "settings": {
+        "arguments": "",
+        "bringToFront": true,
+        "executable": "${KPM_OBS_EXE}",
+        "holdMs": 1000,
+        "longPress": "quit",
+        "name": "OBS Studio (64bit)",
+        "processPaths": [
+          "${KPM_OBS_EXE}"
+        ],
+        "source": "C:/ProgramData/Microsoft/Windows/Start Menu/Programs/OBS Studio/OBS Studio (64bit).lnk"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "OBS\nStudio",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    null,
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": true,
+        "encoder": null,
+        "icon": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+        "name": "Open / Focus / Quit Application",
+        "plugin": "com.kylemcd.programs.sdPlugin",
+        "property_inspector": "",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": "",
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Tap to open or bring forward. Hold for one second and release to quit.",
+        "uuid": "com.kylemcd.programs.application",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.20.0",
+      "current_state": 0,
+      "settings": {
+        "arguments": "",
+        "bringToFront": true,
+        "executable": "${KPM_SIMHUB_EXE}",
+        "holdMs": 1000,
+        "longPress": "quit",
+        "name": "SimHub",
+        "processPaths": [
+          "${KPM_SIMHUB_EXE}"
+        ],
+        "source": "C:/ProgramData/Microsoft/Windows/Start Menu/Programs/SimHub/SimHub.lnk"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "SimHub",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": true,
+        "encoder": null,
+        "icon": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+        "name": "Open / Focus / Quit Application",
+        "plugin": "com.kylemcd.programs.sdPlugin",
+        "property_inspector": "",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": "",
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Tap to open or bring forward. Hold for one second and release to quit.",
+        "uuid": "com.kylemcd.programs.application",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.21.0",
+      "current_state": 0,
+      "settings": {
+        "arguments": "",
+        "bringToFront": true,
+        "executable": "${KPM_SIMPRO_EXE}",
+        "holdMs": 1000,
+        "inaccessibleProcessNames": [
+          "simpro3"
+        ],
+        "longPress": "quit",
+        "name": "SimPro Manager 3",
+        "processPaths": [
+          "${PROGRAM_FILES_X86}/SIMAGIC/Simpro3/bin/simpro3.exe"
+        ],
+        "source": "C:/ProgramData/Microsoft/Windows/Start Menu/Programs/Simagic/Simpro3/SimPro Manager 3.lnk"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "SimPro\nManager",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "opendeck/multi-action.png",
+        "name": "Multi Action",
+        "plugin": "opendeck",
+        "property_inspector": "",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "opendeck/multi-action.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Multi Action",
+        "uuid": "opendeck.multiaction",
+        "visible_in_action_list": true
+      },
+      "children": [
+        {
+          "action": {
+            "controllers": [
+              "Keypad",
+              "Encoder"
+            ],
+            "disable_automatic_states": false,
+            "encoder": null,
+            "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+            "name": "Run Command",
+            "plugin": "com.amansprojects.starterpack.sdPlugin",
+            "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/runCommand.html",
+            "states": [
+              {
+                "alignment": "middle",
+                "background_colour": "#000000",
+                "colour": "#ffffff",
+                "family": "Arial",
+                "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+                "image_override": null,
+                "image_scale": 100,
+                "name": "",
+                "show": true,
+                "size": 12,
+                "stroke_colour": "#000000",
+                "stroke_size": 2,
+                "style": "Regular",
+                "text": "",
+                "text_override": null,
+                "underline": false
+              }
+            ],
+            "supported_in_multi_actions": true,
+            "tooltip": "Run a command",
+            "uuid": "com.amansprojects.starterpack.runcommand",
+            "visible_in_action_list": true
+          },
+          "children": null,
+          "context": "Keypad.22.1",
+          "current_state": 0,
+          "settings": {
+            "show": false,
+            "up": "start \"\" \"${KPM_STREAMERBOT_EXE}\""
+          },
+          "states": [
+            {
+              "alignment": "middle",
+              "background_colour": "#000000",
+              "colour": "#ffffff",
+              "family": "Arial",
+              "image": "images/streamdeck-xl/builtin/com.elgato.streamdeck.system.openapp/Images/btn_open.svg",
+              "image_override": null,
+              "image_scale": 100,
+              "name": "",
+              "show": true,
+              "size": 12,
+              "stroke_colour": "#000000",
+              "stroke_size": 2,
+              "style": "Regular",
+              "text": "Streamer",
+              "text_override": "Streamer",
+              "underline": false
+            }
+          ]
+        },
+        {
+          "action": {
+            "controllers": [
+              "Keypad",
+              "Encoder"
+            ],
+            "disable_automatic_states": false,
+            "encoder": null,
+            "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+            "name": "Run Command",
+            "plugin": "com.amansprojects.starterpack.sdPlugin",
+            "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/runCommand.html",
+            "states": [
+              {
+                "alignment": "middle",
+                "background_colour": "#000000",
+                "colour": "#ffffff",
+                "family": "Arial",
+                "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+                "image_override": null,
+                "image_scale": 100,
+                "name": "",
+                "show": true,
+                "size": 12,
+                "stroke_colour": "#000000",
+                "stroke_size": 2,
+                "style": "Regular",
+                "text": "",
+                "text_override": null,
+                "underline": false
+              }
+            ],
+            "supported_in_multi_actions": true,
+            "tooltip": "Run a command",
+            "uuid": "com.amansprojects.starterpack.runcommand",
+            "visible_in_action_list": true
+          },
+          "children": null,
+          "context": "Keypad.22.2",
+          "current_state": 0,
+          "settings": {
+            "show": false,
+            "up": "start \"\" \"C:\\Program Files\\obs-studio\\bin\\64bit\\obs64.exe\""
+          },
+          "states": [
+            {
+              "alignment": "middle",
+              "background_colour": "#000000",
+              "colour": "#ffffff",
+              "family": "Arial",
+              "image": "images/streamdeck-xl/builtin/com.elgato.streamdeck.system.openapp/Images/btn_open.svg",
+              "image_override": null,
+              "image_scale": 100,
+              "name": "",
+              "show": true,
+              "size": 12,
+              "stroke_colour": "#000000",
+              "stroke_size": 2,
+              "style": "Regular",
+              "text": "OBS\nStudio",
+              "text_override": "OBS\nStudio",
+              "underline": false
+            }
+          ]
+        },
+        {
+          "action": {
+            "controllers": [
+              "Keypad",
+              "Encoder"
+            ],
+            "disable_automatic_states": false,
+            "encoder": null,
+            "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+            "name": "Run Command",
+            "plugin": "com.amansprojects.starterpack.sdPlugin",
+            "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/runCommand.html",
+            "states": [
+              {
+                "alignment": "middle",
+                "background_colour": "#000000",
+                "colour": "#ffffff",
+                "family": "Arial",
+                "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+                "image_override": null,
+                "image_scale": 100,
+                "name": "",
+                "show": true,
+                "size": 12,
+                "stroke_colour": "#000000",
+                "stroke_size": 2,
+                "style": "Regular",
+                "text": "",
+                "text_override": null,
+                "underline": false
+              }
+            ],
+            "supported_in_multi_actions": true,
+            "tooltip": "Run a command",
+            "uuid": "com.amansprojects.starterpack.runcommand",
+            "visible_in_action_list": true
+          },
+          "children": null,
+          "context": "Keypad.22.3",
+          "current_state": 0,
+          "settings": {
+            "show": false,
+            "up": "start \"\" \"${USERPROFILE}\\AppData\\Local\\Plexamp\\Plexamp.exe\""
+          },
+          "states": [
+            {
+              "alignment": "middle",
+              "background_colour": "#000000",
+              "colour": "#ffffff",
+              "family": "Arial",
+              "image": "images/streamdeck-xl/builtin/com.elgato.streamdeck.system.openapp/Images/btn_open.svg",
+              "image_override": null,
+              "image_scale": 100,
+              "name": "",
+              "show": true,
+              "size": 12,
+              "stroke_colour": "#000000",
+              "stroke_size": 2,
+              "style": "Regular",
+              "text": "Plexamp",
+              "text_override": "Plexamp",
+              "underline": false
+            }
+          ]
+        }
+      ],
+      "context": "Keypad.22.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "middle",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "images/streamdeck-xl/builtin/com.elgato.streamdeck.multiactions/Images/btn_multiAction.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "Streaming",
+          "text_override": "Streaming",
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+        "name": "Switch Profile",
+        "plugin": "com.amansprojects.starterpack.sdPlugin",
+        "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/switchProfile.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Switch the selected profile",
+        "uuid": "com.amansprojects.starterpack.switchprofile",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.23.0",
+      "current_state": 0,
+      "settings": {
+        "profile": "Profile 1/04 Streaming"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "images/streamdeck-xl/builtin/com.elgato.streamdeck.page/Images/btn_goToPage.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": true,
+        "encoder": null,
+        "icon": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+        "name": "Open / Focus / Quit Application",
+        "plugin": "com.kylemcd.programs.sdPlugin",
+        "property_inspector": "",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": "",
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Tap to open or bring forward. Hold for one second and release to quit.",
+        "uuid": "com.kylemcd.programs.application",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.24.0",
+      "current_state": 0,
+      "settings": {
+        "arguments": "",
+        "bringToFront": true,
+        "executable": "${KPM_STEAM_EXE}",
+        "holdMs": 1000,
+        "longPress": "quit",
+        "name": "Steam",
+        "processPaths": [
+          "${KPM_STEAM_EXE}",
+          "${PROGRAM_FILES_X86}/Steam/bin/cef/cef.win64/steamwebhelper.exe"
+        ],
+        "source": "${USERPROFILE}/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Steam/Steam.lnk"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "Steam",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    null,
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": true,
+        "encoder": null,
+        "icon": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+        "name": "Open / Focus / Quit Application",
+        "plugin": "com.kylemcd.programs.sdPlugin",
+        "property_inspector": "",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": "",
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Tap to open or bring forward. Hold for one second and release to quit.",
+        "uuid": "com.kylemcd.programs.application",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.26.0",
+      "current_state": 0,
+      "settings": {
+        "arguments": "",
+        "bringToFront": true,
+        "executable": "${KPM_PLEXAMP_EXE}",
+        "holdMs": 1000,
+        "longPress": "quit",
+        "name": "Plexamp",
+        "processPaths": [
+          "${KPM_PLEXAMP_EXE}"
+        ],
+        "source": "${KPM_PLEXAMP_EXE}"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "Plexamp",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": true,
+        "encoder": null,
+        "icon": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+        "name": "Open / Focus / Quit Application",
+        "plugin": "com.kylemcd.programs.sdPlugin",
+        "property_inspector": "",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": "",
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Tap to open or bring forward. Hold for one second and release to quit.",
+        "uuid": "com.kylemcd.programs.application",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.27.0",
+      "current_state": 0,
+      "settings": {
+        "arguments": "",
+        "bringToFront": true,
+        "executable": "${KPM_SCREENSHOT_EXE}",
+        "holdMs": 1000,
+        "longPress": "quit",
+        "name": "iRacing Screenshot Tool",
+        "processPaths": [
+          "${KPM_SCREENSHOT_EXE}"
+        ],
+        "source": "${USERPROFILE}/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/iRacing Screenshot Tool.lnk"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "iRacing\nScreenshot",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": true,
+        "encoder": null,
+        "icon": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+        "name": "Open / Focus / Quit Application",
+        "plugin": "com.kylemcd.programs.sdPlugin",
+        "property_inspector": "",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": "",
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Tap to open or bring forward. Hold for one second and release to quit.",
+        "uuid": "com.kylemcd.programs.application",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.28.0",
+      "current_state": 0,
+      "settings": {
+        "arguments": "",
+        "bringToFront": true,
+        "executable": "${KPM_GARAGE61_EXE}",
+        "holdMs": 1000,
+        "longPress": "quit",
+        "name": "Garage 61 Telemetry Agent",
+        "processPaths": [
+          "${KPM_GARAGE61_EXE}"
+        ],
+        "processPrefixes": [
+          {
+            "directory": "${USERPROFILE}/AppData/Roaming/garage61",
+            "filePrefix": "garage61-agent-"
+          }
+        ],
+        "source": "${USERPROFILE}/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Garage 61/Garage 61 Telemetry Agent.lnk"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "Garage\n61",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": true,
+        "encoder": null,
+        "icon": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+        "name": "Open / Focus / Quit Application",
+        "plugin": "com.kylemcd.programs.sdPlugin",
+        "property_inspector": "",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": "",
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Tap to open or bring forward. Hold for one second and release to quit.",
+        "uuid": "com.kylemcd.programs.application",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.29.0",
+      "current_state": 0,
+      "settings": {
+        "arguments": "",
+        "bringToFront": true,
+        "executable": "${KPM_IRACING_EXE}",
+        "holdMs": 1000,
+        "longPress": "quit",
+        "name": "iRacing UI",
+        "processPaths": [
+          "${KPM_IRACING_EXE}"
+        ],
+        "source": "${USERPROFILE}/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/iRacing/iRacing UI.lnk"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "iRacing\nUI",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "opendeck/multi-action.png",
+        "name": "Multi Action",
+        "plugin": "opendeck",
+        "property_inspector": "",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "opendeck/multi-action.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Multi Action",
+        "uuid": "opendeck.multiaction",
+        "visible_in_action_list": true
+      },
+      "children": [
+        {
+          "action": {
+            "controllers": [
+              "Keypad",
+              "Encoder"
+            ],
+            "disable_automatic_states": false,
+            "encoder": null,
+            "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+            "name": "Run Command",
+            "plugin": "com.amansprojects.starterpack.sdPlugin",
+            "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/runCommand.html",
+            "states": [
+              {
+                "alignment": "middle",
+                "background_colour": "#000000",
+                "colour": "#ffffff",
+                "family": "Arial",
+                "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+                "image_override": null,
+                "image_scale": 100,
+                "name": "",
+                "show": true,
+                "size": 12,
+                "stroke_colour": "#000000",
+                "stroke_size": 2,
+                "style": "Regular",
+                "text": "",
+                "text_override": null,
+                "underline": false
+              }
+            ],
+            "supported_in_multi_actions": true,
+            "tooltip": "Run a command",
+            "uuid": "com.amansprojects.starterpack.runcommand",
+            "visible_in_action_list": true
+          },
+          "children": null,
+          "context": "Keypad.30.1",
+          "current_state": 0,
+          "settings": {
+            "show": false,
+            "up": "start \"\" \"C:\\Program Files (x86)\\iRacing\\ui\\iRacingUI.exe\""
+          },
+          "states": [
+            {
+              "alignment": "middle",
+              "background_colour": "#000000",
+              "colour": "#ffffff",
+              "family": "Arial",
+              "image": "images/streamdeck-xl/builtin/com.elgato.streamdeck.system.openapp/Images/btn_open.svg",
+              "image_override": null,
+              "image_scale": 100,
+              "name": "",
+              "show": true,
+              "size": 12,
+              "stroke_colour": "#000000",
+              "stroke_size": 2,
+              "style": "Regular",
+              "text": "iRacing\nUI",
+              "text_override": "iRacing\nUI",
+              "underline": false
+            }
+          ]
+        },
+        {
+          "action": {
+            "controllers": [
+              "Keypad",
+              "Encoder"
+            ],
+            "disable_automatic_states": false,
+            "encoder": null,
+            "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+            "name": "Run Command",
+            "plugin": "com.amansprojects.starterpack.sdPlugin",
+            "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/runCommand.html",
+            "states": [
+              {
+                "alignment": "middle",
+                "background_colour": "#000000",
+                "colour": "#ffffff",
+                "family": "Arial",
+                "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+                "image_override": null,
+                "image_scale": 100,
+                "name": "",
+                "show": true,
+                "size": 12,
+                "stroke_colour": "#000000",
+                "stroke_size": 2,
+                "style": "Regular",
+                "text": "",
+                "text_override": null,
+                "underline": false
+              }
+            ],
+            "supported_in_multi_actions": true,
+            "tooltip": "Run a command",
+            "uuid": "com.amansprojects.starterpack.runcommand",
+            "visible_in_action_list": true
+          },
+          "children": null,
+          "context": "Keypad.30.2",
+          "current_state": 0,
+          "settings": {
+            "show": false,
+            "up": "start \"\" \"C:\\Program Files (x86)\\SimHub\\SimHubWPF.exe\""
+          },
+          "states": [
+            {
+              "alignment": "middle",
+              "background_colour": "#000000",
+              "colour": "#ffffff",
+              "family": "Arial",
+              "image": "images/streamdeck-xl/builtin/com.elgato.streamdeck.system.openapp/Images/btn_open.svg",
+              "image_override": null,
+              "image_scale": 100,
+              "name": "",
+              "show": true,
+              "size": 12,
+              "stroke_colour": "#000000",
+              "stroke_size": 2,
+              "style": "Regular",
+              "text": "SimHub",
+              "text_override": "SimHub",
+              "underline": false
+            }
+          ]
+        },
+        {
+          "action": {
+            "controllers": [
+              "Keypad",
+              "Encoder"
+            ],
+            "disable_automatic_states": false,
+            "encoder": null,
+            "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+            "name": "Run Command",
+            "plugin": "com.amansprojects.starterpack.sdPlugin",
+            "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/runCommand.html",
+            "states": [
+              {
+                "alignment": "middle",
+                "background_colour": "#000000",
+                "colour": "#ffffff",
+                "family": "Arial",
+                "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+                "image_override": null,
+                "image_scale": 100,
+                "name": "",
+                "show": true,
+                "size": 12,
+                "stroke_colour": "#000000",
+                "stroke_size": 2,
+                "style": "Regular",
+                "text": "",
+                "text_override": null,
+                "underline": false
+              }
+            ],
+            "supported_in_multi_actions": true,
+            "tooltip": "Run a command",
+            "uuid": "com.amansprojects.starterpack.runcommand",
+            "visible_in_action_list": true
+          },
+          "children": null,
+          "context": "Keypad.30.3",
+          "current_state": 0,
+          "settings": {
+            "show": false,
+            "up": "start \"\" \"${USERPROFILE}\\AppData\\Local\\Programs\\KPM Sim Kit\\0.5.71\\KPM Sim Kit.exe\""
+          },
+          "states": [
+            {
+              "alignment": "middle",
+              "background_colour": "#000000",
+              "colour": "#ffffff",
+              "family": "Arial",
+              "image": "images/streamdeck-xl/builtin/com.elgato.streamdeck.system.openapp/Images/btn_open.svg",
+              "image_override": null,
+              "image_scale": 100,
+              "name": "",
+              "show": true,
+              "size": 12,
+              "stroke_colour": "#000000",
+              "stroke_size": 2,
+              "style": "Regular",
+              "text": "KPM\nSim",
+              "text_override": "KPM\nSim",
+              "underline": false
+            }
+          ]
+        },
+        {
+          "action": {
+            "controllers": [
+              "Keypad",
+              "Encoder"
+            ],
+            "disable_automatic_states": false,
+            "encoder": null,
+            "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+            "name": "Run Command",
+            "plugin": "com.amansprojects.starterpack.sdPlugin",
+            "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/runCommand.html",
+            "states": [
+              {
+                "alignment": "middle",
+                "background_colour": "#000000",
+                "colour": "#ffffff",
+                "family": "Arial",
+                "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+                "image_override": null,
+                "image_scale": 100,
+                "name": "",
+                "show": true,
+                "size": 12,
+                "stroke_colour": "#000000",
+                "stroke_size": 2,
+                "style": "Regular",
+                "text": "",
+                "text_override": null,
+                "underline": false
+              }
+            ],
+            "supported_in_multi_actions": true,
+            "tooltip": "Run a command",
+            "uuid": "com.amansprojects.starterpack.runcommand",
+            "visible_in_action_list": true
+          },
+          "children": null,
+          "context": "Keypad.30.4",
+          "current_state": 0,
+          "settings": {
+            "show": false,
+            "up": "start \"\" \"${USERPROFILE}\\AppData\\Roaming\\garage61-install\\garage61-launcher.exe\""
+          },
+          "states": [
+            {
+              "alignment": "middle",
+              "background_colour": "#000000",
+              "colour": "#ffffff",
+              "family": "Arial",
+              "image": "images/streamdeck-xl/builtin/com.elgato.streamdeck.system.openapp/Images/btn_open.svg",
+              "image_override": null,
+              "image_scale": 100,
+              "name": "",
+              "show": true,
+              "size": 12,
+              "stroke_colour": "#000000",
+              "stroke_size": 2,
+              "style": "Regular",
+              "text": "Garage\n61",
+              "text_override": "Garage\n61",
+              "underline": false
+            }
+          ]
+        },
+        {
+          "action": {
+            "controllers": [
+              "Keypad",
+              "Encoder"
+            ],
+            "disable_automatic_states": false,
+            "encoder": null,
+            "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+            "name": "Run Command",
+            "plugin": "com.amansprojects.starterpack.sdPlugin",
+            "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/runCommand.html",
+            "states": [
+              {
+                "alignment": "middle",
+                "background_colour": "#000000",
+                "colour": "#ffffff",
+                "family": "Arial",
+                "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+                "image_override": null,
+                "image_scale": 100,
+                "name": "",
+                "show": true,
+                "size": 12,
+                "stroke_colour": "#000000",
+                "stroke_size": 2,
+                "style": "Regular",
+                "text": "",
+                "text_override": null,
+                "underline": false
+              }
+            ],
+            "supported_in_multi_actions": true,
+            "tooltip": "Run a command",
+            "uuid": "com.amansprojects.starterpack.runcommand",
+            "visible_in_action_list": true
+          },
+          "children": null,
+          "context": "Keypad.30.5",
+          "current_state": 0,
+          "settings": {
+            "show": false,
+            "up": "start \"\" \"C:\\Program Files (x86)\\Rhinode LLC\\Trading Paints\\Trading Paints.exe\""
+          },
+          "states": [
+            {
+              "alignment": "middle",
+              "background_colour": "#000000",
+              "colour": "#ffffff",
+              "family": "Arial",
+              "image": "images/streamdeck-xl/builtin/com.elgato.streamdeck.system.openapp/Images/btn_open.svg",
+              "image_override": null,
+              "image_scale": 100,
+              "name": "",
+              "show": true,
+              "size": 12,
+              "stroke_colour": "#000000",
+              "stroke_size": 2,
+              "style": "Regular",
+              "text": "Trading\nPaints",
+              "text_override": "Trading\nPaints",
+              "underline": false
+            }
+          ]
+        },
+        {
+          "action": {
+            "controllers": [
+              "Keypad",
+              "Encoder"
+            ],
+            "disable_automatic_states": false,
+            "encoder": null,
+            "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+            "name": "Run Command",
+            "plugin": "com.amansprojects.starterpack.sdPlugin",
+            "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/runCommand.html",
+            "states": [
+              {
+                "alignment": "middle",
+                "background_colour": "#000000",
+                "colour": "#ffffff",
+                "family": "Arial",
+                "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+                "image_override": null,
+                "image_scale": 100,
+                "name": "",
+                "show": true,
+                "size": 12,
+                "stroke_colour": "#000000",
+                "stroke_size": 2,
+                "style": "Regular",
+                "text": "",
+                "text_override": null,
+                "underline": false
+              }
+            ],
+            "supported_in_multi_actions": true,
+            "tooltip": "Run a command",
+            "uuid": "com.amansprojects.starterpack.runcommand",
+            "visible_in_action_list": true
+          },
+          "children": null,
+          "context": "Keypad.30.6",
+          "current_state": 0,
+          "settings": {
+            "show": false,
+            "up": "start \"\" \"C:\\Program Files (x86)\\SIMAGIC\\Daemon\\simdaemon.exe\""
+          },
+          "states": [
+            {
+              "alignment": "middle",
+              "background_colour": "#000000",
+              "colour": "#ffffff",
+              "family": "Arial",
+              "image": "images/streamdeck-xl/builtin/com.elgato.streamdeck.system.openapp/Images/btn_open.svg",
+              "image_override": null,
+              "image_scale": 100,
+              "name": "",
+              "show": true,
+              "size": 12,
+              "stroke_colour": "#000000",
+              "stroke_size": 2,
+              "style": "Regular",
+              "text": "SimPro\nManager",
+              "text_override": "SimPro\nManager",
+              "underline": false
+            }
+          ]
+        }
+      ],
+      "context": "Keypad.30.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "middle",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "images/streamdeck-xl/builtin/com.elgato.streamdeck.multiactions/Images/btn_multiAction.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "Racing",
+          "text_override": "Racing",
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+        "name": "Switch Profile",
+        "plugin": "com.amansprojects.starterpack.sdPlugin",
+        "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/switchProfile.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Switch the selected profile",
+        "uuid": "com.amansprojects.starterpack.switchprofile",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.31.0",
+      "current_state": 0,
+      "settings": {
+        "profile": "Profile 1/06 Utilites"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "images/streamdeck-xl/builtin/com.elgato.streamdeck.page/Images/btn_goToPage.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    }
+  ],
+  "sliders": []
+}

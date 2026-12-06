@@ -1,0 +1,71 @@
+diff --git a/pi.html b/pi.html
+index 6ccab85..0e53995 100644
+--- a/pi.html
++++ b/pi.html
+@@ -809,26 +809,37 @@
+             };
+         }
+ 
++        // OpenDeck forwards fetch arguments through postMessage. AbortSignal is
++        // not structured-cloneable, so keep timeouts local to the inspector.
++        async function fetchWithTimeout(url, options, timeoutMs = 3000) {
++            let timeoutId;
++            try {
++                return await Promise.race([
++                    fetch(url, options),
++                    new Promise((_, reject) => {
++                        timeoutId = setTimeout(() => reject(new Error('Connection timed out')), timeoutMs);
++                    })
++                ]);
++            } finally {
++                clearTimeout(timeoutId);
++            }
++        }
++
+         async function testServerConnection(uri, authToken) {
+-            const controller = new AbortController();
+-            const timeoutId = setTimeout(() => controller.abort(), 3000);
+ 
+             console.log('[Ampdeck+ Setup] Testing server connection:', uri);
+ 
+             try {
+-                const response = await fetch(`${uri}/`, {
++                const response = await fetchWithTimeout(`${uri}/`, {
+                     headers: {
+                         'X-Plex-Token': authToken,
+                         'X-Plex-Client-Identifier': PLEX_CLIENT_ID
+-                    },
+-                    signal: controller.signal
++                    }
+                 });
+-                clearTimeout(timeoutId);
+                 const success = response.ok;
+                 console.log('[Ampdeck+ Setup] Server connection test result:', uri, success ? '✓' : '✗');
+                 return success;
+             } catch (err) {
+-                clearTimeout(timeoutId);
+                 console.log('[Ampdeck+ Setup] Server connection test failed:', uri, err.message);
+                 return false;
+             }
+@@ -901,18 +912,12 @@
+         }
+ 
+         async function testPlexampPort(port) {
+-            const controller = new AbortController();
+-            const timeoutId = setTimeout(() => controller.abort(), 1000);
+-
+             try {
+-                const response = await fetch(`http://localhost:${port}/player/timeline/poll?wait=0`, {
+-                    headers: { 'X-Plex-Client-Identifier': PLEX_CLIENT_ID },
+-                    signal: controller.signal
+-                });
+-                clearTimeout(timeoutId);
++                const response = await fetchWithTimeout(`http://localhost:${port}/player/timeline/poll?wait=0`, {
++                    headers: { 'X-Plex-Client-Identifier': PLEX_CLIENT_ID }
++                }, 1000);
+                 return true;
+             } catch {
+-                clearTimeout(timeoutId);
+                 return false;
+             }
+         }

@@ -1,0 +1,18 @@
+{
+  "plugin": "com.dreadheadhippy.ampdeckplus.sdPlugin",
+  "version": "2.0.23.0",
+  "upstream": "https://github.com/DreadHeadHippy/Ampdeckplus",
+  "files": [
+    {
+      "file": "plugin.js",
+      "baselineSha256": "e3e590ad0c4904f652a018eeb9cbc3305228fba9563db734e7f2902223620340",
+      "patchedTemplateSha256": "f53d6194ea597fa6daf6a823713a5c7d9c71af322fbbd313d844a9088f60b065"
+    },
+    {
+      "file": "pi.html",
+      "baselineSha256": "4bb43254aafc5790b5efa286794ea31e2027d7d32b75020b192bcbc8e940bc66",
+      "patchedTemplateSha256": "e0f1d8de578be1cd46bca901e7dd6b15111ed181c01f28946d1cfcf4cf6b509c"
+    }
+  ],
+  "bridgeKeyMarker": "__MASTERHUB_READOUT_KEY__"
+}

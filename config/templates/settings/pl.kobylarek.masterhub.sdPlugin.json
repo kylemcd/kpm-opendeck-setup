@@ -1,0 +1,18 @@
+{
+  "lights": {
+    "managed": true,
+    "mode": 1,
+    "fadersLevel": false
+  },
+  "mqtt": {
+    "enabled": true,
+    "host": "127.0.0.1",
+    "port": 18883,
+    "tls": false,
+    "username": "",
+    "passwordStore": null,
+    "prefix": "wavelink-masterhub",
+    "discovery": "wavelink-discovery"
+  },
+  "dialOsd": false
+}

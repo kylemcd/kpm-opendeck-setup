@@ -1,0 +1,174 @@
+{
+  "templates": [
+    {
+      "file": "config/templates/profiles/${KPM_KEYPAD_DEVICE_ID}/Racing Desk/01 Racing.json",
+      "destination": "profiles/${KPM_KEYPAD_DEVICE_ID}/Racing Desk/01 Racing.json"
+    },
+    {
+      "file": "config/templates/profiles/${KPM_KEYPAD_DEVICE_ID}/Racing Desk/02 Audio.json",
+      "destination": "profiles/${KPM_KEYPAD_DEVICE_ID}/Racing Desk/02 Audio.json"
+    },
+    {
+      "file": "config/templates/profiles/${KPM_KEYPAD_DEVICE_ID}/Racing Desk/03 Replay.json",
+      "destination": "profiles/${KPM_KEYPAD_DEVICE_ID}/Racing Desk/03 Replay.json"
+    },
+    {
+      "file": "config/templates/profiles/${KPM_KEYPAD_DEVICE_ID}/Racing Desk/04 Streaming.json",
+      "destination": "profiles/${KPM_KEYPAD_DEVICE_ID}/Racing Desk/04 Streaming.json"
+    },
+    {
+      "file": "config/templates/profiles/${KPM_KEYPAD_DEVICE_ID}/Racing Desk/05 Programs.json",
+      "destination": "profiles/${KPM_KEYPAD_DEVICE_ID}/Racing Desk/05 Programs.json"
+    },
+    {
+      "file": "config/templates/profiles/${KPM_KEYPAD_DEVICE_ID}/Racing Desk/06 Tools.json",
+      "destination": "profiles/${KPM_KEYPAD_DEVICE_ID}/Racing Desk/06 Tools.json"
+    },
+    {
+      "file": "config/templates/profiles/${KPM_KEYPAD_DEVICE_ID}/Racing Desk/07 Racing extras.json",
+      "destination": "profiles/${KPM_KEYPAD_DEVICE_ID}/Racing Desk/07 Racing extras.json"
+    },
+    {
+      "file": "config/templates/profiles/${KPM_KEYPAD_DEVICE_ID}/Racing Desk/08 Cameras.json",
+      "destination": "profiles/${KPM_KEYPAD_DEVICE_ID}/Racing Desk/08 Cameras.json"
+    },
+    {
+      "file": "config/templates/profiles/${KPM_KEYPAD_DEVICE_ID}/Racing Desk/09 Stream levels.json",
+      "destination": "profiles/${KPM_KEYPAD_DEVICE_ID}/Racing Desk/09 Stream levels.json"
+    },
+    {
+      "file": "config/templates/profiles/${KPM_KEYPAD_DEVICE_ID}.json",
+      "destination": "profiles/${KPM_KEYPAD_DEVICE_ID}.json"
+    },
+    {
+      "file": "config/templates/profiles/${KPM_FADERS_DEVICE_ID}/Wave Link.json",
+      "destination": "profiles/${KPM_FADERS_DEVICE_ID}/Wave Link.json"
+    },
+    {
+      "file": "config/templates/profiles/${KPM_FADERS_DEVICE_ID}.json",
+      "destination": "profiles/${KPM_FADERS_DEVICE_ID}.json"
+    },
+    {
+      "file": "config/templates/profiles/${KPM_KNOBS_DEVICE_ID}/Wave Link.json",
+      "destination": "profiles/${KPM_KNOBS_DEVICE_ID}/Wave Link.json"
+    },
+    {
+      "file": "config/templates/profiles/${KPM_KNOBS_DEVICE_ID}.json",
+      "destination": "profiles/${KPM_KNOBS_DEVICE_ID}.json"
+    },
+    {
+      "file": "config/templates/profiles/${KPM_ROLLERS_DEVICE_ID}/Wave Link.json",
+      "destination": "profiles/${KPM_ROLLERS_DEVICE_ID}/Wave Link.json"
+    },
+    {
+      "file": "config/templates/profiles/${KPM_ROLLERS_DEVICE_ID}.json",
+      "destination": "profiles/${KPM_ROLLERS_DEVICE_ID}.json"
+    },
+    {
+      "file": "config/templates/profiles/${KPM_DIAL_DEVICE_ID}/Racing Desk/Page Selector.json",
+      "destination": "profiles/${KPM_DIAL_DEVICE_ID}/Racing Desk/Page Selector.json"
+    },
+    {
+      "file": "config/templates/profiles/${KPM_DIAL_DEVICE_ID}.json",
+      "destination": "profiles/${KPM_DIAL_DEVICE_ID}.json"
+    },
+    {
+      "file": "config/templates/profiles/${KPM_STREAMDECK_XL_DEVICE_ID}/Profile 1/01 Racing/Folder 4090EF32.json",
+      "destination": "profiles/${KPM_STREAMDECK_XL_DEVICE_ID}/Profile 1/01 Racing/Folder 4090EF32.json"
+    },
+    {
+      "file": "config/templates/profiles/${KPM_STREAMDECK_XL_DEVICE_ID}/Profile 1/01 Racing.json",
+      "destination": "profiles/${KPM_STREAMDECK_XL_DEVICE_ID}/Profile 1/01 Racing.json"
+    },
+    {
+      "file": "config/templates/profiles/${KPM_STREAMDECK_XL_DEVICE_ID}/Profile 1/02 Audio/Folder 4090EF32.json",
+      "destination": "profiles/${KPM_STREAMDECK_XL_DEVICE_ID}/Profile 1/02 Audio/Folder 4090EF32.json"
+    },
+    {
+      "file": "config/templates/profiles/${KPM_STREAMDECK_XL_DEVICE_ID}/Profile 1/02 Audio.json",
+      "destination": "profiles/${KPM_STREAMDECK_XL_DEVICE_ID}/Profile 1/02 Audio.json"
+    },
+    {
+      "file": "config/templates/profiles/${KPM_STREAMDECK_XL_DEVICE_ID}/Profile 1/03 Replay/Folder 4090EF32.json",
+      "destination": "profiles/${KPM_STREAMDECK_XL_DEVICE_ID}/Profile 1/03 Replay/Folder 4090EF32.json"
+    },
+    {
+      "file": "config/templates/profiles/${KPM_STREAMDECK_XL_DEVICE_ID}/Profile 1/03 Replay.json",
+      "destination": "profiles/${KPM_STREAMDECK_XL_DEVICE_ID}/Profile 1/03 Replay.json"
+    },
+    {
+      "file": "config/templates/profiles/${KPM_STREAMDECK_XL_DEVICE_ID}/Profile 1/04 Streaming/Folder 4090EF32.json",
+      "destination": "profiles/${KPM_STREAMDECK_XL_DEVICE_ID}/Profile 1/04 Streaming/Folder 4090EF32.json"
+    },
+    {
+      "file": "config/templates/profiles/${KPM_STREAMDECK_XL_DEVICE_ID}/Profile 1/04 Streaming.json",
+      "destination": "profiles/${KPM_STREAMDECK_XL_DEVICE_ID}/Profile 1/04 Streaming.json"
+    },
+    {
+      "file": "config/templates/profiles/${KPM_STREAMDECK_XL_DEVICE_ID}/Profile 1/05 Programs/Folder 4090EF32.json",
+      "destination": "profiles/${KPM_STREAMDECK_XL_DEVICE_ID}/Profile 1/05 Programs/Folder 4090EF32.json"
+    },
+    {
+      "file": "config/templates/profiles/${KPM_STREAMDECK_XL_DEVICE_ID}/Profile 1/05 Programs.json",
+      "destination": "profiles/${KPM_STREAMDECK_XL_DEVICE_ID}/Profile 1/05 Programs.json"
+    },
+    {
+      "file": "config/templates/profiles/${KPM_STREAMDECK_XL_DEVICE_ID}/Profile 1/06 Utilites/Folder 4090EF32.json",
+      "destination": "profiles/${KPM_STREAMDECK_XL_DEVICE_ID}/Profile 1/06 Utilites/Folder 4090EF32.json"
+    },
+    {
+      "file": "config/templates/profiles/${KPM_STREAMDECK_XL_DEVICE_ID}/Profile 1/06 Utilites.json",
+      "destination": "profiles/${KPM_STREAMDECK_XL_DEVICE_ID}/Profile 1/06 Utilites.json"
+    },
+    {
+      "file": "config/templates/profiles/${KPM_STREAMDECK_XL_DEVICE_ID}/Profile 1/Folder from 01 Racing 4090EF32.json",
+      "destination": "profiles/${KPM_STREAMDECK_XL_DEVICE_ID}/Profile 1/Folder from 01 Racing 4090EF32.json"
+    },
+    {
+      "file": "config/templates/profiles/${KPM_STREAMDECK_XL_DEVICE_ID}/Profile 1/Folder from 02 Audio 4090EF32.json",
+      "destination": "profiles/${KPM_STREAMDECK_XL_DEVICE_ID}/Profile 1/Folder from 02 Audio 4090EF32.json"
+    },
+    {
+      "file": "config/templates/profiles/${KPM_STREAMDECK_XL_DEVICE_ID}/Profile 1/Folder from 03 Replay 4090EF32.json",
+      "destination": "profiles/${KPM_STREAMDECK_XL_DEVICE_ID}/Profile 1/Folder from 03 Replay 4090EF32.json"
+    },
+    {
+      "file": "config/templates/profiles/${KPM_STREAMDECK_XL_DEVICE_ID}/Profile 1/Folder from 04 Streaming 4090EF32.json",
+      "destination": "profiles/${KPM_STREAMDECK_XL_DEVICE_ID}/Profile 1/Folder from 04 Streaming 4090EF32.json"
+    },
+    {
+      "file": "config/templates/profiles/${KPM_STREAMDECK_XL_DEVICE_ID}/Profile 1/Folder from 05 Programs 4090EF32.json",
+      "destination": "profiles/${KPM_STREAMDECK_XL_DEVICE_ID}/Profile 1/Folder from 05 Programs 4090EF32.json"
+    },
+    {
+      "file": "config/templates/profiles/${KPM_STREAMDECK_XL_DEVICE_ID}/Profile 1/Folder from 06 Utilites 4090EF32.json",
+      "destination": "profiles/${KPM_STREAMDECK_XL_DEVICE_ID}/Profile 1/Folder from 06 Utilites 4090EF32.json"
+    },
+    {
+      "file": "config/templates/profiles/${KPM_STREAMDECK_XL_DEVICE_ID}.json",
+      "destination": "profiles/${KPM_STREAMDECK_XL_DEVICE_ID}.json"
+    },
+    {
+      "file": "config/templates/settings.json",
+      "destination": "settings.json"
+    },
+    {
+      "file": "config/templates/settings/bot.streamer.streamdeck.sdPlugin.json",
+      "destination": "settings/bot.streamer.streamdeck.sdPlugin.json"
+    },
+    {
+      "file": "config/templates/settings/com.dreadheadhippy.ampdeckplus.sdPlugin.json",
+      "destination": "settings/com.dreadheadhippy.ampdeckplus.sdPlugin.json"
+    },
+    {
+      "file": "config/templates/settings/me.amankhanna.oadiscord.sdPlugin.json",
+      "destination": "settings/me.amankhanna.oadiscord.sdPlugin.json"
+    },
+    {
+      "file": "config/templates/settings/pl.kobylarek.masterhub.sdPlugin.json",
+      "destination": "settings/pl.kobylarek.masterhub.sdPlugin.json"
+    }
+  ],
+  "credentialFieldsRemoved": true,
+  "artwork": "Only generated dial artwork; other icons come from locally installed plugins."
+}

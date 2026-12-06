@@ -1,0 +1,116 @@
+{
+  "infobars": [],
+  "keys": [
+    null
+  ],
+  "sliders": [
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": true,
+        "encoder": {
+          "background": "",
+          "icon": "",
+          "layout": "$Round240",
+          "stack_color": "",
+          "trigger_description": {
+            "long_touch": "",
+            "push": "Racing page",
+            "rotate": "Previous / next page",
+            "touch": ""
+          }
+        },
+        "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/switchProfile.png",
+        "name": "Button Page Dial",
+        "plugin": "com.amansprojects.starterpack.sdPlugin",
+        "property_inspector": "",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "@dial-art/01 Racing",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Turn to change button pages. Press to return to Racing.",
+        "uuid": "com.amansprojects.starterpack.pagedial",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Encoder.0.0",
+      "current_state": 0,
+      "settings": {
+        "canvas": "@dial-art/01 Racing",
+        "canvases": {
+          "Racing Desk/01 Racing": "@dial-art/01 Racing",
+          "Racing Desk/02 Audio": "@dial-art/02 Audio",
+          "Racing Desk/03 Replay": "@dial-art/03 Replay",
+          "Racing Desk/04 Streaming": "@dial-art/04 Streaming",
+          "Racing Desk/05 Programs": "@dial-art/05 Programs",
+          "Racing Desk/06 Tools": "@dial-art/06 Tools",
+          "Racing Desk/07 Racing extras": "@dial-art/07 Racing extras",
+          "Racing Desk/08 Cameras": "@dial-art/08 Cameras",
+          "Racing Desk/09 Stream levels": "@dial-art/09 Stream levels"
+        },
+        "device": "${KPM_KEYPAD_DEVICE_ID}",
+        "home": "Racing Desk/01 Racing",
+        "pages": [
+          "Racing Desk/01 Racing",
+          "Racing Desk/04 Streaming",
+          "Racing Desk/02 Audio",
+          "Racing Desk/03 Replay",
+          "Racing Desk/05 Programs",
+          "Racing Desk/06 Tools"
+        ],
+        "parents": {
+          "Racing Desk/01 Racing": "Racing Desk/01 Racing",
+          "Racing Desk/02 Audio": "Racing Desk/02 Audio",
+          "Racing Desk/03 Replay": "Racing Desk/03 Replay",
+          "Racing Desk/04 Streaming": "Racing Desk/04 Streaming",
+          "Racing Desk/05 Programs": "Racing Desk/05 Programs",
+          "Racing Desk/06 Tools": "Racing Desk/06 Tools",
+          "Racing Desk/07 Racing extras": "Racing Desk/01 Racing",
+          "Racing Desk/08 Cameras": "Racing Desk/03 Replay",
+          "Racing Desk/09 Stream levels": "Racing Desk/04 Streaming"
+        },
+        "profile": "Racing Desk/01 Racing"
+      },
+      "states": [
+        {
+          "alignment": "middle",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "@dial-art/01 Racing",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    }
+  ]
+}

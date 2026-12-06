@@ -1,0 +1,154 @@
+{
+  "keys": [],
+  "sliders": [
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": true,
+        "encoder": {
+          "icon": "",
+          "stack_color": "",
+          "background": "",
+          "layout": "layouts/volume.json",
+          "trigger_description": {}
+        },
+        "icon": "plugins/com.kylemcd.wavelink.sdPlugin/elgato-assets/imgs/actions/mixLevel/mixLevelCategory.svg",
+        "name": "Mix Volume & Mute",
+        "plugin": "com.kylemcd.wavelink.sdPlugin",
+        "property_inspector": "plugins/com.kylemcd.wavelink.sdPlugin/inspector.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/com.kylemcd.wavelink.sdPlugin/elgato-assets/imgs/actions/mixLevel/mixLevel.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Control Personal, Stream, Mic, or Music Mix volume.",
+        "uuid": "com.kylemcd.wavelink.mix",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Encoder.0.0",
+      "current_state": 0,
+      "settings": {
+        "step": 2,
+        "targetId": "${KPM_WAVELINK_PERSONAL_MIX_ID}",
+        "actionSubtype": "Adjust",
+        "adjustValue": 2,
+        "actionStyle": "SliderAndLevelmeterHorizontal"
+      },
+      "states": [
+        {
+          "alignment": "middle",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/com.kylemcd.wavelink.sdPlugin/elgato-assets/imgs/actions/mixLevel/mixLevel.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": true,
+        "encoder": {
+          "icon": "",
+          "stack_color": "",
+          "background": "",
+          "layout": "layouts/volume.json",
+          "trigger_description": {}
+        },
+        "icon": "plugins/com.kylemcd.wavelink.sdPlugin/elgato-assets/imgs/actions/mixLevel/mixLevelCategory.svg",
+        "name": "Mix Volume & Mute",
+        "plugin": "com.kylemcd.wavelink.sdPlugin",
+        "property_inspector": "plugins/com.kylemcd.wavelink.sdPlugin/inspector.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/com.kylemcd.wavelink.sdPlugin/elgato-assets/imgs/actions/mixLevel/mixLevel.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Control Personal, Stream, Mic, or Music Mix volume.",
+        "uuid": "com.kylemcd.wavelink.mix",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Encoder.1.0",
+      "current_state": 0,
+      "settings": {
+        "step": 2,
+        "targetId": "${KPM_WAVELINK_STREAM_MIX_ID}",
+        "actionSubtype": "Adjust",
+        "adjustValue": 2,
+        "actionStyle": "SliderAndLevelmeterHorizontal"
+      },
+      "states": [
+        {
+          "alignment": "middle",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/com.kylemcd.wavelink.sdPlugin/elgato-assets/imgs/actions/mixLevel/mixLevel.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    }
+  ],
+  "infobars": []
+}

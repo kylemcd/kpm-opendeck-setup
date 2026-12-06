@@ -1,0 +1,14 @@
+{
+  "name": "kpm-opendeck-setup",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OpenDeck and MasterHUB plugins, portable layout templates, and restore tools",
+  "scripts": {
+    "setup": "node scripts/bootstrap-local-assets.cjs && node scripts/install-dependencies.cjs",
+    "test": "node scripts/run-tests.cjs",
+    "check:private": "node scripts/check-private-data.cjs",
+    "restore:preview": "node scripts/restore-config.cjs",
+    "configure": "node scripts/configure-machine.cjs",
+    "restore:private:preview": "node scripts/restore-config.cjs --private"
+  }
+}

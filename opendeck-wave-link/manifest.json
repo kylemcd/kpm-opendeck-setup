@@ -1,0 +1,128 @@
+{
+  "Name": "Wave Link 3 for OpenDeck",
+  "Description": "Direct local Wave Link 3 volume, mute, and output controls.",
+  "Author": "Kyle",
+  "Version": "1.0.0",
+  "UUID": "com.kylemcd.wavelink",
+  "SDKVersion": 2,
+  "Software": {
+    "MinimumVersion": "6.5"
+  },
+  "Nodejs": {
+    "Version": "20"
+  },
+  "CodePath": "plugin.cjs",
+  "CodePathWin": "plugin.cjs",
+  "Icon": "elgato-assets/imgs/plugin/category-icon",
+  "Category": "Wave Link 3",
+  "CategoryIcon": "elgato-assets/imgs/plugin/category-icon",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Actions": [
+    {
+      "UUID": "com.kylemcd.wavelink.channel",
+      "Name": "Channel Volume & Mute",
+      "Tooltip": "Control a channel in a selected mix.",
+      "Icon": "elgato-assets/imgs/actions/channelLevel/channelLevelCategory",
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "elgato-assets/imgs/actions/channelLevel/channelLevel",
+          "ShowTitle": false
+        }
+      ],
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "inspector.html",
+      "Encoder": {
+        "layout": "layouts/volume.json"
+      }
+    },
+    {
+      "UUID": "com.kylemcd.wavelink.mix",
+      "Name": "Mix Volume & Mute",
+      "Tooltip": "Control Personal, Stream, Mic, or Music Mix volume.",
+      "Icon": "elgato-assets/imgs/actions/mixLevel/mixLevelCategory",
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "elgato-assets/imgs/actions/mixLevel/mixLevel",
+          "ShowTitle": false
+        }
+      ],
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "inspector.html",
+      "Encoder": {
+        "layout": "layouts/volume.json"
+      }
+    },
+    {
+      "UUID": "com.kylemcd.wavelink.output",
+      "Name": "Output Volume & Mute",
+      "Tooltip": "Control a physical output device.",
+      "Icon": "elgato-assets/imgs/actions/outputControl/outputControlCategory",
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "elgato-assets/imgs/actions/outputControl/outputControl",
+          "ShowTitle": false
+        }
+      ],
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "inspector.html",
+      "Encoder": {
+        "layout": "layouts/volume.json"
+      }
+    },
+    {
+      "UUID": "com.kylemcd.wavelink.switchoutput",
+      "Name": "Switch Output",
+      "Tooltip": "Cycle selected output devices for a mix.",
+      "Icon": "elgato-assets/imgs/actions/mainOutputDevice/mainOutputDeviceCategory",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "elgato-assets/imgs/actions/mainOutputDevice/mainOutputDevice",
+          "ShowTitle": false
+        }
+      ],
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "inspector.html"
+    },
+    {
+      "UUID": "com.kylemcd.wavelink.input",
+      "Name": "Microphone Gain & Mute",
+      "Tooltip": "Control an input device gain or mute.",
+      "Icon": "elgato-assets/imgs/actions/waveControl/waveControlCategory",
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "elgato-assets/imgs/actions/waveControl/waveControl",
+          "ShowTitle": false
+        }
+      ],
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "inspector.html",
+      "Encoder": {
+        "layout": "layouts/volume.json"
+      }
+    }
+  ]
+}

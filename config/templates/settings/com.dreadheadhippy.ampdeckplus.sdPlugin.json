@@ -1,0 +1,13 @@
+{
+  "clientName": "Desktop",
+  "debugMode": false,
+  "dynamicColors": true,
+  "playerUrl": "${KPM_PLEX_PLAYER_URL}",
+  "plexServerIsRelay": false,
+  "plexServerName": "${KPM_PLEX_SERVER_NAME}",
+  "plexServerUrl": "${KPM_PLEX_SERVER_URL}",
+  "plexToken": "",
+  "syncOffset": 0,
+  "textColor": "#FFFFFF",
+  "useLocalPlayer": false
+}

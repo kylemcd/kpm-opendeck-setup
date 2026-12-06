@@ -1,0 +1,322 @@
+{
+  "version": 1,
+  "name": "MasterHUB dial pages",
+  "designVersion": "0.1.0",
+  "designLanguage": "docs\\icon-design-language.md",
+  "style": {
+    "viewBox": [
+      0,
+      0,
+      240,
+      240
+    ],
+    "mode": "duotone",
+    "colorMode": "palette",
+    "strokeWidth": 9,
+    "linecap": "round",
+    "linejoin": "round",
+    "cornerRadius": 10,
+    "padding": 0,
+    "minGap": 8,
+    "allowGradients": true
+  },
+  "preview": {
+    "sizes": [
+      120,
+      240
+    ],
+    "background": "#202020",
+    "color": "#f7f7f7",
+    "accent": "#f7f7f7"
+  },
+  "icons": [
+    {
+      "status": "draft",
+      "name": "racing",
+      "file": "icons/racing.svg",
+      "category": "Dial pages",
+      "description": "Monitor and steering wheel for Racing",
+      "mustShow": [
+        "Monitor and steering wheel for Racing",
+        "White circular outline and original page color"
+      ],
+      "mustNotShow": [
+        "Embedded bitmap or enlarged thumbnail",
+        "Labels, arrows or page dots"
+      ],
+      "confusableWith": [
+        "audio",
+        "replay",
+        "streaming",
+        "programs",
+        "tools"
+      ],
+      "review": {
+        "svgSha256": "a6bd1d58bf63afc750d53a11ff773cd935ec304849b32cbf39db3879c858d6a3",
+        "fingerprint": "abb9650219be8db843278ccf4cb676148d8771dd74195bbd664e818a8aadbf2c",
+        "designVersion": "0.1.0",
+        "captureManifest": {
+          "file": "review/pass-01/evidence.json",
+          "sha256": "a55d3e526f009256a8200b636554b78c71976ab61630c53d614e156ad2390602"
+        },
+        "observer": "Codex visual inspection",
+        "observedMeaning": "A monitor above a steering wheel.",
+        "semantic": "pass",
+        "smallSize": "pass",
+        "consistency": "pass",
+        "notes": "Inspected actual Chromium dark DPR 1 matrix at 120 and native 240 CSS pixels, and the blind diagnostic sheet. Foreground/frame remain distinct, glyph edges are crisp, no foreground clipping is visible. Reviewed against the preceding raster contact sheet; page metaphors/colors and inset frame are retained. The diagnostic 24px blind view is outside intended device sizes.",
+        "evidence": [
+          {
+            "file": "review/pass-01/matrix-dark-dpr1-01.png",
+            "sha256": "c1c278a272b929feab5576b1dc21277bd7fc249199800af355d7510d089d41e7"
+          },
+          {
+            "file": "review/pass-01/blind-dark-dpr1-01.png",
+            "sha256": "fd8368655029092b466618f393ff812c67c9f8b94fa8510ca120b058e1ef5a47"
+          }
+        ],
+        "reviewedAt": "2026-12-06T20:06:28.801134+00:00"
+      }
+    },
+    {
+      "status": "draft",
+      "name": "audio",
+      "file": "icons/audio.svg",
+      "category": "Dial pages",
+      "description": "Headphones for Audio",
+      "mustShow": [
+        "Headphones for Audio",
+        "White circular outline and original page color"
+      ],
+      "mustNotShow": [
+        "Embedded bitmap or enlarged thumbnail",
+        "Labels, arrows or page dots"
+      ],
+      "confusableWith": [
+        "racing",
+        "replay",
+        "streaming",
+        "programs",
+        "tools"
+      ],
+      "review": {
+        "svgSha256": "3d788dad313edaac250730f20c9cb7fb7ff836b64f01c39a105c72a11b5fc6d4",
+        "fingerprint": "a96f4278431117b4983edc7eeda81b6a118df13ca446063593557cc5a1035463",
+        "designVersion": "0.1.0",
+        "captureManifest": {
+          "file": "review/pass-01/evidence.json",
+          "sha256": "a55d3e526f009256a8200b636554b78c71976ab61630c53d614e156ad2390602"
+        },
+        "observer": "Codex visual inspection",
+        "observedMeaning": "A pair of over-ear headphones.",
+        "semantic": "pass",
+        "smallSize": "pass",
+        "consistency": "pass",
+        "notes": "Inspected actual Chromium dark DPR 1 matrix at 120 and native 240 CSS pixels, and the blind diagnostic sheet. Foreground/frame remain distinct, glyph edges are crisp, no foreground clipping is visible. Reviewed against the preceding raster contact sheet; page metaphors/colors and inset frame are retained. The diagnostic 24px blind view is outside intended device sizes.",
+        "evidence": [
+          {
+            "file": "review/pass-01/matrix-dark-dpr1-01.png",
+            "sha256": "c1c278a272b929feab5576b1dc21277bd7fc249199800af355d7510d089d41e7"
+          },
+          {
+            "file": "review/pass-01/blind-dark-dpr1-01.png",
+            "sha256": "fd8368655029092b466618f393ff812c67c9f8b94fa8510ca120b058e1ef5a47"
+          }
+        ],
+        "reviewedAt": "2026-12-06T20:06:28.814518+00:00"
+      }
+    },
+    {
+      "status": "draft",
+      "name": "replay",
+      "file": "icons/replay.svg",
+      "category": "Dial pages",
+      "description": "Video camera for Replay",
+      "mustShow": [
+        "Video camera for Replay",
+        "White circular outline and original page color"
+      ],
+      "mustNotShow": [
+        "Embedded bitmap or enlarged thumbnail",
+        "Labels, arrows or page dots"
+      ],
+      "confusableWith": [
+        "racing",
+        "audio",
+        "streaming",
+        "programs",
+        "tools"
+      ],
+      "review": {
+        "svgSha256": "12122610bf1e32671c91c3f838424e08be211b9b3ba3f2994b0dc01fc0671285",
+        "fingerprint": "2afec68ec3bb2d48b49b466e95a07bad7b907c1dccb7edb52c32437cb2ee6ca2",
+        "designVersion": "0.1.0",
+        "captureManifest": {
+          "file": "review/pass-01/evidence.json",
+          "sha256": "a55d3e526f009256a8200b636554b78c71976ab61630c53d614e156ad2390602"
+        },
+        "observer": "Codex visual inspection",
+        "observedMeaning": "A video camera.",
+        "semantic": "pass",
+        "smallSize": "pass",
+        "consistency": "pass",
+        "notes": "Inspected actual Chromium dark DPR 1 matrix at 120 and native 240 CSS pixels, and the blind diagnostic sheet. Foreground/frame remain distinct, glyph edges are crisp, no foreground clipping is visible. Reviewed against the preceding raster contact sheet; page metaphors/colors and inset frame are retained. The diagnostic 24px blind view is outside intended device sizes.",
+        "evidence": [
+          {
+            "file": "review/pass-01/matrix-dark-dpr1-01.png",
+            "sha256": "c1c278a272b929feab5576b1dc21277bd7fc249199800af355d7510d089d41e7"
+          },
+          {
+            "file": "review/pass-01/blind-dark-dpr1-01.png",
+            "sha256": "fd8368655029092b466618f393ff812c67c9f8b94fa8510ca120b058e1ef5a47"
+          }
+        ],
+        "reviewedAt": "2026-12-06T20:06:28.827570+00:00"
+      }
+    },
+    {
+      "status": "draft",
+      "name": "streaming",
+      "file": "icons/streaming.svg",
+      "category": "Dial pages",
+      "description": "Broadcast antenna and radio waves for Streaming",
+      "mustShow": [
+        "Broadcast antenna and radio waves for Streaming",
+        "White circular outline and original page color"
+      ],
+      "mustNotShow": [
+        "Embedded bitmap or enlarged thumbnail",
+        "Labels, arrows or page dots"
+      ],
+      "confusableWith": [
+        "racing",
+        "audio",
+        "replay",
+        "programs",
+        "tools"
+      ],
+      "review": {
+        "svgSha256": "453f277a2accb15ea99a7c8f632f7276e202e87f66bb469010da9b1a511b2f20",
+        "fingerprint": "1d9b751d47642d23583be9cfbf6aff3c51090f9ae0a79cfd021f8cc78b71a154",
+        "designVersion": "0.1.0",
+        "captureManifest": {
+          "file": "review/pass-01/evidence.json",
+          "sha256": "a55d3e526f009256a8200b636554b78c71976ab61630c53d614e156ad2390602"
+        },
+        "observer": "Codex visual inspection",
+        "observedMeaning": "A central antenna with paired radio-wave arcs.",
+        "semantic": "pass",
+        "smallSize": "pass",
+        "consistency": "pass",
+        "notes": "Inspected actual Chromium dark DPR 1 matrix at 120 and native 240 CSS pixels, and the blind diagnostic sheet. Foreground/frame remain distinct, glyph edges are crisp, no foreground clipping is visible. Reviewed against the preceding raster contact sheet; page metaphors/colors and inset frame are retained. The diagnostic 24px blind view is outside intended device sizes.",
+        "evidence": [
+          {
+            "file": "review/pass-01/matrix-dark-dpr1-01.png",
+            "sha256": "c1c278a272b929feab5576b1dc21277bd7fc249199800af355d7510d089d41e7"
+          },
+          {
+            "file": "review/pass-01/blind-dark-dpr1-01.png",
+            "sha256": "fd8368655029092b466618f393ff812c67c9f8b94fa8510ca120b058e1ef5a47"
+          }
+        ],
+        "reviewedAt": "2026-12-06T20:06:28.840320+00:00"
+      }
+    },
+    {
+      "status": "draft",
+      "name": "programs",
+      "file": "icons/programs.svg",
+      "category": "Dial pages",
+      "description": "Application window with controls for Programs",
+      "mustShow": [
+        "Application window with controls for Programs",
+        "White circular outline and original page color"
+      ],
+      "mustNotShow": [
+        "Embedded bitmap or enlarged thumbnail",
+        "Labels, arrows or page dots"
+      ],
+      "confusableWith": [
+        "racing",
+        "audio",
+        "replay",
+        "streaming",
+        "tools"
+      ],
+      "review": {
+        "svgSha256": "e21e1526bc6e4c5ed28c0d56a7c349a088de38e3ee273279b732f161131d0853",
+        "fingerprint": "592fc1bd90cb9054b40774428f4136b831a538f5d325680e7e21b87507ebf84e",
+        "designVersion": "0.1.0",
+        "captureManifest": {
+          "file": "review/pass-01/evidence.json",
+          "sha256": "a55d3e526f009256a8200b636554b78c71976ab61630c53d614e156ad2390602"
+        },
+        "observer": "Codex visual inspection",
+        "observedMeaning": "An application window with a square panel and bars.",
+        "semantic": "pass",
+        "smallSize": "pass",
+        "consistency": "pass",
+        "notes": "Inspected actual Chromium dark DPR 1 matrix at 120 and native 240 CSS pixels, and the blind diagnostic sheet. Foreground/frame remain distinct, glyph edges are crisp, no foreground clipping is visible. Reviewed against the preceding raster contact sheet; page metaphors/colors and inset frame are retained. The diagnostic 24px blind view is outside intended device sizes.",
+        "evidence": [
+          {
+            "file": "review/pass-01/matrix-dark-dpr1-01.png",
+            "sha256": "c1c278a272b929feab5576b1dc21277bd7fc249199800af355d7510d089d41e7"
+          },
+          {
+            "file": "review/pass-01/blind-dark-dpr1-01.png",
+            "sha256": "fd8368655029092b466618f393ff812c67c9f8b94fa8510ca120b058e1ef5a47"
+          }
+        ],
+        "reviewedAt": "2026-12-06T20:06:28.853399+00:00"
+      }
+    },
+    {
+      "status": "draft",
+      "name": "tools",
+      "file": "icons/tools.svg",
+      "category": "Dial pages",
+      "description": "Open-ended wrench for Tools",
+      "mustShow": [
+        "Open-ended wrench for Tools",
+        "White circular outline and original page color"
+      ],
+      "mustNotShow": [
+        "Embedded bitmap or enlarged thumbnail",
+        "Labels, arrows or page dots"
+      ],
+      "confusableWith": [
+        "racing",
+        "audio",
+        "replay",
+        "streaming",
+        "programs"
+      ],
+      "review": {
+        "svgSha256": "6df9d8fdcdb107b0e939c1a0795d1ac3a671d1458a93fcc39f1bb1b9bc5b8762",
+        "fingerprint": "cd45be7ccf901b8994cf75cdb3155425a3d91ec73e98d84e0ac6df5079287561",
+        "designVersion": "0.1.0",
+        "captureManifest": {
+          "file": "review/pass-01/evidence.json",
+          "sha256": "a55d3e526f009256a8200b636554b78c71976ab61630c53d614e156ad2390602"
+        },
+        "observer": "Codex visual inspection",
+        "observedMeaning": "An open-ended wrench angled upward.",
+        "semantic": "pass",
+        "smallSize": "pass",
+        "consistency": "pass",
+        "notes": "Inspected actual Chromium dark DPR 1 matrix at 120 and native 240 CSS pixels, and the blind diagnostic sheet. Foreground/frame remain distinct, glyph edges are crisp, no foreground clipping is visible. Reviewed against the preceding raster contact sheet; page metaphors/colors and inset frame are retained. The diagnostic 24px blind view is outside intended device sizes.",
+        "evidence": [
+          {
+            "file": "review/pass-01/matrix-dark-dpr1-01.png",
+            "sha256": "c1c278a272b929feab5576b1dc21277bd7fc249199800af355d7510d089d41e7"
+          },
+          {
+            "file": "review/pass-01/blind-dark-dpr1-01.png",
+            "sha256": "fd8368655029092b466618f393ff812c67c9f8b94fa8510ca120b058e1ef5a47"
+          }
+        ],
+        "reviewedAt": "2026-12-06T20:06:28.866323+00:00"
+      }
+    }
+  ]
+}

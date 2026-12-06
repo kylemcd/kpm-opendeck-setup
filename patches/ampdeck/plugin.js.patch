@@ -1,0 +1,106 @@
+diff --git a/plugin.js b/plugin.js
+index d935022..3b8d6b6 100644
+--- a/plugin.js
++++ b/plugin.js
+@@ -1,6 +1,56 @@
+ (function () {
+     'use strict';
+ 
++
++// Local MasterHUB music readout integration.
++/* Browser-side gesture feedback for Ampdeck. This module runs inside its existing plugin scope. */
++function createMasterhubMusicFeedback({ state, post, now = Date.now }) {
++  let pending = null, previous = '', backgroundSignature = '', backgroundAt = 0;
++  function title() { return String(state.currentTrack?.title || state.currentTrack?.name || 'Plexamp').slice(0, 160); }
++  function media() {
++    const track = state.currentTrack || {}, expectedArt = track.thumb || track.parentThumb || track.grandparentThumb;
++    return { title: title(), artist: String(track.grandparentTitle || track.artist || '').slice(0, 160), album: String(track.parentTitle || track.album || '').slice(0, 160),
++      artwork: !expectedArt || state.currentAlbumArtPath === expectedArt ? String(state.currentAlbumArt || '') : '', playbackState: state.playbackState || '' };
++  }
++  function publish(operation, detail) {
++    if (!pending || now() >= pending.expiresAt) return;
++    const music = media();
++    const signature = JSON.stringify([operation, detail, music]);
++    if (signature === previous) return;
++    previous = signature;
++    try { Promise.resolve(post({ operation, detail, ...music, expiresAt: pending.expiresAt })).catch(() => {}); } catch {}
++  }
++  function begin(context, operation) {
++    if (!String(context).startsWith('mh-0202-')) return;
++    pending = { operation, expiresAt: now() + 3000, initialTrack: title(), initialPlayback: state.playbackState }; previous = '';
++    publish(operation, operation === 'next' || operation === 'previous' ? 'Plexamp' : title());
++  }
++  function refresh() {
++    const music = media(), at = now();
++    const playing = state.playbackState === 'playing' && Boolean(state.currentTrack);
++    const signature = JSON.stringify([playing, music]);
++    const changed = signature !== backgroundSignature;
++    if (changed || playing && at - backgroundAt >= 2000) {
++      backgroundSignature = signature; backgroundAt = at;
++      const packet = { operation: 'nowplaying', background: true, heartbeat: !changed, detail: '', sentAt: at, expiresAt: at + 8000, playbackState: playing ? 'playing' : state.playbackState || 'stopped', ...(changed ? music : {}) };
++      if (!playing) packet.playbackState = state.playbackState === 'playing' ? 'stopped' : state.playbackState || 'stopped';
++      try { Promise.resolve(post(packet)).then(result => { if (result?.status === 409) backgroundSignature = ''; }).catch(() => { backgroundSignature = ''; }); } catch { backgroundSignature = ''; }
++    }
++    if (!pending || now() >= pending.expiresAt) return;
++    if (pending.operation === 'playpause') {
++      if (state.playbackState !== pending.initialPlayback && (state.playbackState === 'playing' || state.playbackState === 'paused')) publish(state.playbackState, title());
++    } else publish(pending.operation, title());
++  }
++  return { begin, refresh };
++}
++if (typeof module !== 'undefined') module.exports = { createMasterhubMusicFeedback };
++
++let masterhubMusicFeedback;
++function getMasterhubMusicFeedback() {
++  return masterhubMusicFeedback ||= createMasterhubMusicFeedback({ state, post: packet => fetch("http://127.0.0.1:18884/music", { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Masterhub-Readout': "__MASTERHUB_READOUT_KEY__" }, body: JSON.stringify(packet) }) });
++}
++function masterhubMusicReadout(context, operation) { getMasterhubMusicFeedback().begin(context, operation); }
++
+     /**
+      * Application Constants
+      * Centralized configuration values
+@@ -1975,6 +2025,7 @@
+                 );
+                 
+                 state.currentAlbumArt = dataUrl;
++                state.currentAlbumArtPath = thumbPath;
+                 
+                 // Extract dominant color
+                 const color = await this.extractDominantColor(dataUrl);
+@@ -4071,6 +4122,7 @@
+      * @param {string} subtitle - Optional subtitle (value display)
+      */
+     function showStripOverlay(context, title, subtitle = null) {
++        if (title === "NEXT" || title === "PREVIOUS") masterhubMusicReadout(context, title.toLowerCase());
+         // Clear any existing timer to prevent premature dismissal
+         const existingOverlay = state.getStripOverlay(context);
+         if (existingOverlay?.timer) {
+@@ -4687,7 +4739,7 @@
+             return;
+         }
+ 
+-        if (state.playbackState === 'stopped' || state.playbackState === 'idle') return; // Plexamp not running — ignore volume/skip/rating dial input
++        if (state.playbackState === 'stopped' || state.playbackState === 'idle') { masterhubMusicReadout(context, 'offline'); return; } // Keep knob feedback visible while Plexamp is unavailable.
+ 
+         // Handle dial rotation based on user's configured action
+         if (dialAction === 'skip') {
+@@ -4767,8 +4819,9 @@
+             return;
+         }
+ 
+-        if (state.playbackState === 'stopped' || state.playbackState === 'idle') return; // togglePlayPause needs Plexamp running
+-        playbackController.togglePlayPause();
++        if (state.playbackState === 'stopped' || state.playbackState === 'idle') { masterhubMusicReadout(context, 'offline'); return; }
++        masterhubMusicReadout(context, 'playpause');
++        playbackController.togglePlayPause().then(() => { masterhubMusicFeedback?.refresh(); setTimeout(pollTimeline, 100); });
+     }
+ 
+     function onDialUp(data) {
+@@ -5260,6 +5313,7 @@
+     }
+ 
+     function updateAllDisplays() {
++        getMasterhubMusicFeedback().refresh();
+         state.getAllContexts().forEach(context => {
+             updateDisplay(context);
+         });

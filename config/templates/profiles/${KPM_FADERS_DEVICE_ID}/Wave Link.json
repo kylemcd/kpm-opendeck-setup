@@ -1,0 +1,426 @@
+{
+  "infobars": [],
+  "keys": [],
+  "sliders": [
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": true,
+        "encoder": {
+          "background": "",
+          "icon": "",
+          "layout": "layouts/volume.json",
+          "stack_color": "",
+          "trigger_description": {
+            "long_touch": "",
+            "push": "",
+            "rotate": "",
+            "touch": ""
+          }
+        },
+        "icon": "plugins/com.kylemcd.wavelink.sdPlugin/elgato-assets/imgs/actions/channelLevel/channelLevelCategory.svg",
+        "name": "Channel Volume & Mute",
+        "plugin": "com.kylemcd.wavelink.sdPlugin",
+        "property_inspector": "plugins/com.kylemcd.wavelink.sdPlugin/inspector.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/com.kylemcd.wavelink.sdPlugin/elgato-assets/imgs/actions/channelLevel/channelLevel.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Control a channel in a selected mix.",
+        "uuid": "com.kylemcd.wavelink.channel",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Encoder.0.0",
+      "current_state": 0,
+      "settings": {
+        "actionStyle": "SliderAndLevelmeterHorizontal",
+        "actionSubtype": "Adjust",
+        "adjustValue": 1,
+        "exclusive": true,
+        "faderPart": "first",
+        "mixId": "${KPM_WAVELINK_PERSONAL_MIX_ID}",
+        "muteState": "toggle",
+        "setValue": 50,
+        "step": 1,
+        "targetId": "${KPM_WAVELINK_GAME_CHANNEL_ID}"
+      },
+      "states": [
+        {
+          "alignment": "middle",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/com.kylemcd.wavelink.sdPlugin/elgato-assets/imgs/actions/channelLevel/channelLevelCategory.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": true,
+        "encoder": {
+          "background": "",
+          "icon": "",
+          "layout": "layouts/volume.json",
+          "stack_color": "",
+          "trigger_description": {
+            "long_touch": "",
+            "push": "",
+            "rotate": "",
+            "touch": ""
+          }
+        },
+        "icon": "plugins/com.kylemcd.wavelink.sdPlugin/elgato-assets/imgs/actions/channelLevel/channelLevelCategory.svg",
+        "name": "Channel Volume & Mute",
+        "plugin": "com.kylemcd.wavelink.sdPlugin",
+        "property_inspector": "plugins/com.kylemcd.wavelink.sdPlugin/inspector.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/com.kylemcd.wavelink.sdPlugin/elgato-assets/imgs/actions/channelLevel/channelLevel.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Control a channel in a selected mix.",
+        "uuid": "com.kylemcd.wavelink.channel",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Encoder.1.0",
+      "current_state": 0,
+      "settings": {
+        "actionStyle": "SliderAndLevelmeterHorizontal",
+        "actionSubtype": "Adjust",
+        "adjustValue": 1,
+        "exclusive": true,
+        "faderPart": "first",
+        "mixId": "${KPM_WAVELINK_PERSONAL_MIX_ID}",
+        "muteState": "toggle",
+        "setValue": 50,
+        "step": 1,
+        "targetId": "${KPM_WAVELINK_CHAT_CHANNEL_ID}"
+      },
+      "states": [
+        {
+          "alignment": "middle",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/com.kylemcd.wavelink.sdPlugin/elgato-assets/imgs/actions/channelLevel/channelLevelCategory.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": true,
+        "encoder": {
+          "background": "",
+          "icon": "",
+          "layout": "layouts/volume.json",
+          "stack_color": "",
+          "trigger_description": {
+            "long_touch": "",
+            "push": "",
+            "rotate": "",
+            "touch": ""
+          }
+        },
+        "icon": "plugins/com.kylemcd.wavelink.sdPlugin/elgato-assets/imgs/actions/channelLevel/channelLevelCategory.svg",
+        "name": "Channel Volume & Mute",
+        "plugin": "com.kylemcd.wavelink.sdPlugin",
+        "property_inspector": "plugins/com.kylemcd.wavelink.sdPlugin/inspector.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/com.kylemcd.wavelink.sdPlugin/elgato-assets/imgs/actions/channelLevel/channelLevel.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Control a channel in a selected mix.",
+        "uuid": "com.kylemcd.wavelink.channel",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Encoder.2.0",
+      "current_state": 0,
+      "settings": {
+        "actionStyle": "SliderAndLevelmeterHorizontal",
+        "actionSubtype": "Adjust",
+        "adjustValue": 1,
+        "exclusive": true,
+        "faderPart": "first",
+        "mixId": "${KPM_WAVELINK_PERSONAL_MIX_ID}",
+        "muteState": "toggle",
+        "setValue": 50,
+        "step": 1,
+        "targetId": "${KPM_WAVELINK_MUSIC_CHANNEL_ID}"
+      },
+      "states": [
+        {
+          "alignment": "middle",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/com.kylemcd.wavelink.sdPlugin/elgato-assets/imgs/actions/channelLevel/channelLevelCategory.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": true,
+        "encoder": {
+          "background": "",
+          "icon": "",
+          "layout": "layouts/volume.json",
+          "stack_color": "",
+          "trigger_description": {
+            "long_touch": "",
+            "push": "",
+            "rotate": "",
+            "touch": ""
+          }
+        },
+        "icon": "plugins/com.kylemcd.wavelink.sdPlugin/elgato-assets/imgs/actions/channelLevel/channelLevelCategory.svg",
+        "name": "Channel Volume & Mute",
+        "plugin": "com.kylemcd.wavelink.sdPlugin",
+        "property_inspector": "plugins/com.kylemcd.wavelink.sdPlugin/inspector.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/com.kylemcd.wavelink.sdPlugin/elgato-assets/imgs/actions/channelLevel/channelLevel.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Control a channel in a selected mix.",
+        "uuid": "com.kylemcd.wavelink.channel",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Encoder.3.0",
+      "current_state": 0,
+      "settings": {
+        "actionStyle": "SliderAndLevelmeterHorizontal",
+        "actionSubtype": "Adjust",
+        "adjustValue": 1,
+        "exclusive": true,
+        "faderPart": "first",
+        "mixId": "${KPM_WAVELINK_PERSONAL_MIX_ID}",
+        "muteState": "toggle",
+        "setValue": 50,
+        "step": 1,
+        "targetId": "${KPM_WAVELINK_BROWSER_CHANNEL_ID}"
+      },
+      "states": [
+        {
+          "alignment": "middle",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/com.kylemcd.wavelink.sdPlugin/elgato-assets/imgs/actions/channelLevel/channelLevelCategory.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": true,
+        "encoder": {
+          "background": "",
+          "icon": "",
+          "layout": "layouts/volume.json",
+          "stack_color": "",
+          "trigger_description": {
+            "long_touch": "",
+            "push": "",
+            "rotate": "",
+            "touch": ""
+          }
+        },
+        "icon": "plugins/com.kylemcd.wavelink.sdPlugin/elgato-assets/imgs/actions/channelLevel/channelLevelCategory.svg",
+        "name": "Channel Volume & Mute",
+        "plugin": "com.kylemcd.wavelink.sdPlugin",
+        "property_inspector": "plugins/com.kylemcd.wavelink.sdPlugin/inspector.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#FFFFFF",
+            "family": "Liberation Sans",
+            "image": "plugins/com.kylemcd.wavelink.sdPlugin/elgato-assets/imgs/actions/channelLevel/channelLevel.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 16,
+            "stroke_colour": "#000000",
+            "stroke_size": 3,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Control a channel in a selected mix.",
+        "uuid": "com.kylemcd.wavelink.channel",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Encoder.4.0",
+      "current_state": 0,
+      "settings": {
+        "actionStyle": "SliderAndLevelmeterHorizontal",
+        "actionSubtype": "Adjust",
+        "adjustValue": 1,
+        "exclusive": true,
+        "faderPart": "first",
+        "mixId": "all",
+        "muteState": "toggle",
+        "setValue": 50,
+        "step": 1,
+        "targetId": "${KPM_WAVELINK_MICROPHONE_CHANNEL_ID}"
+      },
+      "states": [
+        {
+          "alignment": "middle",
+          "background_colour": "#000000",
+          "colour": "#FFFFFF",
+          "family": "Liberation Sans",
+          "image": "plugins/com.kylemcd.wavelink.sdPlugin/elgato-assets/imgs/actions/channelLevel/channelLevelCategory.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 16,
+          "stroke_colour": "#000000",
+          "stroke_size": 3,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    }
+  ]
+}

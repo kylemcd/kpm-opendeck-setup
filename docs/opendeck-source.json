@@ -1,0 +1,840 @@
+{
+  "upstream": "https://github.com/nekename/OpenDeck",
+  "commit": "010bee1affb28e02ba5bdb961a1785fd680391f8",
+  "files": [
+    {
+      "file": ".fossim.json",
+      "sha256": "6cab0f2131e84fcef935f91c6d107185262c8742bb3c8541b714ad2b882a812d"
+    },
+    {
+      "file": ".gitattributes",
+      "sha256": "c7bf9c22a4d8878ec5bfac968034c7bb0c9745d804bc113bd6502cd08cb40169"
+    },
+    {
+      "file": ".github/ISSUE_TEMPLATE/bug_report.md",
+      "sha256": "9999553ba838a2e5798af6a6aa669c43152a62f91f0a9af5eccb25e80a8b2da8"
+    },
+    {
+      "file": ".github/ISSUE_TEMPLATE/feature_request.md",
+      "sha256": "c291cfb6969fe77beec62f0a119eb94490360128bc5d2f9ac50ef6b7101266d4"
+    },
+    {
+      "file": ".github/pull_request_template.md",
+      "sha256": "ada2940d8291b03bca9c265a704b6c7accbfa9078660581d85d975be59140598"
+    },
+    {
+      "file": ".github/readme/mainmenu.png",
+      "sha256": "478c9a081911600b66b6f91d12989a6b0ed0bbc2460b0afad04e700ae567f376"
+    },
+    {
+      "file": ".github/readme/multiaction.png",
+      "sha256": "13cbdd6209c30ee7918d89ba1ccb7631762cdc474deb170f19e089a33dd305be"
+    },
+    {
+      "file": ".github/readme/plugins.png",
+      "sha256": "20835a2db812de0f7caebf1065e5f51c7b35f59764c6a0f37eed541b588cc5b8"
+    },
+    {
+      "file": ".github/readme/profiles.png",
+      "sha256": "e44d318866bb705a9bea24e6f3d63bc8a1baef89b257e96d89d284e17d38fe70"
+    },
+    {
+      "file": ".github/workflows/publish.yml",
+      "sha256": "d00d06b452a80c54f80caea6aaf1f88370bd8c4f6a8341def0fc0ebfa2ea1c28"
+    },
+    {
+      "file": ".gitignore",
+      "sha256": "08d88fdc94ab8e0d53fdbcada582e6ef02e2c694c08fc2258ad8f6a9ba0fd17f"
+    },
+    {
+      "file": ".gitmodules",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": ".prettierignore",
+      "sha256": "81ba6280416252441b527e475dd506318f5aa40805a8da7d3fb58e31031761cc"
+    },
+    {
+      "file": ".vscode/OpenDeck.code-workspace",
+      "sha256": "7bd657c30c3a3b395acb27f33e969f9b1b33acaf422d4379c1d63247aa8b78a3"
+    },
+    {
+      "file": ".vscode/launch.json",
+      "sha256": "9447e8dc7fff77098b26cf72d22b7f0139be0be0d22fae45efa59aabe07504d8"
+    },
+    {
+      "file": ".vscode/tasks.json",
+      "sha256": "764f4e655722ada0fbd5d38307279b892bcc5fb3d197fb37ed98384e599e281b"
+    },
+    {
+      "file": "AGENTS.md",
+      "sha256": "774196c15fee65aec653169986cab71e8bea6e8e3b4c29f5c8a2df015e6507da"
+    },
+    {
+      "file": "LICENSE.md",
+      "sha256": "cc5470feed66192387f06ae93aed0bd4fefae5a5fd7c1e54a4acf4ea64f1028b"
+    },
+    {
+      "file": "LOCAL_CHANGES.md",
+      "sha256": "e96df22eeeecbf50d41cc361546506e820e0a990537938c80df20528219de79b"
+    },
+    {
+      "file": "README.md",
+      "sha256": "e26b201d68ae1aeae89ff51efb69e41626c1ef9b9308b05a233ec08d7459fa32"
+    },
+    {
+      "file": "deno.json",
+      "sha256": "e1115fec9ae4547e54202b2738baae1cf0fcdd52443ca58719bae23526eef44a"
+    },
+    {
+      "file": "deno.lock",
+      "sha256": "27f266d14d1e1852d3b4207b67e46b46a947d92e86b68664fea082cc9b427106"
+    },
+    {
+      "file": "install_opendeck.sh",
+      "sha256": "5ed8a3bd1d73f25c900288470a663631ebd02c065e4976230525a509580aa83e"
+    },
+    {
+      "file": "package.json",
+      "sha256": "acd1c4d45f3482b8f842e73e74c3dfa40cb14f3f96a66ec78aeaed85873494fd"
+    },
+    {
+      "file": "plugins/com.amansprojects.starterpack.sdPlugin/Cargo.lock",
+      "sha256": "47bab36ccbaa232437d794f68c743ec4ccb0c1313272957d7ec52fe0f80e9657"
+    },
+    {
+      "file": "plugins/com.amansprojects.starterpack.sdPlugin/Cargo.toml",
+      "sha256": "400b4b236a200c9007ea4c9b09742c89cea6df28dfbdb3d54d030ac3cbd6fd4f"
+    },
+    {
+      "file": "plugins/com.amansprojects.starterpack.sdPlugin/assets/icons/deviceBrightness.png",
+      "sha256": "916a338bba7b58361514f63b299a4901db94450c6d41b56ea73a358c57bf3d9c"
+    },
+    {
+      "file": "plugins/com.amansprojects.starterpack.sdPlugin/assets/icons/inputSimulation.png",
+      "sha256": "e4c75e0370c783d5132a60fb5e84ecc0ab3ac2f47784f7cd9ad2dcfdbd8acd10"
+    },
+    {
+      "file": "plugins/com.amansprojects.starterpack.sdPlugin/assets/icons/openUrl.png",
+      "sha256": "3b85a06f421204f172309500ff87e4ad9527fcba6741c8767585b28a9d0c296c"
+    },
+    {
+      "file": "plugins/com.amansprojects.starterpack.sdPlugin/assets/icons/plugin.png",
+      "sha256": "3a6c65451175ae9465ecdd5c442b03fc129198a8d5726ab1144f9f94876d6a82"
+    },
+    {
+      "file": "plugins/com.amansprojects.starterpack.sdPlugin/assets/icons/runCommand.png",
+      "sha256": "1d7685e51a35282b6003fde12f31382032cd0300aa1064ef5dd6b4e2daaaec33"
+    },
+    {
+      "file": "plugins/com.amansprojects.starterpack.sdPlugin/assets/icons/switchProfile.png",
+      "sha256": "c6632d6f60c63061c4f260a4aaedfd1c757510565a353e35fed23f0ce84b54a9"
+    },
+    {
+      "file": "plugins/com.amansprojects.starterpack.sdPlugin/assets/layouts/page-dial.json",
+      "sha256": "61ce371600fe28d336776b2c9ed096cb36b6b62257091d6dd9082348b2d3bcbf"
+    },
+    {
+      "file": "plugins/com.amansprojects.starterpack.sdPlugin/assets/manifest.json",
+      "sha256": "da09a9bdf32ebecee2f4f7d2f31e39a413bffdf6a6f3702d856e0c58ce518ec5"
+    },
+    {
+      "file": "plugins/com.amansprojects.starterpack.sdPlugin/assets/propertyInspector/check.svg",
+      "sha256": "e89c8d1300dd6c2e6d663233835b83e006b2a07b1fac5c69baa45b8a2162f1ac"
+    },
+    {
+      "file": "plugins/com.amansprojects.starterpack.sdPlugin/assets/propertyInspector/deviceBrightness.html",
+      "sha256": "6ad2784fb3945b0f0f0a97d720dd36b1f4384b360cc52796f70c08ab87d61e07"
+    },
+    {
+      "file": "plugins/com.amansprojects.starterpack.sdPlugin/assets/propertyInspector/inputSimulation.html",
+      "sha256": "56baa99ac90e6d607987cf9f440cc6dd63abc4806f35b171456f2e56684dc8e4"
+    },
+    {
+      "file": "plugins/com.amansprojects.starterpack.sdPlugin/assets/propertyInspector/openUrl.html",
+      "sha256": "19a6b79472ab7efb586108e979d022c620126ecc76d46dfb4534b0be40c83b9f"
+    },
+    {
+      "file": "plugins/com.amansprojects.starterpack.sdPlugin/assets/propertyInspector/runCommand.html",
+      "sha256": "0ac9d84ba5ebc8c199ba70f197dd2948bc1014931fd40d8886fc5a9537aa65c9"
+    },
+    {
+      "file": "plugins/com.amansprojects.starterpack.sdPlugin/assets/propertyInspector/sdpi.css",
+      "sha256": "adf0d9e8ced9b693aa918223fc534dc5d1125c7e4a0ffdd4f2cec084044ea04d"
+    },
+    {
+      "file": "plugins/com.amansprojects.starterpack.sdPlugin/assets/propertyInspector/switchProfile.html",
+      "sha256": "4ae0c88cbe9a7289ed25dd7f7f354c78126f07551ca146e5ad41e0e26eeb87f9"
+    },
+    {
+      "file": "plugins/com.amansprojects.starterpack.sdPlugin/build.ts",
+      "sha256": "cc996ac097ebd2b644b20e472d503e29278000bf99afd4c34c84e0fb88cf10ae"
+    },
+    {
+      "file": "plugins/com.amansprojects.starterpack.sdPlugin/rustfmt.toml",
+      "sha256": "7f3bc6f074d3fcf803592a122bc1309b984d03e1ee22284a03d0fd51ed988a87"
+    },
+    {
+      "file": "plugins/com.amansprojects.starterpack.sdPlugin/src/device_brightness.rs",
+      "sha256": "31d99fc79f269626c243ec3a2d9f4e89e14c6ce53c833c245d47052ec815d1cd"
+    },
+    {
+      "file": "plugins/com.amansprojects.starterpack.sdPlugin/src/dial_osd.rs",
+      "sha256": "dc349696e0ecb41d03bcd9fd95c72b5805bc96497ffaf93b0bb57baffa21667a"
+    },
+    {
+      "file": "plugins/com.amansprojects.starterpack.sdPlugin/src/input_simulation.rs",
+      "sha256": "30d45809adeb190883090cb84a33fc0da977155ab41e5680e299e37b2a9b1ba9"
+    },
+    {
+      "file": "plugins/com.amansprojects.starterpack.sdPlugin/src/main.rs",
+      "sha256": "68de57506247b9a80b9235b22ab6ccad9a68ddf8f446fe82b7ac65ba3c303b7f"
+    },
+    {
+      "file": "plugins/com.amansprojects.starterpack.sdPlugin/src/open_url.rs",
+      "sha256": "57b1bfb7b839f523a06ee91a5a74d7695d94941aece3b25549ccb41a38837bf3"
+    },
+    {
+      "file": "plugins/com.amansprojects.starterpack.sdPlugin/src/page_dial.rs",
+      "sha256": "b9e08cdb8b06b98e601623188e88d835375137cb68234864fc9bf283fe04bc22"
+    },
+    {
+      "file": "plugins/com.amansprojects.starterpack.sdPlugin/src/run_command.rs",
+      "sha256": "ee8b0c4a73c77a511d64788e3fd4fc34b8a45cea2bacb1f18c6e09d1ef022d63"
+    },
+    {
+      "file": "plugins/com.amansprojects.starterpack.sdPlugin/src/switch_profile.rs",
+      "sha256": "281f5957b635f81128c55f32782b017b424cbad98abc02ae104347b370538206"
+    },
+    {
+      "file": "product_name.txt",
+      "sha256": "2d7887e17e9f0447c6e1845b2412caee9b0f46131653e91270aeeed02cfcc48f"
+    },
+    {
+      "file": "scripts/bump_version.ts",
+      "sha256": "a417d431b9285bbabc4db1692cd584230f42aae7d0a216b2124679908eb0093d"
+    },
+    {
+      "file": "src-tauri/Cargo.lock",
+      "sha256": "5dab1396cf2bd0eabbf63338b176f519a47bcf36f714e7053d596db523224f6e"
+    },
+    {
+      "file": "src-tauri/Cargo.toml",
+      "sha256": "75a630b696e83ada66e29323b6c5f211f57e875dfd03d0650b2de9388cd45c1a"
+    },
+    {
+      "file": "src-tauri/Info.plist",
+      "sha256": "8b6d3d991551d0f0de30efe43cee6389167d203a143a25625bef1d971c7b097a"
+    },
+    {
+      "file": "src-tauri/build.rs",
+      "sha256": "757ea7ae424e8f848e484ffcbafd003dfb9adaee735c4e6a33c92c12baa041f2"
+    },
+    {
+      "file": "src-tauri/bundle/40-streamdeck.rules",
+      "sha256": "110e131d42d325956632d7dc2cf27b69b259c926c79b628434f762bc4fe43f5e"
+    },
+    {
+      "file": "src-tauri/bundle/opendeck.desktop",
+      "sha256": "04cca9d59eb697c06cac5b04089c27413fe5226af8b8c31288e25bf910dada7a"
+    },
+    {
+      "file": "src-tauri/bundle/opendeck.metainfo.xml",
+      "sha256": "07ba7d48a81a043d9f1d06e95b53368a1950c23fbfe7d5ca4fb52a64d1c0c488"
+    },
+    {
+      "file": "src-tauri/capabilities/corsfetch.json",
+      "sha256": "1340b990b6e0a8c3d41033a3330d73833034486298e1ee5f294094a28a7420f8"
+    },
+    {
+      "file": "src-tauri/capabilities/main.json",
+      "sha256": "b8ea1345edfa3612101a7ff3394e005dd489f5ad1e36c610cb2bef141087dc11"
+    },
+    {
+      "file": "src-tauri/icons/icon.icns",
+      "sha256": "15f28f6f9228aed78d8b75d0c3277f1f87151b06fcc37aa915d8c9d1e88260e3"
+    },
+    {
+      "file": "src-tauri/icons/icon.ico",
+      "sha256": "6df2305ecfcfcfe601ce539b797f0941fb3ee0660a766960062698521f9fd23d"
+    },
+    {
+      "file": "src-tauri/icons/icon.png",
+      "sha256": "d36bbbb01b8a29205a539baaf83bf007159bb3111679e18bac05b04f939fb882"
+    },
+    {
+      "file": "src-tauri/rustfmt.toml",
+      "sha256": "78198f7bb4594a371d3a31994b55b7d9f154024c74d882bbdce4892a43624f07"
+    },
+    {
+      "file": "src-tauri/src/application_watcher.rs",
+      "sha256": "fc95138321a4fcbb2d4203616b0fdb16c1a0d1466c24bcaff28e9b272a9fa9b1"
+    },
+    {
+      "file": "src-tauri/src/device_sleep.rs",
+      "sha256": "b199cdb8f6212650e97f7807a1953b53bd69cc346e67302d25b04e06cfa2ce31"
+    },
+    {
+      "file": "src-tauri/src/elgato.rs",
+      "sha256": "8a8517d213420e41a5a7d51df96d5563c4767d65760c69efe7f3aa55d0cae081"
+    },
+    {
+      "file": "src-tauri/src/encoder_layouts.rs",
+      "sha256": "d25b71c959991904f2ff9c1340f02953c5022fbf008fa5fbd301ebef5fa2ac28"
+    },
+    {
+      "file": "src-tauri/src/events/frontend/instances.rs",
+      "sha256": "446ee304ea13a39f912c5cd2b3aacedb31168628988832909456932e16c737ab"
+    },
+    {
+      "file": "src-tauri/src/events/frontend/mod.rs",
+      "sha256": "60e3b20efe82579c46be9928f448aa57836e85204e733ebb22e81f89d602a24d"
+    },
+    {
+      "file": "src-tauri/src/events/frontend/plugins.rs",
+      "sha256": "b7ee73e4ac190c51f86e94ea4142000830a08ae0eeaf4909c4366a5b06f7bf35"
+    },
+    {
+      "file": "src-tauri/src/events/frontend/profiles.rs",
+      "sha256": "115ce3d812e649676e9a4049eadcc5573f5c8638d9394897663bebf1501173f1"
+    },
+    {
+      "file": "src-tauri/src/events/frontend/property_inspector.rs",
+      "sha256": "0bf4d67d6e9c6e8e322d48c37631b9437dca6f6848cabda5b694ee79024b2ea3"
+    },
+    {
+      "file": "src-tauri/src/events/frontend/settings.rs",
+      "sha256": "11f829bb6abd9b427628817756f9d0fa823298c92c8e50b0f985ebe1983d0cda"
+    },
+    {
+      "file": "src-tauri/src/events/inbound/devices.rs",
+      "sha256": "2f8ef28c5225678571d9c9712e4af92bbd37e79eb8c19c41fa13b806eb0d632f"
+    },
+    {
+      "file": "src-tauri/src/events/inbound/misc.rs",
+      "sha256": "5e8aaf5e5d7e33ee7d7b5edabffc5d1f34f0c2b926b826ff51b7f7bf0f74213e"
+    },
+    {
+      "file": "src-tauri/src/events/inbound/mod.rs",
+      "sha256": "1a93f4ad967ff71ad8231b5619494969b2343bcaace4b93bbf1634835d34f405"
+    },
+    {
+      "file": "src-tauri/src/events/inbound/property_inspector.rs",
+      "sha256": "dbdb399e8e17fe846b7e26f9c3a42b05358a1ed31263a189887fda40ff4b98e6"
+    },
+    {
+      "file": "src-tauri/src/events/inbound/settings.rs",
+      "sha256": "e44be41139bda78dd9b75442ae323c9852d1cb76dd93a8d30cfe281f15755acd"
+    },
+    {
+      "file": "src-tauri/src/events/inbound/states.rs",
+      "sha256": "73f832fc8b9bc8ac81775ca4aea13bb5eab15d87ed0239ec49f787bf1bf0953b"
+    },
+    {
+      "file": "src-tauri/src/events/mod.rs",
+      "sha256": "48bee73db02a2ee51419856c5f0d78f7de296662fea807dd3b79f86af355ccc6"
+    },
+    {
+      "file": "src-tauri/src/events/outbound/applications.rs",
+      "sha256": "c1958e40bb3e63f38f07958f1721061c36b0f4ce62f6876be9c98865a5d43b1b"
+    },
+    {
+      "file": "src-tauri/src/events/outbound/deep_link.rs",
+      "sha256": "3a08465cd8483baa6ade88893c694549631d8bba9cc12638a788fc67c88e93ee"
+    },
+    {
+      "file": "src-tauri/src/events/outbound/devices.rs",
+      "sha256": "4933835285d370a6fc1aa09ccaa188ac06cd8ec3ba48c460c2d7a43edcc1fd57"
+    },
+    {
+      "file": "src-tauri/src/events/outbound/encoder.rs",
+      "sha256": "aa90c8ea52b11c9ad522f48ff43c108d5c5d90f257207662f11e5238b360c2bb"
+    },
+    {
+      "file": "src-tauri/src/events/outbound/keypad.rs",
+      "sha256": "06d80a49f9850466f1cccf4f0bbc5156197e51953156056840e5725f26e20e0d"
+    },
+    {
+      "file": "src-tauri/src/events/outbound/misc.rs",
+      "sha256": "2864ea103898f13747b09cbf042ce996c686d5394c9bda80f638e8abe2e6c285"
+    },
+    {
+      "file": "src-tauri/src/events/outbound/mod.rs",
+      "sha256": "c989fccbaa8fce829cb16ca96ecc85b06dfbc20896dc5506341e7dbbd2cbbedd"
+    },
+    {
+      "file": "src-tauri/src/events/outbound/property_inspector.rs",
+      "sha256": "e7d0a5d62ea890aae64c1a0d2720a7b36c4e45b26d0c14c5dfda2500c9f11b45"
+    },
+    {
+      "file": "src-tauri/src/events/outbound/settings.rs",
+      "sha256": "740e140caa1e0d9a1afc6a20347544fb9c7bc8d9b0cc2f84afcabbfde19fce7b"
+    },
+    {
+      "file": "src-tauri/src/events/outbound/states.rs",
+      "sha256": "9de42a8c8fc99cf0221decc8e6b7bfb7fe170356edc15a0fb25243a2d0e0628e"
+    },
+    {
+      "file": "src-tauri/src/events/outbound/will_appear.rs",
+      "sha256": "9aa8a50d2dcab07f676a2bc7e7b13ca2a7c2986eba03dcc70074152c57a91fbd"
+    },
+    {
+      "file": "src-tauri/src/main.rs",
+      "sha256": "bc2492c288f3509055cea21b65d97274669e6ee9abf330293adcd6a4b0745bc8"
+    },
+    {
+      "file": "src-tauri/src/plugins/info_param.rs",
+      "sha256": "7a968f72bdf4d93ac55caae30922ede101803de485948c826fd87d1a47b7dbcb"
+    },
+    {
+      "file": "src-tauri/src/plugins/manifest.rs",
+      "sha256": "a68e17bdee3ae685e410052d0a9af09529822739ea4048095df02257fa406792"
+    },
+    {
+      "file": "src-tauri/src/plugins/mod.rs",
+      "sha256": "7d2a922b7052b413b86a3893b188b16db1ce13c602334875c37bc1c358f842b4"
+    },
+    {
+      "file": "src-tauri/src/plugins/webserver.rs",
+      "sha256": "fab91d2d154f6136523531f24734d1d3d77b9dfb98776cc9949edaff1c01ec13"
+    },
+    {
+      "file": "src-tauri/src/power_events.rs",
+      "sha256": "dcb03b2bb731a4bb537bea49b51287f3f52c50cd7837e68f0cdaa87fbe29146a"
+    },
+    {
+      "file": "src-tauri/src/shared.rs",
+      "sha256": "a182dcfd7b7c6d8897e03ac16a08e02e3fafb48b7d244d92f5b9655a625805ce"
+    },
+    {
+      "file": "src-tauri/src/store/mod.rs",
+      "sha256": "8f11634b31b4cfd34f3c55f8dbfc505bc94169e7b5a2bb381a9a8067dd575b5a"
+    },
+    {
+      "file": "src-tauri/src/store/profiles.rs",
+      "sha256": "29a8b15abbf084d1c799130582fc197e27010d3fe9dff91af46d91adde838e12"
+    },
+    {
+      "file": "src-tauri/src/store/simplified_profile.rs",
+      "sha256": "269acc93cc48adab5bd1e31e13c818b94ad5d2b5b5bf7e8023d7b7df5f9c9f5f"
+    },
+    {
+      "file": "src-tauri/src/zip_extract.rs",
+      "sha256": "649ee06e49e33c41d290af496cfd91ce8498d2faf909bb84c61145ef35be22b6"
+    },
+    {
+      "file": "src-tauri/tauri.conf.json",
+      "sha256": "e17abd819d89c1c1b3f82d77ed7c84a7e10d98afc727b37a65ca7b139924d190"
+    },
+    {
+      "file": "src-tauri/tauri.linux.conf.json",
+      "sha256": "e3ae29cc040f81abf3be36c1c07abec12da88b9a49ba55d419466a9243dcc9fe"
+    },
+    {
+      "file": "src-tauri/tauri.windows.conf.json",
+      "sha256": "2094fc6fafd0a1e9e74e19cd3fa7042b6bb361370ecf8ff11e3e2c98459e327c"
+    },
+    {
+      "file": "src/app.css",
+      "sha256": "956bc65834ffae14fa0c2d2d621e2ef38a48b98e79e1c157d3f62c09f18ee44c"
+    },
+    {
+      "file": "src/app.html",
+      "sha256": "738f6d7f444d76eedec684dd9d7c6fb0816625a8d3165f1e5b7c2b4e8563d0e4"
+    },
+    {
+      "file": "src/components/ActionList.svelte",
+      "sha256": "b4de7dd78e4bc9d91d79adada1546caa9136f15664a206eadb34f343bfd9cbe2"
+    },
+    {
+      "file": "src/components/DeviceSelector.svelte",
+      "sha256": "5212811854de1714f176cfa4a6be2a43aa650566b378526d2e579d1d75eb0baf"
+    },
+    {
+      "file": "src/components/DeviceView.svelte",
+      "sha256": "bd42025488a79eb14b0a6d4feac7991459852ac93b7394140a5273ffce2162d5"
+    },
+    {
+      "file": "src/components/InstanceEditor.svelte",
+      "sha256": "d8de592c330823a9af019ce7c35aa5d1b73b857c8953e9a59ab6c05d69439d8f"
+    },
+    {
+      "file": "src/components/Key.svelte",
+      "sha256": "d97720b9d22e0c893210b769ab3d619e0e31af6d22dbc1ac04ffd1704ba8b772"
+    },
+    {
+      "file": "src/components/ListedPlugin.svelte",
+      "sha256": "fdce34efda273e439d93ac5fa5352993461c74acf8e6413906f20653923de63a"
+    },
+    {
+      "file": "src/components/NoDevicesDetected.svelte",
+      "sha256": "f9301f44c6ba230a9608cbde322d30b28936c1c2cb95ebefa3f243f54c75aa5f"
+    },
+    {
+      "file": "src/components/ParentActionView.svelte",
+      "sha256": "4eae58501fb14ff5bcd7c3e860ffeda78a81f085ab69320e2657233aa0a3dc57"
+    },
+    {
+      "file": "src/components/PluginDetails.svelte",
+      "sha256": "59f3786ded080da727c635986be36a1bef2aa67fbfe8cfeff1bf016dbb65facf"
+    },
+    {
+      "file": "src/components/PluginManager.svelte",
+      "sha256": "2e44947fc8e59cd7747485f4043de40da9a78839f3ee9b5e82475dbd668ff3ae"
+    },
+    {
+      "file": "src/components/Popup.svelte",
+      "sha256": "851b833794cfa21ac8a3710450c9b2e71084e29fbe3934e9b3707a2c68c83693"
+    },
+    {
+      "file": "src/components/ProfileManager.svelte",
+      "sha256": "d2f0a798ae9d91d531e7f9268f7b81103e8ee5dd8768f90dfe165cd9df9bd771"
+    },
+    {
+      "file": "src/components/PropertyInspectorView.svelte",
+      "sha256": "b0e7d523c223a943dca2b2cc2597c8884e28ee97bfffe8e6b61fae4cdb4c29ae"
+    },
+    {
+      "file": "src/components/SettingsView.svelte",
+      "sha256": "1d6633d9afb4b663979dd65c84399debe11a254ce451e842ba92689ab11e4f2a"
+    },
+    {
+      "file": "src/components/Tooltip.svelte",
+      "sha256": "98d7bbd6fff13a1def17bcad7112a2aef3557523ec62db754cf4ff5e5e9a7635"
+    },
+    {
+      "file": "src/fonts.css",
+      "sha256": "9b78166bc6809f85c4ea178f054cc8a8c01444b35f4aa0c33eea23d966723295"
+    },
+    {
+      "file": "src/lib/Action.ts",
+      "sha256": "db061cb4a533ff3e258df4169ff221807575e52c5312ecba6c1283e0261c128e"
+    },
+    {
+      "file": "src/lib/ActionInstance.ts",
+      "sha256": "61be52a0beaa938aee4e6f3599546d80004c03a793ef768db5aff45fbdbfd63c"
+    },
+    {
+      "file": "src/lib/ActionState.ts",
+      "sha256": "afcd5e356046a22a2107d6676e8052099761056b6360f4628cff183892150119"
+    },
+    {
+      "file": "src/lib/Context.ts",
+      "sha256": "bfd2d9e86828a7307efcecc7ab74fc55188708d1796c7cbf6465223fd1616186"
+    },
+    {
+      "file": "src/lib/DeviceInfo.ts",
+      "sha256": "1c14204fefd174944c46c3d6f1c4622b119b73e2954e2a79aba19f75d35dff05"
+    },
+    {
+      "file": "src/lib/Encoder.ts",
+      "sha256": "22166326c5d31a9cdb176e8b42c4cd8bffaf6d1f04cdfa2609f545c4c3c86d4d"
+    },
+    {
+      "file": "src/lib/Profile.ts",
+      "sha256": "16c0b78e64b9bf6bd3539fd0f4ecdcebe25ea095b87a3a84d6ebf1dec7b85dd3"
+    },
+    {
+      "file": "src/lib/i18n.ts",
+      "sha256": "3b063beb7ecb5e4266647b758e771e31a59f95c6a598af49a820067cc05d5804"
+    },
+    {
+      "file": "src/lib/ports.ts",
+      "sha256": "a6a704b8eb8e1195528020cc938fca68009083a1a09111b189597e1c423d3ff1"
+    },
+    {
+      "file": "src/lib/propertyInspector.ts",
+      "sha256": "5b0b3a554b1625a64e7a86ce6746adb8b7efe15619e9349354ebcb37c33466b1"
+    },
+    {
+      "file": "src/lib/rendererHelper.test.ts",
+      "sha256": "dd1097d5e01e678ac199e818b8156aa7e4a16240ffa42613e053d94550308d8a"
+    },
+    {
+      "file": "src/lib/rendererHelper.ts",
+      "sha256": "18510be459e3464a4c5c5fa7ea3442d643bd3d4bbc26df64554bdb249536692a"
+    },
+    {
+      "file": "src/lib/settings.ts",
+      "sha256": "698fff78b5040b998422aa5a33118f10d031891bbf85a78ec63f5847b855fdec"
+    },
+    {
+      "file": "src/lib/shims.ts",
+      "sha256": "185984855da14cf1d3c61ebf2c15ca4a10eb3c72432fc85619bb525885ebea3a"
+    },
+    {
+      "file": "src/lib/singletons.ts",
+      "sha256": "0fdef425fc919d70c6e6f1f832d0bf190c9b6cfc48be6162303f90c9f64bd8c3"
+    },
+    {
+      "file": "src/routes/+layout.svelte",
+      "sha256": "a24b7af75d4c4e7f14af47c3dca706588798535d94d65ae7ed03b8f5e8b17557"
+    },
+    {
+      "file": "src/routes/+layout.ts",
+      "sha256": "70d68f774e4ee0502f4255ccee8d10504c4787fe012f7f5f05f856399aed4a4c"
+    },
+    {
+      "file": "src/routes/+page.svelte",
+      "sha256": "3ee83a9bc8e057118356bfd1da35fab93c7e71a1a421c00cc4115cdcaedfc0b7"
+    },
+    {
+      "file": "static/alert.png",
+      "sha256": "01bf7ba04caad84bc1cf3c9285ef8122ef37fc4fb2cb2cb73235f7a3730b7039"
+    },
+    {
+      "file": "static/cube.png",
+      "sha256": "427c1a8cb451343d4b9e8ad64ed96d720e5784743a95d70c3ca07118b8184966"
+    },
+    {
+      "file": "static/encoder_layouts/A0.json",
+      "sha256": "bb459d6e9f24a766a49a2220fce4f1e9387adbaef2dc252bc17e011d332455b2"
+    },
+    {
+      "file": "static/encoder_layouts/A1.json",
+      "sha256": "be45e0b1b2ab15bc33bb0e7b9db9be04d8dec47a34e7de6fd898e6309b16385c"
+    },
+    {
+      "file": "static/encoder_layouts/B1.json",
+      "sha256": "aeb172b6512a84055b63ee58d22950037360ead0264c36bea55b026f37d5b7dd"
+    },
+    {
+      "file": "static/encoder_layouts/B2.json",
+      "sha256": "2adab23eab8ba6d474dc1a890337a95ffd3b7b4489f48b4f97075dfebabf04d1"
+    },
+    {
+      "file": "static/encoder_layouts/C1.json",
+      "sha256": "374e49a982f8c4bba967c02f442d8d2cd74d49d40bc17b6a13792c9c0e329f08"
+    },
+    {
+      "file": "static/encoder_layouts/X1.json",
+      "sha256": "ef78ca553f33400791c534316f0f3869aef44d7b7ea737e15f88d675276ae5de"
+    },
+    {
+      "file": "static/fonts/Anton-Regular.ttf",
+      "sha256": "28beb8f6542f642ba4143bd4a1d1cfc7be7b1dedc951096efd8e0942502ea1bf"
+    },
+    {
+      "file": "static/fonts/ArchivoBlack-Regular.ttf",
+      "sha256": "eebc45532e97d1c28998f1a44029562452df7fecc20401ad2eb06f53126a2602"
+    },
+    {
+      "file": "static/fonts/ComicNeue-Bold.ttf",
+      "sha256": "0f4f082e1bbc2e61d2ebdfa9b7674a08483db978e9a5d61e13da47225b4204a4"
+    },
+    {
+      "file": "static/fonts/ComicNeue-BoldItalic.ttf",
+      "sha256": "229d055ff041f8638b131984fec3c149ac4de7b2e3849e7931fe1cd53cb226a7"
+    },
+    {
+      "file": "static/fonts/ComicNeue-Italic.ttf",
+      "sha256": "35c89d057a1d44c8fa668b145e4b73cf1585a129b528a7a45d61de6aab5e99ca"
+    },
+    {
+      "file": "static/fonts/ComicNeue-Light.ttf",
+      "sha256": "60a1617f623df7d98b58988628d224001143ea22be4d940dcac11f8d29377663"
+    },
+    {
+      "file": "static/fonts/ComicNeue-LightItalic.ttf",
+      "sha256": "4e48c1f0d7f28d10880dfff5104c581e5e825841d628e75a8577ab27fef28c41"
+    },
+    {
+      "file": "static/fonts/ComicNeue-Regular.ttf",
+      "sha256": "bfa4e17ce83d8bda3caccc25a2be55a21f89f14da295e866a8202ebbfbb69fab"
+    },
+    {
+      "file": "static/fonts/CourierPrime-Bold.ttf",
+      "sha256": "1170ca4279b38da20d390544636462ff1c76d744b15fe5db43568424d5690f8f"
+    },
+    {
+      "file": "static/fonts/CourierPrime-BoldItalic.ttf",
+      "sha256": "88c2d60089ef6a8cd60c816a90d2c5b83dc38adc27aa0b19e02682f01c697a29"
+    },
+    {
+      "file": "static/fonts/CourierPrime-Italic.ttf",
+      "sha256": "a3d9cde252cabc9102d92e0c54c774563ffc613401b190584012f0d5212daab4"
+    },
+    {
+      "file": "static/fonts/CourierPrime-Regular.ttf",
+      "sha256": "b4da920fa50d874bce2cab0517e4732384a6eef8fe7e1e653d2befcb8aac1aa6"
+    },
+    {
+      "file": "static/fonts/FiraSans-Black.ttf",
+      "sha256": "5af971188c869685cc1f1d9d20d41db4efe4340d423daf1a00d2799c8cd63210"
+    },
+    {
+      "file": "static/fonts/FiraSans-BlackItalic.ttf",
+      "sha256": "004573812797bd3c42bd9a41cff408fdb7d2d46db70b94419a0419a089eb3602"
+    },
+    {
+      "file": "static/fonts/FiraSans-Bold.ttf",
+      "sha256": "74b477a3e2b7c745e6dac8c01764c8fd82e53763b47ef1eccd24dce36d2ff71f"
+    },
+    {
+      "file": "static/fonts/FiraSans-BoldItalic.ttf",
+      "sha256": "8049b15ea03da7982db1152a9927911c47e0a92dc5ed434fa329b143a99b6adb"
+    },
+    {
+      "file": "static/fonts/FiraSans-ExtraBold.ttf",
+      "sha256": "456e526644a774e55b54609583231927fcc58547ca9401680b721ae882448817"
+    },
+    {
+      "file": "static/fonts/FiraSans-ExtraBoldItalic.ttf",
+      "sha256": "a66c2413d6d117bd2fbed9da5d4c44d6a828b98d407a0db189eb15ded181efe3"
+    },
+    {
+      "file": "static/fonts/FiraSans-ExtraLight.ttf",
+      "sha256": "45cf4021a4f88e2de3730201fd79924865ba35b614117f6e7595c6462e89dc98"
+    },
+    {
+      "file": "static/fonts/FiraSans-ExtraLightItalic.ttf",
+      "sha256": "f6627b728da9578a214e7231af47e8f07dd719e6b0c028a6b3a59aabda1947ae"
+    },
+    {
+      "file": "static/fonts/FiraSans-Italic.ttf",
+      "sha256": "e48b22ba7f2eab682501ba01b3ddfdbf65dadfafa74d9b2efe1879eb949b5c69"
+    },
+    {
+      "file": "static/fonts/FiraSans-Light.ttf",
+      "sha256": "dee1bfa0f91724574792dcb4ddde4695e44e87071abfa27cc29cae2cba2c0523"
+    },
+    {
+      "file": "static/fonts/FiraSans-LightItalic.ttf",
+      "sha256": "d748e3faaefa3fc2e6ab038cd3c95a3b4078f809ac9f65f4cd6735e4dfcdb0ec"
+    },
+    {
+      "file": "static/fonts/FiraSans-Medium.ttf",
+      "sha256": "7c2d4961dd4a2dbe3ec9c6a2fc60d7ee21f44dfa7c5c71256b28d15e8af89535"
+    },
+    {
+      "file": "static/fonts/FiraSans-MediumItalic.ttf",
+      "sha256": "86dd792ef43bd075b636b44c48e74c4411a233b4892828679cc610d8fc793361"
+    },
+    {
+      "file": "static/fonts/FiraSans-Regular.ttf",
+      "sha256": "3dabf3d48bf4599f95cffd92f99ea426a014d5311f52a5eb5ec3af265e97cd97"
+    },
+    {
+      "file": "static/fonts/FiraSans-SemiBold.ttf",
+      "sha256": "1352f54dafec54419303fd4e55bc4d2aad4379f5105122f78034ddb48499e1d1"
+    },
+    {
+      "file": "static/fonts/FiraSans-SemiBoldItalic.ttf",
+      "sha256": "4378c7f069226189a08800df1ebf61b5c031be8ae0c026e79879db9d8dee26c9"
+    },
+    {
+      "file": "static/fonts/FiraSans-Thin.ttf",
+      "sha256": "fda95aee4cd9227548c50ea2c9f99818a79c416b27ca0d93c5964ee7c5ce6e4b"
+    },
+    {
+      "file": "static/fonts/FiraSans-ThinItalic.ttf",
+      "sha256": "7b7bb007c1ef9f2a92207aea40c936b11560ddcf22964e06e8869f0bcce7bf71"
+    },
+    {
+      "file": "static/fonts/LiberationSans-Bold.ttf",
+      "sha256": "d723d5a272970aedf296ef6fc628180df6074bce7769701ea9e0d222c052668c"
+    },
+    {
+      "file": "static/fonts/LiberationSans-BoldItalic.ttf",
+      "sha256": "24b7cf0d06040c9a1b16efc528dc2966a407288938dfa169ee7fe584140a3393"
+    },
+    {
+      "file": "static/fonts/LiberationSans-Italic.ttf",
+      "sha256": "e27e6da1f5bbba630d635b8cc2916f84f195735865ea539687df962ae5a98e72"
+    },
+    {
+      "file": "static/fonts/LiberationSans-Regular.ttf",
+      "sha256": "e5b0af421ea2bfbc1ac8d251d647268087ae82786234c57f757d1f0b90fa8b49"
+    },
+    {
+      "file": "static/fonts/LiberationSerif-Bold.ttf",
+      "sha256": "3fddf71b0ecb4a622abe79b17f4b421abc4547db14856df03fd0949b293ecb68"
+    },
+    {
+      "file": "static/fonts/LiberationSerif-BoldItalic.ttf",
+      "sha256": "f528fef7060370425c689e2d79b7b89843d1c433944302dd1334c22d2c1a8de8"
+    },
+    {
+      "file": "static/fonts/LiberationSerif-Italic.ttf",
+      "sha256": "b8393c5913aecb26fcbb161928b50b43259ad3a5f4fdaf5369656004a754bf55"
+    },
+    {
+      "file": "static/fonts/LiberationSerif-Regular.ttf",
+      "sha256": "f6b24f051c911531020b8e895addd2cfafd9d0eed0c02b891e4d9b8625508c6a"
+    },
+    {
+      "file": "static/fonts/OpenSans-Italic-VariableFont_wdth,wght.ttf",
+      "sha256": "412a16bfd878e82457fdf765a853373b6777f8f177475b2b9dbe3351ecdc2e6d"
+    },
+    {
+      "file": "static/fonts/OpenSans-VariableFont_wdth,wght.ttf",
+      "sha256": "13744bbc079f0f492e4fb3b14a15d242b8d9600faacd423d58cdf937fea7ce6b"
+    },
+    {
+      "file": "static/fonts/Tinos-Bold.ttf",
+      "sha256": "971a3f3e6a5cb3c0973074cd9384bbea2db3d647ee54240a8a749bb43e3569e7"
+    },
+    {
+      "file": "static/fonts/Tinos-BoldItalic.ttf",
+      "sha256": "f2f805a8dd53f97ddd680c79a43c48cea8be26e3fdec5be354c23e61942b6c9c"
+    },
+    {
+      "file": "static/fonts/Tinos-Italic.ttf",
+      "sha256": "80f98dbb589cd1ede7585cb1863335e9dd149e000a152dbf86f8a2325fb52b76"
+    },
+    {
+      "file": "static/fonts/Tinos-Regular.ttf",
+      "sha256": "054f3f97a338070c3558a9ce7e302565be85c7436b10bb0a01cf6a41f0782e61"
+    },
+    {
+      "file": "static/multi-action.png",
+      "sha256": "75ea70d261b7c943018cb10e18899fe50768743ae224b39bd75ccae378131590"
+    },
+    {
+      "file": "static/ok.png",
+      "sha256": "777dd4449d54ffa06d238cf34d951ded3d5eb48011c107c4b6b5960f6765a6a9"
+    },
+    {
+      "file": "static/toggle-action.png",
+      "sha256": "70f30b75968f85dcde3070fd206afecc5e5b591f102f4f3f6edad887e9d30a58"
+    },
+    {
+      "file": "svelte.config.ts",
+      "sha256": "ec88df284b4026042588721d456cbff8bbc65c5fe999289046baf8f27fff35f7"
+    },
+    {
+      "file": "translations/de.json",
+      "sha256": "8095d1a2e6b8dc6afc75d937b398a96bb8daa8257d7d745240702b61592c85a9"
+    },
+    {
+      "file": "translations/en.json",
+      "sha256": "f9134158be854616222025142e4e37a3246dc405ce8a74961bfa3e7c3a2d6045"
+    },
+    {
+      "file": "translations/ko.json",
+      "sha256": "509fc0acf65251e4ad48fafbac479753b6e0a32e8608254b934bc12c32687587"
+    },
+    {
+      "file": "translations/pt_BR.json",
+      "sha256": "ccb92039ca9eb53b828522e0723c46c517fec91e76a375a6d91998fdbfa27b2c"
+    },
+    {
+      "file": "translations/sv.json",
+      "sha256": "197f4d17e3a7d082d7c26e28d1ad45b975c786ed9df1ef809347906ba003f454"
+    },
+    {
+      "file": "translations/uk.json",
+      "sha256": "cd52c10e8352154777a260cc407c618b403ee4c071b3d041b4b8715490aad583"
+    },
+    {
+      "file": "tsconfig.json",
+      "sha256": "519db6909c82c334f161ea2547e3ff1c3aab46d4caed64f42b51d4ef2852dbf7"
+    },
+    {
+      "file": "vite.config.ts",
+      "sha256": "25152276840e2af96c4881296305657bc2fff1923c0f62d0e97365e54a1f0ce7"
+    }
+  ],
+  "hashNotes": "sha256 records original captured bytes; gitBlobSha256 also identifies the normalized Git snapshot.",
+  "note": "SHA-256 hashes of indexed public source contents. See OpenDeck/LOCAL_CHANGES.md for changes from upstream."
+}

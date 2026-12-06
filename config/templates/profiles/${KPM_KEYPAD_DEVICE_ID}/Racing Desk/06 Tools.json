@@ -1,0 +1,5364 @@
+{
+  "infobars": [],
+  "keys": [
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/com.barraider.windowsmover.sdPlugin/Images/windowIcon.png",
+        "name": "Windows Mover",
+        "plugin": "com.barraider.windowsmover.sdPlugin",
+        "property_inspector": "plugins/com.barraider.windowsmover.sdPlugin/PropertyInspector/WindowsMover.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "plugins/com.barraider.windowsmover.sdPlugin/Images/windowIcon.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": "",
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Move and resize an application window",
+        "uuid": "com.barraider.windowsmover",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.0.0",
+      "current_state": 0,
+      "settings": {
+        "appCurrent": true,
+        "appSpecific": false,
+        "applicationName": "ChatGPT",
+        "applications": [
+          {
+            "name": "1Password"
+          },
+          {
+            "name": "1Password-BrowserSupport"
+          },
+          {
+            "name": "1Password-Crash-Handler"
+          },
+          {
+            "name": "AggregatorHost"
+          },
+          {
+            "name": "ApplePhotoStreams"
+          },
+          {
+            "name": "ApplicationFrameHost"
+          },
+          {
+            "name": "APSDaemon"
+          },
+          {
+            "name": "AsusCertService"
+          },
+          {
+            "name": "atkexComSvc"
+          },
+          {
+            "name": "audiodg"
+          },
+          {
+            "name": "backgroundTaskHost"
+          },
+          {
+            "name": "ChatGPT"
+          },
+          {
+            "name": "chrome"
+          },
+          {
+            "name": "claude"
+          },
+          {
+            "name": "cmd"
+          },
+          {
+            "name": "codex"
+          },
+          {
+            "name": "codex-code-mode-host"
+          },
+          {
+            "name": "codex-computer-use"
+          },
+          {
+            "name": "codex-computer-use-swift"
+          },
+          {
+            "name": "com.barraider.windowsmover"
+          },
+          {
+            "name": "conhost"
+          },
+          {
+            "name": "cowork-svc"
+          },
+          {
+            "name": "crashhelper"
+          },
+          {
+            "name": "CrossDeviceResume"
+          },
+          {
+            "name": "CrossDeviceService"
+          },
+          {
+            "name": "csrss"
+          },
+          {
+            "name": "ctfmon"
+          },
+          {
+            "name": "dasHost"
+          },
+          {
+            "name": "DefenderAiPlatformHost"
+          },
+          {
+            "name": "DefenderSessionHelper"
+          },
+          {
+            "name": "Discord"
+          },
+          {
+            "name": "dllhost"
+          },
+          {
+            "name": "dwm"
+          },
+          {
+            "name": "Elgato.WaveLink"
+          },
+          {
+            "name": "ElgatoAudioControlServer"
+          },
+          {
+            "name": "ElgatoAudioControlServerWatcher"
+          },
+          {
+            "name": "explorer"
+          },
+          {
+            "name": "firefox"
+          },
+          {
+            "name": "Fixer"
+          },
+          {
+            "name": "Focusrite Notifier"
+          },
+          {
+            "name": "fontdrvhost"
+          },
+          {
+            "name": "GameInputRawInputProxy"
+          },
+          {
+            "name": "GameInputRedistService"
+          },
+          {
+            "name": "gamingservices"
+          },
+          {
+            "name": "gamingservicesnet"
+          },
+          {
+            "name": "garage61-agent-20261201113942-b571dd4"
+          },
+          {
+            "name": "garage61-launcher"
+          },
+          {
+            "name": "iCloudCKKS"
+          },
+          {
+            "name": "iCloudDrive"
+          },
+          {
+            "name": "iCloudHome"
+          },
+          {
+            "name": "Idle"
+          },
+          {
+            "name": "Intel_PIE_Service"
+          },
+          {
+            "name": "iRacingService64"
+          },
+          {
+            "name": "iRacingUI"
+          },
+          {
+            "name": "jhi_service"
+          },
+          {
+            "name": "KPM Sim Kit"
+          },
+          {
+            "name": "KPM.SimKit.Host"
+          },
+          {
+            "name": "KPM.SimKit.Mcp"
+          },
+          {
+            "name": "KpmWheelLedBridge"
+          },
+          {
+            "name": "LockApp"
+          },
+          {
+            "name": "logi_lamparray_service.AMD64"
+          },
+          {
+            "name": "LogiPluginService"
+          },
+          {
+            "name": "LogiPluginServiceExt"
+          },
+          {
+            "name": "Loupedeck"
+          },
+          {
+            "name": "LsaIso"
+          },
+          {
+            "name": "lsass"
+          },
+          {
+            "name": "Memory Compression"
+          },
+          {
+            "name": "MicrosoftStartFeedProvider"
+          },
+          {
+            "name": "MidiSrv"
+          },
+          {
+            "name": "MpDefenderCoreService"
+          },
+          {
+            "name": "MQRDCrashpadHandler"
+          },
+          {
+            "name": "msedgewebview2"
+          },
+          {
+            "name": "MsMpEng"
+          },
+          {
+            "name": "NgcIso"
+          },
+          {
+            "name": "NisSrv"
+          },
+          {
+            "name": "node"
+          },
+          {
+            "name": "node_repl"
+          },
+          {
+            "name": "nvcontainer"
+          },
+          {
+            "name": "NVDisplay.Container"
+          },
+          {
+            "name": "oadiscord-x86_64-pc-windows-msvc"
+          },
+          {
+            "name": "opendeck"
+          },
+          {
+            "name": "opendeck-masterhub"
+          },
+          {
+            "name": "opendeck-starterpack"
+          },
+          {
+            "name": "openlogi-agent"
+          },
+          {
+            "name": "openlogi-overlay"
+          },
+          {
+            "name": "OVRRedir"
+          },
+          {
+            "name": "OVRServer_x64"
+          },
+          {
+            "name": "OVRServiceLauncher"
+          },
+          {
+            "name": "Plexamp"
+          },
+          {
+            "name": "pwsh"
+          },
+          {
+            "name": "Registry"
+          },
+          {
+            "name": "RemoteDesktopCompanion"
+          },
+          {
+            "name": "RstMwService"
+          },
+          {
+            "name": "RuntimeBroker"
+          },
+          {
+            "name": "SearchHost"
+          },
+          {
+            "name": "SearchIndexer"
+          },
+          {
+            "name": "SearchProtocolHost"
+          },
+          {
+            "name": "secd"
+          },
+          {
+            "name": "Secure System"
+          },
+          {
+            "name": "SecurityHealthService"
+          },
+          {
+            "name": "service"
+          },
+          {
+            "name": "services"
+          },
+          {
+            "name": "ShellExperienceHost"
+          },
+          {
+            "name": "ShellHost"
+          },
+          {
+            "name": "sihost"
+          },
+          {
+            "name": "simdaemon"
+          },
+          {
+            "name": "sim-kit-renderer"
+          },
+          {
+            "name": "simpro3"
+          },
+          {
+            "name": "smss"
+          },
+          {
+            "name": "spoolsv"
+          },
+          {
+            "name": "sqlwriter"
+          },
+          {
+            "name": "StartMenuExperienceHost"
+          },
+          {
+            "name": "StreamDeckSimHub"
+          },
+          {
+            "name": "Streamer.bot"
+          },
+          {
+            "name": "svchost"
+          },
+          {
+            "name": "System"
+          },
+          {
+            "name": "SystemSettings"
+          },
+          {
+            "name": "TabTip"
+          },
+          {
+            "name": "taskhostw"
+          },
+          {
+            "name": "TextInputHost"
+          },
+          {
+            "name": "UserOOBEBroker"
+          },
+          {
+            "name": "VBCSCompiler"
+          },
+          {
+            "name": "vmcompute"
+          },
+          {
+            "name": "vmmemCmZygote"
+          },
+          {
+            "name": "WavelinkSEService"
+          },
+          {
+            "name": "WidgetService"
+          },
+          {
+            "name": "wininit"
+          },
+          {
+            "name": "winlogon"
+          },
+          {
+            "name": "wlanext"
+          },
+          {
+            "name": "WmiPrvSE"
+          },
+          {
+            "name": "WMIRegistrationService"
+          },
+          {
+            "name": "WUDFHost"
+          },
+          {
+            "name": "XboxPcAppFT"
+          },
+          {
+            "name": "XboxService"
+          }
+        ],
+        "filterLocation": false,
+        "filterTitle": false,
+        "height": "1392",
+        "locationFilter": "",
+        "maximizeWindow": false,
+        "minimizeWindow": false,
+        "moveAdminWindow": false,
+        "noResize": false,
+        "onlyTopmost": false,
+        "resizeWindow": true,
+        "retryAttempts": "12",
+        "screen": "${KPM_MAIN_MONITOR_ID}",
+        "screenFriendlyName": true,
+        "screens": [
+          {
+            "FriendlyName": "LG ULTRAGEAR",
+            "QueryInfo": {
+              "AdapterId": {
+                "HighPart": 0,
+                "LowPart": 64849
+              },
+              "DevicePath": "\\\\?\\DISPLAY#GSM9E97#5&353dac97&0&UID4358#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}",
+              "DisplayName": "\\\\.\\DISPLAY1",
+              "Id": 4358,
+              "UserFriendlyName": "LG ULTRAGEAR"
+            },
+            "WMIInfo": {
+              "InstanceName": "DISPLAY\\GSM9E97\\5&353dac97&0&UID4358_0",
+              "IsActive": true,
+              "Manufacturer": "GSM",
+              "ProductCode": "9E97",
+              "SerialNumber": "309NTLE6D440",
+              "UserFriendlyName": "LG ULTRAGEAR",
+              "YearOfManufacture": 2023
+            },
+            "device": "\\\\.\\DISPLAY1",
+            "name": "LG ULTRAGEAR",
+            "uniqueValue": "${KPM_MAIN_MONITOR_ID}"
+          },
+          {
+            "FriendlyName": "VG27VQ",
+            "QueryInfo": {
+              "AdapterId": {
+                "HighPart": 0,
+                "LowPart": 64849
+              },
+              "DevicePath": "\\\\?\\DISPLAY#AUS2787#5&353dac97&0&UID4354#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}",
+              "DisplayName": "\\\\.\\DISPLAY2",
+              "Id": 4354,
+              "UserFriendlyName": "VG27VQ"
+            },
+            "WMIInfo": {
+              "InstanceName": "DISPLAY\\AUS2787\\5&353dac97&0&UID4354_0",
+              "IsActive": true,
+              "Manufacturer": "AUS",
+              "ProductCode": "2787",
+              "SerialNumber": "KBLMDW001759",
+              "UserFriendlyName": "VG27VQ",
+              "YearOfManufacture": 2019
+            },
+            "device": "\\\\.\\DISPLAY2",
+            "name": "VG27VQ",
+            "uniqueValue": "${KPM_TOP_MONITOR_ID}"
+          }
+        ],
+        "titleFilter": "",
+        "topmostWindow": false,
+        "width": "1280",
+        "xPosition": "0",
+        "yPosition": "0"
+      },
+      "states": [
+        {
+          "alignment": "middle",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "plugins/com.barraider.windowsmover.sdPlugin/Images/windowIcon.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/com.barraider.windowsmover.sdPlugin/Images/windowIcon.png",
+        "name": "Windows Mover",
+        "plugin": "com.barraider.windowsmover.sdPlugin",
+        "property_inspector": "plugins/com.barraider.windowsmover.sdPlugin/PropertyInspector/WindowsMover.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "plugins/com.barraider.windowsmover.sdPlugin/Images/windowIcon.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": "",
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Move and resize an application window",
+        "uuid": "com.barraider.windowsmover",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.1.0",
+      "current_state": 0,
+      "settings": {
+        "appCurrent": true,
+        "appSpecific": false,
+        "applicationName": "ChatGPT",
+        "applications": [
+          {
+            "name": "1Password"
+          },
+          {
+            "name": "1Password-BrowserSupport"
+          },
+          {
+            "name": "1Password-Crash-Handler"
+          },
+          {
+            "name": "AggregatorHost"
+          },
+          {
+            "name": "ApplePhotoStreams"
+          },
+          {
+            "name": "ApplicationFrameHost"
+          },
+          {
+            "name": "APSDaemon"
+          },
+          {
+            "name": "AsusCertService"
+          },
+          {
+            "name": "atkexComSvc"
+          },
+          {
+            "name": "audiodg"
+          },
+          {
+            "name": "backgroundTaskHost"
+          },
+          {
+            "name": "ChatGPT"
+          },
+          {
+            "name": "chrome"
+          },
+          {
+            "name": "claude"
+          },
+          {
+            "name": "cmd"
+          },
+          {
+            "name": "codex"
+          },
+          {
+            "name": "codex-code-mode-host"
+          },
+          {
+            "name": "codex-computer-use"
+          },
+          {
+            "name": "codex-computer-use-swift"
+          },
+          {
+            "name": "com.barraider.windowsmover"
+          },
+          {
+            "name": "conhost"
+          },
+          {
+            "name": "cowork-svc"
+          },
+          {
+            "name": "crashhelper"
+          },
+          {
+            "name": "CrossDeviceResume"
+          },
+          {
+            "name": "CrossDeviceService"
+          },
+          {
+            "name": "csrss"
+          },
+          {
+            "name": "ctfmon"
+          },
+          {
+            "name": "dasHost"
+          },
+          {
+            "name": "DefenderAiPlatformHost"
+          },
+          {
+            "name": "DefenderSessionHelper"
+          },
+          {
+            "name": "Discord"
+          },
+          {
+            "name": "dllhost"
+          },
+          {
+            "name": "dwm"
+          },
+          {
+            "name": "Elgato.WaveLink"
+          },
+          {
+            "name": "ElgatoAudioControlServer"
+          },
+          {
+            "name": "ElgatoAudioControlServerWatcher"
+          },
+          {
+            "name": "explorer"
+          },
+          {
+            "name": "firefox"
+          },
+          {
+            "name": "Fixer"
+          },
+          {
+            "name": "Focusrite Notifier"
+          },
+          {
+            "name": "fontdrvhost"
+          },
+          {
+            "name": "GameInputRawInputProxy"
+          },
+          {
+            "name": "GameInputRedistService"
+          },
+          {
+            "name": "gamingservices"
+          },
+          {
+            "name": "gamingservicesnet"
+          },
+          {
+            "name": "garage61-agent-20261201113942-b571dd4"
+          },
+          {
+            "name": "garage61-launcher"
+          },
+          {
+            "name": "iCloudCKKS"
+          },
+          {
+            "name": "iCloudDrive"
+          },
+          {
+            "name": "iCloudHome"
+          },
+          {
+            "name": "Idle"
+          },
+          {
+            "name": "Intel_PIE_Service"
+          },
+          {
+            "name": "iRacingService64"
+          },
+          {
+            "name": "iRacingUI"
+          },
+          {
+            "name": "jhi_service"
+          },
+          {
+            "name": "KPM Sim Kit"
+          },
+          {
+            "name": "KPM.SimKit.Host"
+          },
+          {
+            "name": "KPM.SimKit.Mcp"
+          },
+          {
+            "name": "KpmWheelLedBridge"
+          },
+          {
+            "name": "LockApp"
+          },
+          {
+            "name": "logi_lamparray_service.AMD64"
+          },
+          {
+            "name": "LogiPluginService"
+          },
+          {
+            "name": "LogiPluginServiceExt"
+          },
+          {
+            "name": "Loupedeck"
+          },
+          {
+            "name": "LsaIso"
+          },
+          {
+            "name": "lsass"
+          },
+          {
+            "name": "Memory Compression"
+          },
+          {
+            "name": "MicrosoftStartFeedProvider"
+          },
+          {
+            "name": "MidiSrv"
+          },
+          {
+            "name": "MpDefenderCoreService"
+          },
+          {
+            "name": "MQRDCrashpadHandler"
+          },
+          {
+            "name": "msedgewebview2"
+          },
+          {
+            "name": "MsMpEng"
+          },
+          {
+            "name": "NgcIso"
+          },
+          {
+            "name": "NisSrv"
+          },
+          {
+            "name": "node"
+          },
+          {
+            "name": "node_repl"
+          },
+          {
+            "name": "nvcontainer"
+          },
+          {
+            "name": "NVDisplay.Container"
+          },
+          {
+            "name": "oadiscord-x86_64-pc-windows-msvc"
+          },
+          {
+            "name": "opendeck"
+          },
+          {
+            "name": "opendeck-masterhub"
+          },
+          {
+            "name": "opendeck-starterpack"
+          },
+          {
+            "name": "openlogi-agent"
+          },
+          {
+            "name": "openlogi-overlay"
+          },
+          {
+            "name": "OVRRedir"
+          },
+          {
+            "name": "OVRServer_x64"
+          },
+          {
+            "name": "OVRServiceLauncher"
+          },
+          {
+            "name": "Plexamp"
+          },
+          {
+            "name": "pwsh"
+          },
+          {
+            "name": "Registry"
+          },
+          {
+            "name": "RemoteDesktopCompanion"
+          },
+          {
+            "name": "RstMwService"
+          },
+          {
+            "name": "RuntimeBroker"
+          },
+          {
+            "name": "SearchHost"
+          },
+          {
+            "name": "SearchIndexer"
+          },
+          {
+            "name": "SearchProtocolHost"
+          },
+          {
+            "name": "secd"
+          },
+          {
+            "name": "Secure System"
+          },
+          {
+            "name": "SecurityHealthService"
+          },
+          {
+            "name": "service"
+          },
+          {
+            "name": "services"
+          },
+          {
+            "name": "ShellExperienceHost"
+          },
+          {
+            "name": "ShellHost"
+          },
+          {
+            "name": "sihost"
+          },
+          {
+            "name": "simdaemon"
+          },
+          {
+            "name": "sim-kit-renderer"
+          },
+          {
+            "name": "simpro3"
+          },
+          {
+            "name": "smss"
+          },
+          {
+            "name": "spoolsv"
+          },
+          {
+            "name": "sqlwriter"
+          },
+          {
+            "name": "StartMenuExperienceHost"
+          },
+          {
+            "name": "StreamDeckSimHub"
+          },
+          {
+            "name": "Streamer.bot"
+          },
+          {
+            "name": "svchost"
+          },
+          {
+            "name": "System"
+          },
+          {
+            "name": "SystemSettings"
+          },
+          {
+            "name": "TabTip"
+          },
+          {
+            "name": "taskhostw"
+          },
+          {
+            "name": "TextInputHost"
+          },
+          {
+            "name": "UserOOBEBroker"
+          },
+          {
+            "name": "VBCSCompiler"
+          },
+          {
+            "name": "vmcompute"
+          },
+          {
+            "name": "vmmemCmZygote"
+          },
+          {
+            "name": "WavelinkSEService"
+          },
+          {
+            "name": "WidgetService"
+          },
+          {
+            "name": "wininit"
+          },
+          {
+            "name": "winlogon"
+          },
+          {
+            "name": "wlanext"
+          },
+          {
+            "name": "WmiPrvSE"
+          },
+          {
+            "name": "WMIRegistrationService"
+          },
+          {
+            "name": "WUDFHost"
+          },
+          {
+            "name": "XboxPcAppFT"
+          },
+          {
+            "name": "XboxService"
+          }
+        ],
+        "filterLocation": false,
+        "filterTitle": false,
+        "height": "1392",
+        "locationFilter": "",
+        "maximizeWindow": false,
+        "minimizeWindow": false,
+        "moveAdminWindow": false,
+        "noResize": false,
+        "onlyTopmost": false,
+        "resizeWindow": true,
+        "retryAttempts": "12",
+        "screen": "${KPM_MAIN_MONITOR_ID}",
+        "screenFriendlyName": true,
+        "screens": [
+          {
+            "FriendlyName": "LG ULTRAGEAR",
+            "QueryInfo": {
+              "AdapterId": {
+                "HighPart": 0,
+                "LowPart": 64849
+              },
+              "DevicePath": "\\\\?\\DISPLAY#GSM9E97#5&353dac97&0&UID4358#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}",
+              "DisplayName": "\\\\.\\DISPLAY1",
+              "Id": 4358,
+              "UserFriendlyName": "LG ULTRAGEAR"
+            },
+            "WMIInfo": {
+              "InstanceName": "DISPLAY\\GSM9E97\\5&353dac97&0&UID4358_0",
+              "IsActive": true,
+              "Manufacturer": "GSM",
+              "ProductCode": "9E97",
+              "SerialNumber": "309NTLE6D440",
+              "UserFriendlyName": "LG ULTRAGEAR",
+              "YearOfManufacture": 2023
+            },
+            "device": "\\\\.\\DISPLAY1",
+            "name": "LG ULTRAGEAR",
+            "uniqueValue": "${KPM_MAIN_MONITOR_ID}"
+          },
+          {
+            "FriendlyName": "VG27VQ",
+            "QueryInfo": {
+              "AdapterId": {
+                "HighPart": 0,
+                "LowPart": 64849
+              },
+              "DevicePath": "\\\\?\\DISPLAY#AUS2787#5&353dac97&0&UID4354#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}",
+              "DisplayName": "\\\\.\\DISPLAY2",
+              "Id": 4354,
+              "UserFriendlyName": "VG27VQ"
+            },
+            "WMIInfo": {
+              "InstanceName": "DISPLAY\\AUS2787\\5&353dac97&0&UID4354_0",
+              "IsActive": true,
+              "Manufacturer": "AUS",
+              "ProductCode": "2787",
+              "SerialNumber": "KBLMDW001759",
+              "UserFriendlyName": "VG27VQ",
+              "YearOfManufacture": 2019
+            },
+            "device": "\\\\.\\DISPLAY2",
+            "name": "VG27VQ",
+            "uniqueValue": "${KPM_TOP_MONITOR_ID}"
+          }
+        ],
+        "titleFilter": "",
+        "topmostWindow": false,
+        "width": "2560",
+        "xPosition": "1280",
+        "yPosition": "0"
+      },
+      "states": [
+        {
+          "alignment": "middle",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "plugins/com.barraider.windowsmover.sdPlugin/Images/windowIcon.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/com.barraider.windowsmover.sdPlugin/Images/windowIcon.png",
+        "name": "Windows Mover",
+        "plugin": "com.barraider.windowsmover.sdPlugin",
+        "property_inspector": "plugins/com.barraider.windowsmover.sdPlugin/PropertyInspector/WindowsMover.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "plugins/com.barraider.windowsmover.sdPlugin/Images/windowIcon.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": "",
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Move and resize an application window",
+        "uuid": "com.barraider.windowsmover",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.2.0",
+      "current_state": 0,
+      "settings": {
+        "appCurrent": true,
+        "appSpecific": false,
+        "applicationName": "ChatGPT",
+        "applications": [
+          {
+            "name": "1Password"
+          },
+          {
+            "name": "1Password-BrowserSupport"
+          },
+          {
+            "name": "1Password-Crash-Handler"
+          },
+          {
+            "name": "AggregatorHost"
+          },
+          {
+            "name": "ApplePhotoStreams"
+          },
+          {
+            "name": "ApplicationFrameHost"
+          },
+          {
+            "name": "APSDaemon"
+          },
+          {
+            "name": "AsusCertService"
+          },
+          {
+            "name": "atkexComSvc"
+          },
+          {
+            "name": "audiodg"
+          },
+          {
+            "name": "backgroundTaskHost"
+          },
+          {
+            "name": "ChatGPT"
+          },
+          {
+            "name": "chrome"
+          },
+          {
+            "name": "claude"
+          },
+          {
+            "name": "cmd"
+          },
+          {
+            "name": "codex"
+          },
+          {
+            "name": "codex-code-mode-host"
+          },
+          {
+            "name": "codex-computer-use"
+          },
+          {
+            "name": "codex-computer-use-swift"
+          },
+          {
+            "name": "com.barraider.windowsmover"
+          },
+          {
+            "name": "conhost"
+          },
+          {
+            "name": "cowork-svc"
+          },
+          {
+            "name": "crashhelper"
+          },
+          {
+            "name": "CrossDeviceResume"
+          },
+          {
+            "name": "CrossDeviceService"
+          },
+          {
+            "name": "csrss"
+          },
+          {
+            "name": "ctfmon"
+          },
+          {
+            "name": "dasHost"
+          },
+          {
+            "name": "DefenderAiPlatformHost"
+          },
+          {
+            "name": "DefenderSessionHelper"
+          },
+          {
+            "name": "Discord"
+          },
+          {
+            "name": "dllhost"
+          },
+          {
+            "name": "dwm"
+          },
+          {
+            "name": "Elgato.WaveLink"
+          },
+          {
+            "name": "ElgatoAudioControlServer"
+          },
+          {
+            "name": "ElgatoAudioControlServerWatcher"
+          },
+          {
+            "name": "explorer"
+          },
+          {
+            "name": "firefox"
+          },
+          {
+            "name": "Fixer"
+          },
+          {
+            "name": "Focusrite Notifier"
+          },
+          {
+            "name": "fontdrvhost"
+          },
+          {
+            "name": "GameInputRawInputProxy"
+          },
+          {
+            "name": "GameInputRedistService"
+          },
+          {
+            "name": "gamingservices"
+          },
+          {
+            "name": "gamingservicesnet"
+          },
+          {
+            "name": "garage61-agent-20261201113942-b571dd4"
+          },
+          {
+            "name": "garage61-launcher"
+          },
+          {
+            "name": "iCloudCKKS"
+          },
+          {
+            "name": "iCloudDrive"
+          },
+          {
+            "name": "iCloudHome"
+          },
+          {
+            "name": "Idle"
+          },
+          {
+            "name": "Intel_PIE_Service"
+          },
+          {
+            "name": "iRacingService64"
+          },
+          {
+            "name": "iRacingUI"
+          },
+          {
+            "name": "jhi_service"
+          },
+          {
+            "name": "KPM Sim Kit"
+          },
+          {
+            "name": "KPM.SimKit.Host"
+          },
+          {
+            "name": "KPM.SimKit.Mcp"
+          },
+          {
+            "name": "KpmWheelLedBridge"
+          },
+          {
+            "name": "LockApp"
+          },
+          {
+            "name": "logi_lamparray_service.AMD64"
+          },
+          {
+            "name": "LogiPluginService"
+          },
+          {
+            "name": "LogiPluginServiceExt"
+          },
+          {
+            "name": "Loupedeck"
+          },
+          {
+            "name": "LsaIso"
+          },
+          {
+            "name": "lsass"
+          },
+          {
+            "name": "Memory Compression"
+          },
+          {
+            "name": "MicrosoftStartFeedProvider"
+          },
+          {
+            "name": "MidiSrv"
+          },
+          {
+            "name": "MpDefenderCoreService"
+          },
+          {
+            "name": "MQRDCrashpadHandler"
+          },
+          {
+            "name": "msedgewebview2"
+          },
+          {
+            "name": "MsMpEng"
+          },
+          {
+            "name": "NgcIso"
+          },
+          {
+            "name": "NisSrv"
+          },
+          {
+            "name": "node"
+          },
+          {
+            "name": "node_repl"
+          },
+          {
+            "name": "nvcontainer"
+          },
+          {
+            "name": "NVDisplay.Container"
+          },
+          {
+            "name": "oadiscord-x86_64-pc-windows-msvc"
+          },
+          {
+            "name": "opendeck"
+          },
+          {
+            "name": "opendeck-masterhub"
+          },
+          {
+            "name": "opendeck-starterpack"
+          },
+          {
+            "name": "openlogi-agent"
+          },
+          {
+            "name": "openlogi-overlay"
+          },
+          {
+            "name": "OVRRedir"
+          },
+          {
+            "name": "OVRServer_x64"
+          },
+          {
+            "name": "OVRServiceLauncher"
+          },
+          {
+            "name": "Plexamp"
+          },
+          {
+            "name": "pwsh"
+          },
+          {
+            "name": "Registry"
+          },
+          {
+            "name": "RemoteDesktopCompanion"
+          },
+          {
+            "name": "RstMwService"
+          },
+          {
+            "name": "RuntimeBroker"
+          },
+          {
+            "name": "SearchHost"
+          },
+          {
+            "name": "SearchIndexer"
+          },
+          {
+            "name": "SearchProtocolHost"
+          },
+          {
+            "name": "secd"
+          },
+          {
+            "name": "Secure System"
+          },
+          {
+            "name": "SecurityHealthService"
+          },
+          {
+            "name": "service"
+          },
+          {
+            "name": "services"
+          },
+          {
+            "name": "ShellExperienceHost"
+          },
+          {
+            "name": "ShellHost"
+          },
+          {
+            "name": "sihost"
+          },
+          {
+            "name": "simdaemon"
+          },
+          {
+            "name": "sim-kit-renderer"
+          },
+          {
+            "name": "simpro3"
+          },
+          {
+            "name": "smss"
+          },
+          {
+            "name": "spoolsv"
+          },
+          {
+            "name": "sqlwriter"
+          },
+          {
+            "name": "StartMenuExperienceHost"
+          },
+          {
+            "name": "StreamDeckSimHub"
+          },
+          {
+            "name": "Streamer.bot"
+          },
+          {
+            "name": "svchost"
+          },
+          {
+            "name": "System"
+          },
+          {
+            "name": "SystemSettings"
+          },
+          {
+            "name": "TabTip"
+          },
+          {
+            "name": "taskhostw"
+          },
+          {
+            "name": "TextInputHost"
+          },
+          {
+            "name": "UserOOBEBroker"
+          },
+          {
+            "name": "VBCSCompiler"
+          },
+          {
+            "name": "vmcompute"
+          },
+          {
+            "name": "vmmemCmZygote"
+          },
+          {
+            "name": "WavelinkSEService"
+          },
+          {
+            "name": "WidgetService"
+          },
+          {
+            "name": "wininit"
+          },
+          {
+            "name": "winlogon"
+          },
+          {
+            "name": "wlanext"
+          },
+          {
+            "name": "WmiPrvSE"
+          },
+          {
+            "name": "WMIRegistrationService"
+          },
+          {
+            "name": "WUDFHost"
+          },
+          {
+            "name": "XboxPcAppFT"
+          },
+          {
+            "name": "XboxService"
+          }
+        ],
+        "filterLocation": false,
+        "filterTitle": false,
+        "height": "1392",
+        "locationFilter": "",
+        "maximizeWindow": false,
+        "minimizeWindow": false,
+        "moveAdminWindow": false,
+        "noResize": false,
+        "onlyTopmost": false,
+        "resizeWindow": true,
+        "retryAttempts": "12",
+        "screen": "${KPM_MAIN_MONITOR_ID}",
+        "screenFriendlyName": true,
+        "screens": [
+          {
+            "FriendlyName": "LG ULTRAGEAR",
+            "QueryInfo": {
+              "AdapterId": {
+                "HighPart": 0,
+                "LowPart": 64849
+              },
+              "DevicePath": "\\\\?\\DISPLAY#GSM9E97#5&353dac97&0&UID4358#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}",
+              "DisplayName": "\\\\.\\DISPLAY1",
+              "Id": 4358,
+              "UserFriendlyName": "LG ULTRAGEAR"
+            },
+            "WMIInfo": {
+              "InstanceName": "DISPLAY\\GSM9E97\\5&353dac97&0&UID4358_0",
+              "IsActive": true,
+              "Manufacturer": "GSM",
+              "ProductCode": "9E97",
+              "SerialNumber": "309NTLE6D440",
+              "UserFriendlyName": "LG ULTRAGEAR",
+              "YearOfManufacture": 2023
+            },
+            "device": "\\\\.\\DISPLAY1",
+            "name": "LG ULTRAGEAR",
+            "uniqueValue": "${KPM_MAIN_MONITOR_ID}"
+          },
+          {
+            "FriendlyName": "VG27VQ",
+            "QueryInfo": {
+              "AdapterId": {
+                "HighPart": 0,
+                "LowPart": 64849
+              },
+              "DevicePath": "\\\\?\\DISPLAY#AUS2787#5&353dac97&0&UID4354#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}",
+              "DisplayName": "\\\\.\\DISPLAY2",
+              "Id": 4354,
+              "UserFriendlyName": "VG27VQ"
+            },
+            "WMIInfo": {
+              "InstanceName": "DISPLAY\\AUS2787\\5&353dac97&0&UID4354_0",
+              "IsActive": true,
+              "Manufacturer": "AUS",
+              "ProductCode": "2787",
+              "SerialNumber": "KBLMDW001759",
+              "UserFriendlyName": "VG27VQ",
+              "YearOfManufacture": 2019
+            },
+            "device": "\\\\.\\DISPLAY2",
+            "name": "VG27VQ",
+            "uniqueValue": "${KPM_TOP_MONITOR_ID}"
+          }
+        ],
+        "titleFilter": "",
+        "topmostWindow": false,
+        "width": "1280",
+        "xPosition": "3840",
+        "yPosition": "0"
+      },
+      "states": [
+        {
+          "alignment": "middle",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "plugins/com.barraider.windowsmover.sdPlugin/Images/windowIcon.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/com.barraider.windowsmover.sdPlugin/Images/windowIcon.png",
+        "name": "Windows Mover",
+        "plugin": "com.barraider.windowsmover.sdPlugin",
+        "property_inspector": "plugins/com.barraider.windowsmover.sdPlugin/PropertyInspector/WindowsMover.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "plugins/com.barraider.windowsmover.sdPlugin/Images/windowIcon.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": "",
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Move and resize an application window",
+        "uuid": "com.barraider.windowsmover",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.3.0",
+      "current_state": 0,
+      "settings": {
+        "appCurrent": false,
+        "appSpecific": true,
+        "applicationName": "ChatGPT",
+        "applications": [
+          {
+            "name": "1Password"
+          },
+          {
+            "name": "1Password-BrowserSupport"
+          },
+          {
+            "name": "1Password-Crash-Handler"
+          },
+          {
+            "name": "AggregatorHost"
+          },
+          {
+            "name": "ApplePhotoStreams"
+          },
+          {
+            "name": "ApplicationFrameHost"
+          },
+          {
+            "name": "APSDaemon"
+          },
+          {
+            "name": "AsusCertService"
+          },
+          {
+            "name": "atkexComSvc"
+          },
+          {
+            "name": "audiodg"
+          },
+          {
+            "name": "backgroundTaskHost"
+          },
+          {
+            "name": "ChatGPT"
+          },
+          {
+            "name": "chrome"
+          },
+          {
+            "name": "claude"
+          },
+          {
+            "name": "cmd"
+          },
+          {
+            "name": "codex"
+          },
+          {
+            "name": "codex-code-mode-host"
+          },
+          {
+            "name": "codex-computer-use"
+          },
+          {
+            "name": "codex-computer-use-swift"
+          },
+          {
+            "name": "com.barraider.windowsmover"
+          },
+          {
+            "name": "conhost"
+          },
+          {
+            "name": "cowork-svc"
+          },
+          {
+            "name": "crashhelper"
+          },
+          {
+            "name": "CrossDeviceResume"
+          },
+          {
+            "name": "CrossDeviceService"
+          },
+          {
+            "name": "csrss"
+          },
+          {
+            "name": "ctfmon"
+          },
+          {
+            "name": "dasHost"
+          },
+          {
+            "name": "DefenderAiPlatformHost"
+          },
+          {
+            "name": "DefenderSessionHelper"
+          },
+          {
+            "name": "Discord"
+          },
+          {
+            "name": "dllhost"
+          },
+          {
+            "name": "dwm"
+          },
+          {
+            "name": "Elgato.WaveLink"
+          },
+          {
+            "name": "ElgatoAudioControlServer"
+          },
+          {
+            "name": "ElgatoAudioControlServerWatcher"
+          },
+          {
+            "name": "explorer"
+          },
+          {
+            "name": "firefox"
+          },
+          {
+            "name": "Fixer"
+          },
+          {
+            "name": "Focusrite Notifier"
+          },
+          {
+            "name": "fontdrvhost"
+          },
+          {
+            "name": "GameInputRawInputProxy"
+          },
+          {
+            "name": "GameInputRedistService"
+          },
+          {
+            "name": "gamingservices"
+          },
+          {
+            "name": "gamingservicesnet"
+          },
+          {
+            "name": "garage61-agent-20261201113942-b571dd4"
+          },
+          {
+            "name": "garage61-launcher"
+          },
+          {
+            "name": "iCloudCKKS"
+          },
+          {
+            "name": "iCloudDrive"
+          },
+          {
+            "name": "iCloudHome"
+          },
+          {
+            "name": "Idle"
+          },
+          {
+            "name": "Intel_PIE_Service"
+          },
+          {
+            "name": "iRacingService64"
+          },
+          {
+            "name": "iRacingUI"
+          },
+          {
+            "name": "jhi_service"
+          },
+          {
+            "name": "KPM Sim Kit"
+          },
+          {
+            "name": "KPM.SimKit.Host"
+          },
+          {
+            "name": "KPM.SimKit.Mcp"
+          },
+          {
+            "name": "KpmWheelLedBridge"
+          },
+          {
+            "name": "LockApp"
+          },
+          {
+            "name": "logi_lamparray_service.AMD64"
+          },
+          {
+            "name": "LogiPluginService"
+          },
+          {
+            "name": "LogiPluginServiceExt"
+          },
+          {
+            "name": "Loupedeck"
+          },
+          {
+            "name": "LsaIso"
+          },
+          {
+            "name": "lsass"
+          },
+          {
+            "name": "Memory Compression"
+          },
+          {
+            "name": "MicrosoftStartFeedProvider"
+          },
+          {
+            "name": "MidiSrv"
+          },
+          {
+            "name": "MpDefenderCoreService"
+          },
+          {
+            "name": "MQRDCrashpadHandler"
+          },
+          {
+            "name": "msedgewebview2"
+          },
+          {
+            "name": "MsMpEng"
+          },
+          {
+            "name": "NgcIso"
+          },
+          {
+            "name": "NisSrv"
+          },
+          {
+            "name": "node"
+          },
+          {
+            "name": "node_repl"
+          },
+          {
+            "name": "nvcontainer"
+          },
+          {
+            "name": "NVDisplay.Container"
+          },
+          {
+            "name": "oadiscord-x86_64-pc-windows-msvc"
+          },
+          {
+            "name": "opendeck"
+          },
+          {
+            "name": "opendeck-masterhub"
+          },
+          {
+            "name": "opendeck-starterpack"
+          },
+          {
+            "name": "openlogi-agent"
+          },
+          {
+            "name": "openlogi-overlay"
+          },
+          {
+            "name": "OVRRedir"
+          },
+          {
+            "name": "OVRServer_x64"
+          },
+          {
+            "name": "OVRServiceLauncher"
+          },
+          {
+            "name": "Plexamp"
+          },
+          {
+            "name": "pwsh"
+          },
+          {
+            "name": "Registry"
+          },
+          {
+            "name": "RemoteDesktopCompanion"
+          },
+          {
+            "name": "RstMwService"
+          },
+          {
+            "name": "RuntimeBroker"
+          },
+          {
+            "name": "SearchHost"
+          },
+          {
+            "name": "SearchIndexer"
+          },
+          {
+            "name": "SearchProtocolHost"
+          },
+          {
+            "name": "secd"
+          },
+          {
+            "name": "Secure System"
+          },
+          {
+            "name": "SecurityHealthService"
+          },
+          {
+            "name": "service"
+          },
+          {
+            "name": "services"
+          },
+          {
+            "name": "ShellExperienceHost"
+          },
+          {
+            "name": "ShellHost"
+          },
+          {
+            "name": "sihost"
+          },
+          {
+            "name": "simdaemon"
+          },
+          {
+            "name": "sim-kit-renderer"
+          },
+          {
+            "name": "simpro3"
+          },
+          {
+            "name": "smss"
+          },
+          {
+            "name": "spoolsv"
+          },
+          {
+            "name": "sqlwriter"
+          },
+          {
+            "name": "StartMenuExperienceHost"
+          },
+          {
+            "name": "StreamDeckSimHub"
+          },
+          {
+            "name": "Streamer.bot"
+          },
+          {
+            "name": "svchost"
+          },
+          {
+            "name": "System"
+          },
+          {
+            "name": "SystemSettings"
+          },
+          {
+            "name": "TabTip"
+          },
+          {
+            "name": "taskhostw"
+          },
+          {
+            "name": "TextInputHost"
+          },
+          {
+            "name": "UserOOBEBroker"
+          },
+          {
+            "name": "VBCSCompiler"
+          },
+          {
+            "name": "vmcompute"
+          },
+          {
+            "name": "vmmemCmZygote"
+          },
+          {
+            "name": "WavelinkSEService"
+          },
+          {
+            "name": "WidgetService"
+          },
+          {
+            "name": "wininit"
+          },
+          {
+            "name": "winlogon"
+          },
+          {
+            "name": "wlanext"
+          },
+          {
+            "name": "WmiPrvSE"
+          },
+          {
+            "name": "WMIRegistrationService"
+          },
+          {
+            "name": "WUDFHost"
+          },
+          {
+            "name": "XboxPcAppFT"
+          },
+          {
+            "name": "XboxService"
+          }
+        ],
+        "filterLocation": false,
+        "filterTitle": false,
+        "height": "1440",
+        "locationFilter": "",
+        "maximizeWindow": true,
+        "minimizeWindow": false,
+        "moveAdminWindow": false,
+        "noResize": false,
+        "onlyTopmost": false,
+        "resizeWindow": false,
+        "retryAttempts": "12",
+        "screen": "${KPM_TOP_MONITOR_ID}",
+        "screenFriendlyName": true,
+        "screens": [
+          {
+            "FriendlyName": "LG ULTRAGEAR",
+            "QueryInfo": {
+              "AdapterId": {
+                "HighPart": 0,
+                "LowPart": 64849
+              },
+              "DevicePath": "\\\\?\\DISPLAY#GSM9E97#5&353dac97&0&UID4358#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}",
+              "DisplayName": "\\\\.\\DISPLAY1",
+              "Id": 4358,
+              "UserFriendlyName": "LG ULTRAGEAR"
+            },
+            "WMIInfo": {
+              "InstanceName": "DISPLAY\\GSM9E97\\5&353dac97&0&UID4358_0",
+              "IsActive": true,
+              "Manufacturer": "GSM",
+              "ProductCode": "9E97",
+              "SerialNumber": "309NTLE6D440",
+              "UserFriendlyName": "LG ULTRAGEAR",
+              "YearOfManufacture": 2023
+            },
+            "device": "\\\\.\\DISPLAY1",
+            "name": "LG ULTRAGEAR",
+            "uniqueValue": "${KPM_MAIN_MONITOR_ID}"
+          },
+          {
+            "FriendlyName": "VG27VQ",
+            "QueryInfo": {
+              "AdapterId": {
+                "HighPart": 0,
+                "LowPart": 64849
+              },
+              "DevicePath": "\\\\?\\DISPLAY#AUS2787#5&353dac97&0&UID4354#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}",
+              "DisplayName": "\\\\.\\DISPLAY2",
+              "Id": 4354,
+              "UserFriendlyName": "VG27VQ"
+            },
+            "WMIInfo": {
+              "InstanceName": "DISPLAY\\AUS2787\\5&353dac97&0&UID4354_0",
+              "IsActive": true,
+              "Manufacturer": "AUS",
+              "ProductCode": "2787",
+              "SerialNumber": "KBLMDW001759",
+              "UserFriendlyName": "VG27VQ",
+              "YearOfManufacture": 2019
+            },
+            "device": "\\\\.\\DISPLAY2",
+            "name": "VG27VQ",
+            "uniqueValue": "${KPM_TOP_MONITOR_ID}"
+          }
+        ],
+        "titleFilter": "",
+        "topmostWindow": false,
+        "width": "2560",
+        "xPosition": "0",
+        "yPosition": "0"
+      },
+      "states": [
+        {
+          "alignment": "middle",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "plugins/com.barraider.windowsmover.sdPlugin/Images/windowIcon.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "ChatGPT",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "opendeck/multi-action.png",
+        "name": "Multi Action",
+        "plugin": "opendeck",
+        "property_inspector": "",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": "",
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Multi Action",
+        "uuid": "opendeck.multiaction",
+        "visible_in_action_list": true
+      },
+      "children": [
+        {
+          "action": {
+            "controllers": [
+              "Keypad"
+            ],
+            "disable_automatic_states": false,
+            "encoder": null,
+            "icon": "plugins/com.barraider.windowsmover.sdPlugin/Images/windowIcon.png",
+            "name": "Windows Mover",
+            "plugin": "com.barraider.windowsmover.sdPlugin",
+            "property_inspector": "plugins/com.barraider.windowsmover.sdPlugin/PropertyInspector/WindowsMover.html",
+            "states": [
+              {
+                "alignment": "middle",
+                "background_colour": "#000000",
+                "colour": "#ffffff",
+                "family": "Arial",
+                "image": "plugins/com.barraider.windowsmover.sdPlugin/Images/windowIcon.png",
+                "image_override": null,
+                "image_scale": 100,
+                "name": "",
+                "show": false,
+                "size": 12,
+                "stroke_colour": "#000000",
+                "stroke_size": 2,
+                "style": "Regular",
+                "text": "",
+                "text_override": "",
+                "underline": false
+              }
+            ],
+            "supported_in_multi_actions": true,
+            "tooltip": "Move and resize an application window",
+            "uuid": "com.barraider.windowsmover",
+            "visible_in_action_list": true
+          },
+          "children": null,
+          "context": "Keypad.4.1",
+          "current_state": 0,
+          "settings": {
+            "appCurrent": false,
+            "appSpecific": true,
+            "applicationName": "iRacingUI",
+            "applications": [
+              {
+                "name": "1Password"
+              },
+              {
+                "name": "1Password-BrowserSupport"
+              },
+              {
+                "name": "1Password-Crash-Handler"
+              },
+              {
+                "name": "AggregatorHost"
+              },
+              {
+                "name": "ApplePhotoStreams"
+              },
+              {
+                "name": "ApplicationFrameHost"
+              },
+              {
+                "name": "APSDaemon"
+              },
+              {
+                "name": "AsusCertService"
+              },
+              {
+                "name": "atkexComSvc"
+              },
+              {
+                "name": "audiodg"
+              },
+              {
+                "name": "backgroundTaskHost"
+              },
+              {
+                "name": "ChatGPT"
+              },
+              {
+                "name": "chrome"
+              },
+              {
+                "name": "claude"
+              },
+              {
+                "name": "cmd"
+              },
+              {
+                "name": "codex"
+              },
+              {
+                "name": "codex-code-mode-host"
+              },
+              {
+                "name": "codex-computer-use"
+              },
+              {
+                "name": "codex-computer-use-swift"
+              },
+              {
+                "name": "com.barraider.windowsmover"
+              },
+              {
+                "name": "conhost"
+              },
+              {
+                "name": "cowork-svc"
+              },
+              {
+                "name": "crashhelper"
+              },
+              {
+                "name": "CrossDeviceResume"
+              },
+              {
+                "name": "CrossDeviceService"
+              },
+              {
+                "name": "csrss"
+              },
+              {
+                "name": "ctfmon"
+              },
+              {
+                "name": "dasHost"
+              },
+              {
+                "name": "DefenderAiPlatformHost"
+              },
+              {
+                "name": "DefenderSessionHelper"
+              },
+              {
+                "name": "Discord"
+              },
+              {
+                "name": "dllhost"
+              },
+              {
+                "name": "dwm"
+              },
+              {
+                "name": "Elgato.WaveLink"
+              },
+              {
+                "name": "ElgatoAudioControlServer"
+              },
+              {
+                "name": "ElgatoAudioControlServerWatcher"
+              },
+              {
+                "name": "explorer"
+              },
+              {
+                "name": "firefox"
+              },
+              {
+                "name": "Fixer"
+              },
+              {
+                "name": "Focusrite Notifier"
+              },
+              {
+                "name": "fontdrvhost"
+              },
+              {
+                "name": "GameInputRawInputProxy"
+              },
+              {
+                "name": "GameInputRedistService"
+              },
+              {
+                "name": "gamingservices"
+              },
+              {
+                "name": "gamingservicesnet"
+              },
+              {
+                "name": "garage61-agent-20261201113942-b571dd4"
+              },
+              {
+                "name": "garage61-launcher"
+              },
+              {
+                "name": "iCloudCKKS"
+              },
+              {
+                "name": "iCloudDrive"
+              },
+              {
+                "name": "iCloudHome"
+              },
+              {
+                "name": "Idle"
+              },
+              {
+                "name": "Intel_PIE_Service"
+              },
+              {
+                "name": "iRacingService64"
+              },
+              {
+                "name": "iRacingUI"
+              },
+              {
+                "name": "jhi_service"
+              },
+              {
+                "name": "KPM Sim Kit"
+              },
+              {
+                "name": "KPM.SimKit.Host"
+              },
+              {
+                "name": "KPM.SimKit.Mcp"
+              },
+              {
+                "name": "KpmWheelLedBridge"
+              },
+              {
+                "name": "LockApp"
+              },
+              {
+                "name": "logi_lamparray_service.AMD64"
+              },
+              {
+                "name": "LogiPluginService"
+              },
+              {
+                "name": "LogiPluginServiceExt"
+              },
+              {
+                "name": "Loupedeck"
+              },
+              {
+                "name": "LsaIso"
+              },
+              {
+                "name": "lsass"
+              },
+              {
+                "name": "Memory Compression"
+              },
+              {
+                "name": "MicrosoftStartFeedProvider"
+              },
+              {
+                "name": "MidiSrv"
+              },
+              {
+                "name": "MpDefenderCoreService"
+              },
+              {
+                "name": "MQRDCrashpadHandler"
+              },
+              {
+                "name": "msedgewebview2"
+              },
+              {
+                "name": "MsMpEng"
+              },
+              {
+                "name": "NgcIso"
+              },
+              {
+                "name": "NisSrv"
+              },
+              {
+                "name": "node"
+              },
+              {
+                "name": "node_repl"
+              },
+              {
+                "name": "nvcontainer"
+              },
+              {
+                "name": "NVDisplay.Container"
+              },
+              {
+                "name": "oadiscord-x86_64-pc-windows-msvc"
+              },
+              {
+                "name": "opendeck"
+              },
+              {
+                "name": "opendeck-masterhub"
+              },
+              {
+                "name": "opendeck-starterpack"
+              },
+              {
+                "name": "openlogi-agent"
+              },
+              {
+                "name": "openlogi-overlay"
+              },
+              {
+                "name": "OVRRedir"
+              },
+              {
+                "name": "OVRServer_x64"
+              },
+              {
+                "name": "OVRServiceLauncher"
+              },
+              {
+                "name": "Plexamp"
+              },
+              {
+                "name": "pwsh"
+              },
+              {
+                "name": "Registry"
+              },
+              {
+                "name": "RemoteDesktopCompanion"
+              },
+              {
+                "name": "RstMwService"
+              },
+              {
+                "name": "RuntimeBroker"
+              },
+              {
+                "name": "SearchHost"
+              },
+              {
+                "name": "SearchIndexer"
+              },
+              {
+                "name": "SearchProtocolHost"
+              },
+              {
+                "name": "secd"
+              },
+              {
+                "name": "Secure System"
+              },
+              {
+                "name": "SecurityHealthService"
+              },
+              {
+                "name": "service"
+              },
+              {
+                "name": "services"
+              },
+              {
+                "name": "ShellExperienceHost"
+              },
+              {
+                "name": "ShellHost"
+              },
+              {
+                "name": "sihost"
+              },
+              {
+                "name": "simdaemon"
+              },
+              {
+                "name": "sim-kit-renderer"
+              },
+              {
+                "name": "simpro3"
+              },
+              {
+                "name": "smss"
+              },
+              {
+                "name": "spoolsv"
+              },
+              {
+                "name": "sqlwriter"
+              },
+              {
+                "name": "StartMenuExperienceHost"
+              },
+              {
+                "name": "StreamDeckSimHub"
+              },
+              {
+                "name": "Streamer.bot"
+              },
+              {
+                "name": "svchost"
+              },
+              {
+                "name": "System"
+              },
+              {
+                "name": "SystemSettings"
+              },
+              {
+                "name": "TabTip"
+              },
+              {
+                "name": "taskhostw"
+              },
+              {
+                "name": "TextInputHost"
+              },
+              {
+                "name": "UserOOBEBroker"
+              },
+              {
+                "name": "VBCSCompiler"
+              },
+              {
+                "name": "vmcompute"
+              },
+              {
+                "name": "vmmemCmZygote"
+              },
+              {
+                "name": "WavelinkSEService"
+              },
+              {
+                "name": "WidgetService"
+              },
+              {
+                "name": "wininit"
+              },
+              {
+                "name": "winlogon"
+              },
+              {
+                "name": "wlanext"
+              },
+              {
+                "name": "WmiPrvSE"
+              },
+              {
+                "name": "WMIRegistrationService"
+              },
+              {
+                "name": "WUDFHost"
+              },
+              {
+                "name": "XboxPcAppFT"
+              },
+              {
+                "name": "XboxService"
+              }
+            ],
+            "filterLocation": false,
+            "filterTitle": false,
+            "height": "1392",
+            "locationFilter": "",
+            "maximizeWindow": false,
+            "minimizeWindow": false,
+            "moveAdminWindow": false,
+            "noResize": false,
+            "onlyTopmost": false,
+            "resizeWindow": true,
+            "retryAttempts": "12",
+            "screen": "${KPM_MAIN_MONITOR_ID}",
+            "screenFriendlyName": true,
+            "screens": [
+              {
+                "FriendlyName": "LG ULTRAGEAR",
+                "QueryInfo": {
+                  "AdapterId": {
+                    "HighPart": 0,
+                    "LowPart": 64849
+                  },
+                  "DevicePath": "\\\\?\\DISPLAY#GSM9E97#5&353dac97&0&UID4358#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}",
+                  "DisplayName": "\\\\.\\DISPLAY1",
+                  "Id": 4358,
+                  "UserFriendlyName": "LG ULTRAGEAR"
+                },
+                "WMIInfo": {
+                  "InstanceName": "DISPLAY\\GSM9E97\\5&353dac97&0&UID4358_0",
+                  "IsActive": true,
+                  "Manufacturer": "GSM",
+                  "ProductCode": "9E97",
+                  "SerialNumber": "309NTLE6D440",
+                  "UserFriendlyName": "LG ULTRAGEAR",
+                  "YearOfManufacture": 2023
+                },
+                "device": "\\\\.\\DISPLAY1",
+                "name": "LG ULTRAGEAR",
+                "uniqueValue": "${KPM_MAIN_MONITOR_ID}"
+              },
+              {
+                "FriendlyName": "VG27VQ",
+                "QueryInfo": {
+                  "AdapterId": {
+                    "HighPart": 0,
+                    "LowPart": 64849
+                  },
+                  "DevicePath": "\\\\?\\DISPLAY#AUS2787#5&353dac97&0&UID4354#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}",
+                  "DisplayName": "\\\\.\\DISPLAY2",
+                  "Id": 4354,
+                  "UserFriendlyName": "VG27VQ"
+                },
+                "WMIInfo": {
+                  "InstanceName": "DISPLAY\\AUS2787\\5&353dac97&0&UID4354_0",
+                  "IsActive": true,
+                  "Manufacturer": "AUS",
+                  "ProductCode": "2787",
+                  "SerialNumber": "KBLMDW001759",
+                  "UserFriendlyName": "VG27VQ",
+                  "YearOfManufacture": 2019
+                },
+                "device": "\\\\.\\DISPLAY2",
+                "name": "VG27VQ",
+                "uniqueValue": "${KPM_TOP_MONITOR_ID}"
+              }
+            ],
+            "titleFilter": "",
+            "topmostWindow": false,
+            "width": "2560",
+            "xPosition": "1280",
+            "yPosition": "0"
+          },
+          "states": [
+            {
+              "alignment": "middle",
+              "background_colour": "#000000",
+              "colour": "#ffffff",
+              "family": "Arial",
+              "image": "plugins/com.barraider.windowsmover.sdPlugin/Images/windowIcon.png",
+              "image_override": null,
+              "image_scale": 100,
+              "name": "",
+              "show": false,
+              "size": 12,
+              "stroke_colour": "#000000",
+              "stroke_size": 2,
+              "style": "Regular",
+              "text": "iRacingUI",
+              "text_override": null,
+              "underline": false
+            }
+          ]
+        },
+        {
+          "action": {
+            "controllers": [
+              "Keypad"
+            ],
+            "disable_automatic_states": false,
+            "encoder": null,
+            "icon": "plugins/com.barraider.windowsmover.sdPlugin/Images/windowIcon.png",
+            "name": "Windows Mover",
+            "plugin": "com.barraider.windowsmover.sdPlugin",
+            "property_inspector": "plugins/com.barraider.windowsmover.sdPlugin/PropertyInspector/WindowsMover.html",
+            "states": [
+              {
+                "alignment": "middle",
+                "background_colour": "#000000",
+                "colour": "#ffffff",
+                "family": "Arial",
+                "image": "plugins/com.barraider.windowsmover.sdPlugin/Images/windowIcon.png",
+                "image_override": null,
+                "image_scale": 100,
+                "name": "",
+                "show": false,
+                "size": 12,
+                "stroke_colour": "#000000",
+                "stroke_size": 2,
+                "style": "Regular",
+                "text": "",
+                "text_override": "",
+                "underline": false
+              }
+            ],
+            "supported_in_multi_actions": true,
+            "tooltip": "Move and resize an application window",
+            "uuid": "com.barraider.windowsmover",
+            "visible_in_action_list": true
+          },
+          "children": null,
+          "context": "Keypad.4.2",
+          "current_state": 0,
+          "settings": {
+            "appCurrent": false,
+            "appSpecific": true,
+            "applicationName": "obs64",
+            "applications": [
+              {
+                "name": "1Password"
+              },
+              {
+                "name": "1Password-BrowserSupport"
+              },
+              {
+                "name": "1Password-Crash-Handler"
+              },
+              {
+                "name": "AggregatorHost"
+              },
+              {
+                "name": "ApplePhotoStreams"
+              },
+              {
+                "name": "ApplicationFrameHost"
+              },
+              {
+                "name": "APSDaemon"
+              },
+              {
+                "name": "AsusCertService"
+              },
+              {
+                "name": "atkexComSvc"
+              },
+              {
+                "name": "audiodg"
+              },
+              {
+                "name": "backgroundTaskHost"
+              },
+              {
+                "name": "ChatGPT"
+              },
+              {
+                "name": "chrome"
+              },
+              {
+                "name": "claude"
+              },
+              {
+                "name": "cmd"
+              },
+              {
+                "name": "codex"
+              },
+              {
+                "name": "codex-code-mode-host"
+              },
+              {
+                "name": "codex-computer-use"
+              },
+              {
+                "name": "codex-computer-use-swift"
+              },
+              {
+                "name": "com.barraider.windowsmover"
+              },
+              {
+                "name": "conhost"
+              },
+              {
+                "name": "cowork-svc"
+              },
+              {
+                "name": "crashhelper"
+              },
+              {
+                "name": "CrossDeviceResume"
+              },
+              {
+                "name": "CrossDeviceService"
+              },
+              {
+                "name": "csrss"
+              },
+              {
+                "name": "ctfmon"
+              },
+              {
+                "name": "dasHost"
+              },
+              {
+                "name": "DefenderAiPlatformHost"
+              },
+              {
+                "name": "DefenderSessionHelper"
+              },
+              {
+                "name": "Discord"
+              },
+              {
+                "name": "dllhost"
+              },
+              {
+                "name": "dwm"
+              },
+              {
+                "name": "Elgato.WaveLink"
+              },
+              {
+                "name": "ElgatoAudioControlServer"
+              },
+              {
+                "name": "ElgatoAudioControlServerWatcher"
+              },
+              {
+                "name": "explorer"
+              },
+              {
+                "name": "firefox"
+              },
+              {
+                "name": "Fixer"
+              },
+              {
+                "name": "Focusrite Notifier"
+              },
+              {
+                "name": "fontdrvhost"
+              },
+              {
+                "name": "GameInputRawInputProxy"
+              },
+              {
+                "name": "GameInputRedistService"
+              },
+              {
+                "name": "gamingservices"
+              },
+              {
+                "name": "gamingservicesnet"
+              },
+              {
+                "name": "garage61-agent-20261201113942-b571dd4"
+              },
+              {
+                "name": "garage61-launcher"
+              },
+              {
+                "name": "iCloudCKKS"
+              },
+              {
+                "name": "iCloudDrive"
+              },
+              {
+                "name": "iCloudHome"
+              },
+              {
+                "name": "Idle"
+              },
+              {
+                "name": "Intel_PIE_Service"
+              },
+              {
+                "name": "iRacingService64"
+              },
+              {
+                "name": "iRacingUI"
+              },
+              {
+                "name": "jhi_service"
+              },
+              {
+                "name": "KPM Sim Kit"
+              },
+              {
+                "name": "KPM.SimKit.Host"
+              },
+              {
+                "name": "KPM.SimKit.Mcp"
+              },
+              {
+                "name": "KpmWheelLedBridge"
+              },
+              {
+                "name": "LockApp"
+              },
+              {
+                "name": "logi_lamparray_service.AMD64"
+              },
+              {
+                "name": "LogiPluginService"
+              },
+              {
+                "name": "LogiPluginServiceExt"
+              },
+              {
+                "name": "Loupedeck"
+              },
+              {
+                "name": "LsaIso"
+              },
+              {
+                "name": "lsass"
+              },
+              {
+                "name": "Memory Compression"
+              },
+              {
+                "name": "MicrosoftStartFeedProvider"
+              },
+              {
+                "name": "MidiSrv"
+              },
+              {
+                "name": "MpDefenderCoreService"
+              },
+              {
+                "name": "MQRDCrashpadHandler"
+              },
+              {
+                "name": "msedgewebview2"
+              },
+              {
+                "name": "MsMpEng"
+              },
+              {
+                "name": "NgcIso"
+              },
+              {
+                "name": "NisSrv"
+              },
+              {
+                "name": "node"
+              },
+              {
+                "name": "node_repl"
+              },
+              {
+                "name": "nvcontainer"
+              },
+              {
+                "name": "NVDisplay.Container"
+              },
+              {
+                "name": "oadiscord-x86_64-pc-windows-msvc"
+              },
+              {
+                "name": "opendeck"
+              },
+              {
+                "name": "opendeck-masterhub"
+              },
+              {
+                "name": "opendeck-starterpack"
+              },
+              {
+                "name": "openlogi-agent"
+              },
+              {
+                "name": "openlogi-overlay"
+              },
+              {
+                "name": "OVRRedir"
+              },
+              {
+                "name": "OVRServer_x64"
+              },
+              {
+                "name": "OVRServiceLauncher"
+              },
+              {
+                "name": "Plexamp"
+              },
+              {
+                "name": "pwsh"
+              },
+              {
+                "name": "Registry"
+              },
+              {
+                "name": "RemoteDesktopCompanion"
+              },
+              {
+                "name": "RstMwService"
+              },
+              {
+                "name": "RuntimeBroker"
+              },
+              {
+                "name": "SearchHost"
+              },
+              {
+                "name": "SearchIndexer"
+              },
+              {
+                "name": "SearchProtocolHost"
+              },
+              {
+                "name": "secd"
+              },
+              {
+                "name": "Secure System"
+              },
+              {
+                "name": "SecurityHealthService"
+              },
+              {
+                "name": "service"
+              },
+              {
+                "name": "services"
+              },
+              {
+                "name": "ShellExperienceHost"
+              },
+              {
+                "name": "ShellHost"
+              },
+              {
+                "name": "sihost"
+              },
+              {
+                "name": "simdaemon"
+              },
+              {
+                "name": "sim-kit-renderer"
+              },
+              {
+                "name": "simpro3"
+              },
+              {
+                "name": "smss"
+              },
+              {
+                "name": "spoolsv"
+              },
+              {
+                "name": "sqlwriter"
+              },
+              {
+                "name": "StartMenuExperienceHost"
+              },
+              {
+                "name": "StreamDeckSimHub"
+              },
+              {
+                "name": "Streamer.bot"
+              },
+              {
+                "name": "svchost"
+              },
+              {
+                "name": "System"
+              },
+              {
+                "name": "SystemSettings"
+              },
+              {
+                "name": "TabTip"
+              },
+              {
+                "name": "taskhostw"
+              },
+              {
+                "name": "TextInputHost"
+              },
+              {
+                "name": "UserOOBEBroker"
+              },
+              {
+                "name": "VBCSCompiler"
+              },
+              {
+                "name": "vmcompute"
+              },
+              {
+                "name": "vmmemCmZygote"
+              },
+              {
+                "name": "WavelinkSEService"
+              },
+              {
+                "name": "WidgetService"
+              },
+              {
+                "name": "wininit"
+              },
+              {
+                "name": "winlogon"
+              },
+              {
+                "name": "wlanext"
+              },
+              {
+                "name": "WmiPrvSE"
+              },
+              {
+                "name": "WMIRegistrationService"
+              },
+              {
+                "name": "WUDFHost"
+              },
+              {
+                "name": "XboxPcAppFT"
+              },
+              {
+                "name": "XboxService"
+              }
+            ],
+            "filterLocation": false,
+            "filterTitle": false,
+            "height": "1392",
+            "locationFilter": "",
+            "maximizeWindow": false,
+            "minimizeWindow": false,
+            "moveAdminWindow": false,
+            "noResize": false,
+            "onlyTopmost": false,
+            "resizeWindow": true,
+            "retryAttempts": "12",
+            "screen": "${KPM_MAIN_MONITOR_ID}",
+            "screenFriendlyName": true,
+            "screens": [
+              {
+                "FriendlyName": "LG ULTRAGEAR",
+                "QueryInfo": {
+                  "AdapterId": {
+                    "HighPart": 0,
+                    "LowPart": 64849
+                  },
+                  "DevicePath": "\\\\?\\DISPLAY#GSM9E97#5&353dac97&0&UID4358#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}",
+                  "DisplayName": "\\\\.\\DISPLAY1",
+                  "Id": 4358,
+                  "UserFriendlyName": "LG ULTRAGEAR"
+                },
+                "WMIInfo": {
+                  "InstanceName": "DISPLAY\\GSM9E97\\5&353dac97&0&UID4358_0",
+                  "IsActive": true,
+                  "Manufacturer": "GSM",
+                  "ProductCode": "9E97",
+                  "SerialNumber": "309NTLE6D440",
+                  "UserFriendlyName": "LG ULTRAGEAR",
+                  "YearOfManufacture": 2023
+                },
+                "device": "\\\\.\\DISPLAY1",
+                "name": "LG ULTRAGEAR",
+                "uniqueValue": "${KPM_MAIN_MONITOR_ID}"
+              },
+              {
+                "FriendlyName": "VG27VQ",
+                "QueryInfo": {
+                  "AdapterId": {
+                    "HighPart": 0,
+                    "LowPart": 64849
+                  },
+                  "DevicePath": "\\\\?\\DISPLAY#AUS2787#5&353dac97&0&UID4354#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}",
+                  "DisplayName": "\\\\.\\DISPLAY2",
+                  "Id": 4354,
+                  "UserFriendlyName": "VG27VQ"
+                },
+                "WMIInfo": {
+                  "InstanceName": "DISPLAY\\AUS2787\\5&353dac97&0&UID4354_0",
+                  "IsActive": true,
+                  "Manufacturer": "AUS",
+                  "ProductCode": "2787",
+                  "SerialNumber": "KBLMDW001759",
+                  "UserFriendlyName": "VG27VQ",
+                  "YearOfManufacture": 2019
+                },
+                "device": "\\\\.\\DISPLAY2",
+                "name": "VG27VQ",
+                "uniqueValue": "${KPM_TOP_MONITOR_ID}"
+              }
+            ],
+            "titleFilter": "",
+            "topmostWindow": false,
+            "width": "1280",
+            "xPosition": "3840",
+            "yPosition": "0"
+          },
+          "states": [
+            {
+              "alignment": "middle",
+              "background_colour": "#000000",
+              "colour": "#ffffff",
+              "family": "Arial",
+              "image": "plugins/com.barraider.windowsmover.sdPlugin/Images/windowIcon.png",
+              "image_override": null,
+              "image_scale": 100,
+              "name": "",
+              "show": false,
+              "size": 12,
+              "stroke_colour": "#000000",
+              "stroke_size": 2,
+              "style": "Regular",
+              "text": "obs64",
+              "text_override": null,
+              "underline": false
+            }
+          ]
+        },
+        {
+          "action": {
+            "controllers": [
+              "Keypad"
+            ],
+            "disable_automatic_states": false,
+            "encoder": null,
+            "icon": "plugins/com.barraider.windowsmover.sdPlugin/Images/windowIcon.png",
+            "name": "Windows Mover",
+            "plugin": "com.barraider.windowsmover.sdPlugin",
+            "property_inspector": "plugins/com.barraider.windowsmover.sdPlugin/PropertyInspector/WindowsMover.html",
+            "states": [
+              {
+                "alignment": "middle",
+                "background_colour": "#000000",
+                "colour": "#ffffff",
+                "family": "Arial",
+                "image": "plugins/com.barraider.windowsmover.sdPlugin/Images/windowIcon.png",
+                "image_override": null,
+                "image_scale": 100,
+                "name": "",
+                "show": false,
+                "size": 12,
+                "stroke_colour": "#000000",
+                "stroke_size": 2,
+                "style": "Regular",
+                "text": "",
+                "text_override": "",
+                "underline": false
+              }
+            ],
+            "supported_in_multi_actions": true,
+            "tooltip": "Move and resize an application window",
+            "uuid": "com.barraider.windowsmover",
+            "visible_in_action_list": true
+          },
+          "children": null,
+          "context": "Keypad.4.3",
+          "current_state": 0,
+          "settings": {
+            "appCurrent": false,
+            "appSpecific": true,
+            "applicationName": "Plexamp",
+            "applications": [
+              {
+                "name": "1Password"
+              },
+              {
+                "name": "1Password-BrowserSupport"
+              },
+              {
+                "name": "1Password-Crash-Handler"
+              },
+              {
+                "name": "AggregatorHost"
+              },
+              {
+                "name": "ApplePhotoStreams"
+              },
+              {
+                "name": "ApplicationFrameHost"
+              },
+              {
+                "name": "APSDaemon"
+              },
+              {
+                "name": "AsusCertService"
+              },
+              {
+                "name": "atkexComSvc"
+              },
+              {
+                "name": "audiodg"
+              },
+              {
+                "name": "backgroundTaskHost"
+              },
+              {
+                "name": "ChatGPT"
+              },
+              {
+                "name": "chrome"
+              },
+              {
+                "name": "claude"
+              },
+              {
+                "name": "cmd"
+              },
+              {
+                "name": "codex"
+              },
+              {
+                "name": "codex-code-mode-host"
+              },
+              {
+                "name": "codex-computer-use"
+              },
+              {
+                "name": "codex-computer-use-swift"
+              },
+              {
+                "name": "com.barraider.windowsmover"
+              },
+              {
+                "name": "conhost"
+              },
+              {
+                "name": "cowork-svc"
+              },
+              {
+                "name": "crashhelper"
+              },
+              {
+                "name": "CrossDeviceResume"
+              },
+              {
+                "name": "CrossDeviceService"
+              },
+              {
+                "name": "csrss"
+              },
+              {
+                "name": "ctfmon"
+              },
+              {
+                "name": "dasHost"
+              },
+              {
+                "name": "DefenderAiPlatformHost"
+              },
+              {
+                "name": "DefenderSessionHelper"
+              },
+              {
+                "name": "Discord"
+              },
+              {
+                "name": "dllhost"
+              },
+              {
+                "name": "dwm"
+              },
+              {
+                "name": "Elgato.WaveLink"
+              },
+              {
+                "name": "ElgatoAudioControlServer"
+              },
+              {
+                "name": "ElgatoAudioControlServerWatcher"
+              },
+              {
+                "name": "explorer"
+              },
+              {
+                "name": "firefox"
+              },
+              {
+                "name": "Fixer"
+              },
+              {
+                "name": "Focusrite Notifier"
+              },
+              {
+                "name": "fontdrvhost"
+              },
+              {
+                "name": "GameInputRawInputProxy"
+              },
+              {
+                "name": "GameInputRedistService"
+              },
+              {
+                "name": "gamingservices"
+              },
+              {
+                "name": "gamingservicesnet"
+              },
+              {
+                "name": "garage61-agent-20261201113942-b571dd4"
+              },
+              {
+                "name": "garage61-launcher"
+              },
+              {
+                "name": "iCloudCKKS"
+              },
+              {
+                "name": "iCloudDrive"
+              },
+              {
+                "name": "iCloudHome"
+              },
+              {
+                "name": "Idle"
+              },
+              {
+                "name": "Intel_PIE_Service"
+              },
+              {
+                "name": "iRacingService64"
+              },
+              {
+                "name": "iRacingUI"
+              },
+              {
+                "name": "jhi_service"
+              },
+              {
+                "name": "KPM Sim Kit"
+              },
+              {
+                "name": "KPM.SimKit.Host"
+              },
+              {
+                "name": "KPM.SimKit.Mcp"
+              },
+              {
+                "name": "KpmWheelLedBridge"
+              },
+              {
+                "name": "LockApp"
+              },
+              {
+                "name": "logi_lamparray_service.AMD64"
+              },
+              {
+                "name": "LogiPluginService"
+              },
+              {
+                "name": "LogiPluginServiceExt"
+              },
+              {
+                "name": "Loupedeck"
+              },
+              {
+                "name": "LsaIso"
+              },
+              {
+                "name": "lsass"
+              },
+              {
+                "name": "Memory Compression"
+              },
+              {
+                "name": "MicrosoftStartFeedProvider"
+              },
+              {
+                "name": "MidiSrv"
+              },
+              {
+                "name": "MpDefenderCoreService"
+              },
+              {
+                "name": "MQRDCrashpadHandler"
+              },
+              {
+                "name": "msedgewebview2"
+              },
+              {
+                "name": "MsMpEng"
+              },
+              {
+                "name": "NgcIso"
+              },
+              {
+                "name": "NisSrv"
+              },
+              {
+                "name": "node"
+              },
+              {
+                "name": "node_repl"
+              },
+              {
+                "name": "nvcontainer"
+              },
+              {
+                "name": "NVDisplay.Container"
+              },
+              {
+                "name": "oadiscord-x86_64-pc-windows-msvc"
+              },
+              {
+                "name": "opendeck"
+              },
+              {
+                "name": "opendeck-masterhub"
+              },
+              {
+                "name": "opendeck-starterpack"
+              },
+              {
+                "name": "openlogi-agent"
+              },
+              {
+                "name": "openlogi-overlay"
+              },
+              {
+                "name": "OVRRedir"
+              },
+              {
+                "name": "OVRServer_x64"
+              },
+              {
+                "name": "OVRServiceLauncher"
+              },
+              {
+                "name": "Plexamp"
+              },
+              {
+                "name": "pwsh"
+              },
+              {
+                "name": "Registry"
+              },
+              {
+                "name": "RemoteDesktopCompanion"
+              },
+              {
+                "name": "RstMwService"
+              },
+              {
+                "name": "RuntimeBroker"
+              },
+              {
+                "name": "SearchHost"
+              },
+              {
+                "name": "SearchIndexer"
+              },
+              {
+                "name": "SearchProtocolHost"
+              },
+              {
+                "name": "secd"
+              },
+              {
+                "name": "Secure System"
+              },
+              {
+                "name": "SecurityHealthService"
+              },
+              {
+                "name": "service"
+              },
+              {
+                "name": "services"
+              },
+              {
+                "name": "ShellExperienceHost"
+              },
+              {
+                "name": "ShellHost"
+              },
+              {
+                "name": "sihost"
+              },
+              {
+                "name": "simdaemon"
+              },
+              {
+                "name": "sim-kit-renderer"
+              },
+              {
+                "name": "simpro3"
+              },
+              {
+                "name": "smss"
+              },
+              {
+                "name": "spoolsv"
+              },
+              {
+                "name": "sqlwriter"
+              },
+              {
+                "name": "StartMenuExperienceHost"
+              },
+              {
+                "name": "StreamDeckSimHub"
+              },
+              {
+                "name": "Streamer.bot"
+              },
+              {
+                "name": "svchost"
+              },
+              {
+                "name": "System"
+              },
+              {
+                "name": "SystemSettings"
+              },
+              {
+                "name": "TabTip"
+              },
+              {
+                "name": "taskhostw"
+              },
+              {
+                "name": "TextInputHost"
+              },
+              {
+                "name": "UserOOBEBroker"
+              },
+              {
+                "name": "VBCSCompiler"
+              },
+              {
+                "name": "vmcompute"
+              },
+              {
+                "name": "vmmemCmZygote"
+              },
+              {
+                "name": "WavelinkSEService"
+              },
+              {
+                "name": "WidgetService"
+              },
+              {
+                "name": "wininit"
+              },
+              {
+                "name": "winlogon"
+              },
+              {
+                "name": "wlanext"
+              },
+              {
+                "name": "WmiPrvSE"
+              },
+              {
+                "name": "WMIRegistrationService"
+              },
+              {
+                "name": "WUDFHost"
+              },
+              {
+                "name": "XboxPcAppFT"
+              },
+              {
+                "name": "XboxService"
+              }
+            ],
+            "filterLocation": false,
+            "filterTitle": false,
+            "height": "1392",
+            "locationFilter": "",
+            "maximizeWindow": false,
+            "minimizeWindow": false,
+            "moveAdminWindow": false,
+            "noResize": false,
+            "onlyTopmost": false,
+            "resizeWindow": true,
+            "retryAttempts": "12",
+            "screen": "${KPM_MAIN_MONITOR_ID}",
+            "screenFriendlyName": true,
+            "screens": [
+              {
+                "FriendlyName": "LG ULTRAGEAR",
+                "QueryInfo": {
+                  "AdapterId": {
+                    "HighPart": 0,
+                    "LowPart": 64849
+                  },
+                  "DevicePath": "\\\\?\\DISPLAY#GSM9E97#5&353dac97&0&UID4358#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}",
+                  "DisplayName": "\\\\.\\DISPLAY1",
+                  "Id": 4358,
+                  "UserFriendlyName": "LG ULTRAGEAR"
+                },
+                "WMIInfo": {
+                  "InstanceName": "DISPLAY\\GSM9E97\\5&353dac97&0&UID4358_0",
+                  "IsActive": true,
+                  "Manufacturer": "GSM",
+                  "ProductCode": "9E97",
+                  "SerialNumber": "309NTLE6D440",
+                  "UserFriendlyName": "LG ULTRAGEAR",
+                  "YearOfManufacture": 2023
+                },
+                "device": "\\\\.\\DISPLAY1",
+                "name": "LG ULTRAGEAR",
+                "uniqueValue": "${KPM_MAIN_MONITOR_ID}"
+              },
+              {
+                "FriendlyName": "VG27VQ",
+                "QueryInfo": {
+                  "AdapterId": {
+                    "HighPart": 0,
+                    "LowPart": 64849
+                  },
+                  "DevicePath": "\\\\?\\DISPLAY#AUS2787#5&353dac97&0&UID4354#{e6f07b5f-ee97-4a90-b076-33f57bf4eaa7}",
+                  "DisplayName": "\\\\.\\DISPLAY2",
+                  "Id": 4354,
+                  "UserFriendlyName": "VG27VQ"
+                },
+                "WMIInfo": {
+                  "InstanceName": "DISPLAY\\AUS2787\\5&353dac97&0&UID4354_0",
+                  "IsActive": true,
+                  "Manufacturer": "AUS",
+                  "ProductCode": "2787",
+                  "SerialNumber": "KBLMDW001759",
+                  "UserFriendlyName": "VG27VQ",
+                  "YearOfManufacture": 2019
+                },
+                "device": "\\\\.\\DISPLAY2",
+                "name": "VG27VQ",
+                "uniqueValue": "${KPM_TOP_MONITOR_ID}"
+              }
+            ],
+            "titleFilter": "",
+            "topmostWindow": false,
+            "width": "1280",
+            "xPosition": "0",
+            "yPosition": "0"
+          },
+          "states": [
+            {
+              "alignment": "middle",
+              "background_colour": "#000000",
+              "colour": "#ffffff",
+              "family": "Arial",
+              "image": "plugins/com.barraider.windowsmover.sdPlugin/Images/windowIcon.png",
+              "image_override": null,
+              "image_scale": 100,
+              "name": "",
+              "show": false,
+              "size": 12,
+              "stroke_colour": "#000000",
+              "stroke_size": 2,
+              "style": "Regular",
+              "text": "Plexamp",
+              "text_override": null,
+              "underline": false
+            }
+          ]
+        }
+      ],
+      "context": "Keypad.4.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "middle",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "opendeck/multi-action.png",
+        "name": "Multi Action",
+        "plugin": "opendeck",
+        "property_inspector": "",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "opendeck/multi-action.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Multi Action",
+        "uuid": "opendeck.multiaction",
+        "visible_in_action_list": true
+      },
+      "children": [
+        {
+          "action": {
+            "controllers": [
+              "Keypad",
+              "Encoder"
+            ],
+            "disable_automatic_states": false,
+            "encoder": null,
+            "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+            "name": "Run Command",
+            "plugin": "com.amansprojects.starterpack.sdPlugin",
+            "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/runCommand.html",
+            "states": [
+              {
+                "alignment": "middle",
+                "background_colour": "#000000",
+                "colour": "#ffffff",
+                "family": "Arial",
+                "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+                "image_override": null,
+                "image_scale": 100,
+                "name": "",
+                "show": true,
+                "size": 12,
+                "stroke_colour": "#000000",
+                "stroke_size": 2,
+                "style": "Regular",
+                "text": "",
+                "text_override": null,
+                "underline": false
+              }
+            ],
+            "supported_in_multi_actions": true,
+            "tooltip": "Run a command",
+            "uuid": "com.amansprojects.starterpack.runcommand",
+            "visible_in_action_list": true
+          },
+          "children": null,
+          "context": "Keypad.5.1",
+          "current_state": 0,
+          "settings": {
+            "show": false,
+            "up": "start \"\" \"C:\\Program Files (x86)\\iRacing\\ui\\iRacingUI.exe\""
+          },
+          "states": [
+            {
+              "alignment": "middle",
+              "background_colour": "#000000",
+              "colour": "#ffffff",
+              "family": "Arial",
+              "image": "images/streamdeck-xl/builtin/com.elgato.streamdeck.system.openapp/Images/btn_open.svg",
+              "image_override": null,
+              "image_scale": 100,
+              "name": "",
+              "show": true,
+              "size": 12,
+              "stroke_colour": "#000000",
+              "stroke_size": 2,
+              "style": "Regular",
+              "text": "iRacing\nUI",
+              "text_override": "iRacing\nUI",
+              "underline": false
+            }
+          ]
+        },
+        {
+          "action": {
+            "controllers": [
+              "Keypad",
+              "Encoder"
+            ],
+            "disable_automatic_states": false,
+            "encoder": null,
+            "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+            "name": "Run Command",
+            "plugin": "com.amansprojects.starterpack.sdPlugin",
+            "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/runCommand.html",
+            "states": [
+              {
+                "alignment": "middle",
+                "background_colour": "#000000",
+                "colour": "#ffffff",
+                "family": "Arial",
+                "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+                "image_override": null,
+                "image_scale": 100,
+                "name": "",
+                "show": true,
+                "size": 12,
+                "stroke_colour": "#000000",
+                "stroke_size": 2,
+                "style": "Regular",
+                "text": "",
+                "text_override": null,
+                "underline": false
+              }
+            ],
+            "supported_in_multi_actions": true,
+            "tooltip": "Run a command",
+            "uuid": "com.amansprojects.starterpack.runcommand",
+            "visible_in_action_list": true
+          },
+          "children": null,
+          "context": "Keypad.5.2",
+          "current_state": 0,
+          "settings": {
+            "show": false,
+            "up": "start \"\" \"C:\\Program Files (x86)\\SimHub\\SimHubWPF.exe\""
+          },
+          "states": [
+            {
+              "alignment": "middle",
+              "background_colour": "#000000",
+              "colour": "#ffffff",
+              "family": "Arial",
+              "image": "images/streamdeck-xl/builtin/com.elgato.streamdeck.system.openapp/Images/btn_open.svg",
+              "image_override": null,
+              "image_scale": 100,
+              "name": "",
+              "show": true,
+              "size": 12,
+              "stroke_colour": "#000000",
+              "stroke_size": 2,
+              "style": "Regular",
+              "text": "SimHub",
+              "text_override": "SimHub",
+              "underline": false
+            }
+          ]
+        },
+        {
+          "action": {
+            "controllers": [
+              "Keypad",
+              "Encoder"
+            ],
+            "disable_automatic_states": false,
+            "encoder": null,
+            "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+            "name": "Run Command",
+            "plugin": "com.amansprojects.starterpack.sdPlugin",
+            "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/runCommand.html",
+            "states": [
+              {
+                "alignment": "middle",
+                "background_colour": "#000000",
+                "colour": "#ffffff",
+                "family": "Arial",
+                "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+                "image_override": null,
+                "image_scale": 100,
+                "name": "",
+                "show": true,
+                "size": 12,
+                "stroke_colour": "#000000",
+                "stroke_size": 2,
+                "style": "Regular",
+                "text": "",
+                "text_override": null,
+                "underline": false
+              }
+            ],
+            "supported_in_multi_actions": true,
+            "tooltip": "Run a command",
+            "uuid": "com.amansprojects.starterpack.runcommand",
+            "visible_in_action_list": true
+          },
+          "children": null,
+          "context": "Keypad.5.3",
+          "current_state": 0,
+          "settings": {
+            "show": false,
+            "up": "start \"\" \"${USERPROFILE}\\AppData\\Local\\Programs\\KPM Sim Kit\\0.5.71\\KPM Sim Kit.exe\""
+          },
+          "states": [
+            {
+              "alignment": "middle",
+              "background_colour": "#000000",
+              "colour": "#ffffff",
+              "family": "Arial",
+              "image": "images/streamdeck-xl/builtin/com.elgato.streamdeck.system.openapp/Images/btn_open.svg",
+              "image_override": null,
+              "image_scale": 100,
+              "name": "",
+              "show": true,
+              "size": 12,
+              "stroke_colour": "#000000",
+              "stroke_size": 2,
+              "style": "Regular",
+              "text": "KPM\nSim",
+              "text_override": "KPM\nSim",
+              "underline": false
+            }
+          ]
+        },
+        {
+          "action": {
+            "controllers": [
+              "Keypad",
+              "Encoder"
+            ],
+            "disable_automatic_states": false,
+            "encoder": null,
+            "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+            "name": "Run Command",
+            "plugin": "com.amansprojects.starterpack.sdPlugin",
+            "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/runCommand.html",
+            "states": [
+              {
+                "alignment": "middle",
+                "background_colour": "#000000",
+                "colour": "#ffffff",
+                "family": "Arial",
+                "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+                "image_override": null,
+                "image_scale": 100,
+                "name": "",
+                "show": true,
+                "size": 12,
+                "stroke_colour": "#000000",
+                "stroke_size": 2,
+                "style": "Regular",
+                "text": "",
+                "text_override": null,
+                "underline": false
+              }
+            ],
+            "supported_in_multi_actions": true,
+            "tooltip": "Run a command",
+            "uuid": "com.amansprojects.starterpack.runcommand",
+            "visible_in_action_list": true
+          },
+          "children": null,
+          "context": "Keypad.5.4",
+          "current_state": 0,
+          "settings": {
+            "show": false,
+            "up": "start \"\" \"${USERPROFILE}\\AppData\\Roaming\\garage61-install\\garage61-launcher.exe\""
+          },
+          "states": [
+            {
+              "alignment": "middle",
+              "background_colour": "#000000",
+              "colour": "#ffffff",
+              "family": "Arial",
+              "image": "images/streamdeck-xl/builtin/com.elgato.streamdeck.system.openapp/Images/btn_open.svg",
+              "image_override": null,
+              "image_scale": 100,
+              "name": "",
+              "show": true,
+              "size": 12,
+              "stroke_colour": "#000000",
+              "stroke_size": 2,
+              "style": "Regular",
+              "text": "Garage\n61",
+              "text_override": "Garage\n61",
+              "underline": false
+            }
+          ]
+        },
+        {
+          "action": {
+            "controllers": [
+              "Keypad",
+              "Encoder"
+            ],
+            "disable_automatic_states": false,
+            "encoder": null,
+            "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+            "name": "Run Command",
+            "plugin": "com.amansprojects.starterpack.sdPlugin",
+            "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/runCommand.html",
+            "states": [
+              {
+                "alignment": "middle",
+                "background_colour": "#000000",
+                "colour": "#ffffff",
+                "family": "Arial",
+                "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+                "image_override": null,
+                "image_scale": 100,
+                "name": "",
+                "show": true,
+                "size": 12,
+                "stroke_colour": "#000000",
+                "stroke_size": 2,
+                "style": "Regular",
+                "text": "",
+                "text_override": null,
+                "underline": false
+              }
+            ],
+            "supported_in_multi_actions": true,
+            "tooltip": "Run a command",
+            "uuid": "com.amansprojects.starterpack.runcommand",
+            "visible_in_action_list": true
+          },
+          "children": null,
+          "context": "Keypad.5.5",
+          "current_state": 0,
+          "settings": {
+            "show": false,
+            "up": "start \"\" \"C:\\Program Files (x86)\\Rhinode LLC\\Trading Paints\\Trading Paints.exe\""
+          },
+          "states": [
+            {
+              "alignment": "middle",
+              "background_colour": "#000000",
+              "colour": "#ffffff",
+              "family": "Arial",
+              "image": "images/streamdeck-xl/builtin/com.elgato.streamdeck.system.openapp/Images/btn_open.svg",
+              "image_override": null,
+              "image_scale": 100,
+              "name": "",
+              "show": true,
+              "size": 12,
+              "stroke_colour": "#000000",
+              "stroke_size": 2,
+              "style": "Regular",
+              "text": "Trading\nPaints",
+              "text_override": "Trading\nPaints",
+              "underline": false
+            }
+          ]
+        },
+        {
+          "action": {
+            "controllers": [
+              "Keypad",
+              "Encoder"
+            ],
+            "disable_automatic_states": false,
+            "encoder": null,
+            "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+            "name": "Run Command",
+            "plugin": "com.amansprojects.starterpack.sdPlugin",
+            "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/runCommand.html",
+            "states": [
+              {
+                "alignment": "middle",
+                "background_colour": "#000000",
+                "colour": "#ffffff",
+                "family": "Arial",
+                "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+                "image_override": null,
+                "image_scale": 100,
+                "name": "",
+                "show": true,
+                "size": 12,
+                "stroke_colour": "#000000",
+                "stroke_size": 2,
+                "style": "Regular",
+                "text": "",
+                "text_override": null,
+                "underline": false
+              }
+            ],
+            "supported_in_multi_actions": true,
+            "tooltip": "Run a command",
+            "uuid": "com.amansprojects.starterpack.runcommand",
+            "visible_in_action_list": true
+          },
+          "children": null,
+          "context": "Keypad.5.6",
+          "current_state": 0,
+          "settings": {
+            "show": false,
+            "up": "start \"\" \"C:\\Program Files (x86)\\SIMAGIC\\Daemon\\simdaemon.exe\""
+          },
+          "states": [
+            {
+              "alignment": "middle",
+              "background_colour": "#000000",
+              "colour": "#ffffff",
+              "family": "Arial",
+              "image": "images/streamdeck-xl/builtin/com.elgato.streamdeck.system.openapp/Images/btn_open.svg",
+              "image_override": null,
+              "image_scale": 100,
+              "name": "",
+              "show": true,
+              "size": 12,
+              "stroke_colour": "#000000",
+              "stroke_size": 2,
+              "style": "Regular",
+              "text": "SimPro\nManager",
+              "text_override": "SimPro\nManager",
+              "underline": false
+            }
+          ]
+        }
+      ],
+      "context": "Keypad.5.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "middle",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "images/streamdeck-xl/builtin/com.elgato.streamdeck.multiactions/Images/btn_multiAction.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "Racing",
+          "text_override": "Racing",
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "opendeck/multi-action.png",
+        "name": "Multi Action",
+        "plugin": "opendeck",
+        "property_inspector": "",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "opendeck/multi-action.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Multi Action",
+        "uuid": "opendeck.multiaction",
+        "visible_in_action_list": true
+      },
+      "children": [
+        {
+          "action": {
+            "controllers": [
+              "Keypad",
+              "Encoder"
+            ],
+            "disable_automatic_states": false,
+            "encoder": null,
+            "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+            "name": "Run Command",
+            "plugin": "com.amansprojects.starterpack.sdPlugin",
+            "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/runCommand.html",
+            "states": [
+              {
+                "alignment": "middle",
+                "background_colour": "#000000",
+                "colour": "#ffffff",
+                "family": "Arial",
+                "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+                "image_override": null,
+                "image_scale": 100,
+                "name": "",
+                "show": true,
+                "size": 12,
+                "stroke_colour": "#000000",
+                "stroke_size": 2,
+                "style": "Regular",
+                "text": "",
+                "text_override": null,
+                "underline": false
+              }
+            ],
+            "supported_in_multi_actions": true,
+            "tooltip": "Run a command",
+            "uuid": "com.amansprojects.starterpack.runcommand",
+            "visible_in_action_list": true
+          },
+          "children": null,
+          "context": "Keypad.6.1",
+          "current_state": 0,
+          "settings": {
+            "show": false,
+            "up": "start \"\" \"${KPM_STREAMERBOT_EXE}\""
+          },
+          "states": [
+            {
+              "alignment": "middle",
+              "background_colour": "#000000",
+              "colour": "#ffffff",
+              "family": "Arial",
+              "image": "images/streamdeck-xl/builtin/com.elgato.streamdeck.system.openapp/Images/btn_open.svg",
+              "image_override": null,
+              "image_scale": 100,
+              "name": "",
+              "show": true,
+              "size": 12,
+              "stroke_colour": "#000000",
+              "stroke_size": 2,
+              "style": "Regular",
+              "text": "Streamer",
+              "text_override": "Streamer",
+              "underline": false
+            }
+          ]
+        },
+        {
+          "action": {
+            "controllers": [
+              "Keypad",
+              "Encoder"
+            ],
+            "disable_automatic_states": false,
+            "encoder": null,
+            "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+            "name": "Run Command",
+            "plugin": "com.amansprojects.starterpack.sdPlugin",
+            "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/runCommand.html",
+            "states": [
+              {
+                "alignment": "middle",
+                "background_colour": "#000000",
+                "colour": "#ffffff",
+                "family": "Arial",
+                "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+                "image_override": null,
+                "image_scale": 100,
+                "name": "",
+                "show": true,
+                "size": 12,
+                "stroke_colour": "#000000",
+                "stroke_size": 2,
+                "style": "Regular",
+                "text": "",
+                "text_override": null,
+                "underline": false
+              }
+            ],
+            "supported_in_multi_actions": true,
+            "tooltip": "Run a command",
+            "uuid": "com.amansprojects.starterpack.runcommand",
+            "visible_in_action_list": true
+          },
+          "children": null,
+          "context": "Keypad.6.2",
+          "current_state": 0,
+          "settings": {
+            "show": false,
+            "up": "start \"\" \"C:\\Program Files\\obs-studio\\bin\\64bit\\obs64.exe\""
+          },
+          "states": [
+            {
+              "alignment": "middle",
+              "background_colour": "#000000",
+              "colour": "#ffffff",
+              "family": "Arial",
+              "image": "images/streamdeck-xl/builtin/com.elgato.streamdeck.system.openapp/Images/btn_open.svg",
+              "image_override": null,
+              "image_scale": 100,
+              "name": "",
+              "show": true,
+              "size": 12,
+              "stroke_colour": "#000000",
+              "stroke_size": 2,
+              "style": "Regular",
+              "text": "OBS\nStudio",
+              "text_override": "OBS\nStudio",
+              "underline": false
+            }
+          ]
+        },
+        {
+          "action": {
+            "controllers": [
+              "Keypad",
+              "Encoder"
+            ],
+            "disable_automatic_states": false,
+            "encoder": null,
+            "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+            "name": "Run Command",
+            "plugin": "com.amansprojects.starterpack.sdPlugin",
+            "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/runCommand.html",
+            "states": [
+              {
+                "alignment": "middle",
+                "background_colour": "#000000",
+                "colour": "#ffffff",
+                "family": "Arial",
+                "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/runCommand.png",
+                "image_override": null,
+                "image_scale": 100,
+                "name": "",
+                "show": true,
+                "size": 12,
+                "stroke_colour": "#000000",
+                "stroke_size": 2,
+                "style": "Regular",
+                "text": "",
+                "text_override": null,
+                "underline": false
+              }
+            ],
+            "supported_in_multi_actions": true,
+            "tooltip": "Run a command",
+            "uuid": "com.amansprojects.starterpack.runcommand",
+            "visible_in_action_list": true
+          },
+          "children": null,
+          "context": "Keypad.6.3",
+          "current_state": 0,
+          "settings": {
+            "show": false,
+            "up": "start \"\" \"${USERPROFILE}\\AppData\\Local\\Plexamp\\Plexamp.exe\""
+          },
+          "states": [
+            {
+              "alignment": "middle",
+              "background_colour": "#000000",
+              "colour": "#ffffff",
+              "family": "Arial",
+              "image": "images/streamdeck-xl/builtin/com.elgato.streamdeck.system.openapp/Images/btn_open.svg",
+              "image_override": null,
+              "image_scale": 100,
+              "name": "",
+              "show": true,
+              "size": 12,
+              "stroke_colour": "#000000",
+              "stroke_size": 2,
+              "style": "Regular",
+              "text": "Plexamp",
+              "text_override": "Plexamp",
+              "underline": false
+            }
+          ]
+        }
+      ],
+      "context": "Keypad.6.0",
+      "current_state": 0,
+      "settings": {},
+      "states": [
+        {
+          "alignment": "middle",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "images/streamdeck-xl/builtin/com.elgato.streamdeck.multiactions/Images/btn_multiAction.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "Streaming",
+          "text_override": "Streaming",
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/net.simkit.streamdeck.sdPlugin/images/control.png",
+        "name": "Action",
+        "plugin": "net.simkit.streamdeck.sdPlugin",
+        "property_inspector": "plugins/net.simkit.streamdeck.sdPlugin/inspector.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "plugins/net.simkit.streamdeck.sdPlugin/images/control.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Run an iRacing, OBS or dashboard action through Sim Kit.",
+        "uuid": "net.simkit.streamdeck.control",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.7.0",
+      "current_state": 0,
+      "settings": {
+        "action": "iracing.input",
+        "activeAppearance": {
+          "accent": "",
+          "background": "",
+          "border": "",
+          "foreground": "",
+          "gradientEnd": "",
+          "icon": "",
+          "palette": "auto",
+          "style": "auto",
+          "text": ""
+        },
+        "attribute": "",
+        "behavior": "action",
+        "cameraGroup": 0,
+        "cameraNumber": 0,
+        "cameraTarget": "number",
+        "car": 0,
+        "colors": "theme",
+        "control": "ABS",
+        "dashboardId": "",
+        "decimals": 1,
+        "ffbReadout": "max-force",
+        "flagOverlay": "none",
+        "font": "auto",
+        "fuelOperation": "add",
+        "fuelUnit": "L",
+        "iconScale": 100,
+        "inactiveAppearance": {
+          "accent": "",
+          "background": "",
+          "border": "",
+          "foreground": "",
+          "gradientEnd": "",
+          "icon": "",
+          "palette": "auto",
+          "style": "auto",
+          "text": ""
+        },
+        "inputControl": "ToggleEditLayoutMode",
+        "inputMethod": "keyboard",
+        "inputPhase": "tap",
+        "label": "",
+        "layout": "icon",
+        "lease": "",
+        "marker": "Highlight",
+        "message": "",
+        "mode": "toggle",
+        "operation": "increase",
+        "pageId": "main",
+        "pageOperation": "next",
+        "pressBehavior": "press",
+        "replayOperation": "toggle",
+        "scene": "",
+        "sceneActivity": "target",
+        "shortcut": "",
+        "simhubHold": false,
+        "simhubPort": 8888,
+        "simhubReverseRole": "",
+        "simhubRole": "",
+        "style": "outlined",
+        "target": "preview",
+        "textScale": 100,
+        "textTemplate": "",
+        "threshold": "none",
+        "thresholdValue": 0,
+        "tireOperation": "select",
+        "tires": 15,
+        "value": 1
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "plugins/net.simkit.streamdeck.sdPlugin/images/control.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/net.simkit.streamdeck.sdPlugin/images/control.png",
+        "name": "Action",
+        "plugin": "net.simkit.streamdeck.sdPlugin",
+        "property_inspector": "plugins/net.simkit.streamdeck.sdPlugin/inspector.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "plugins/net.simkit.streamdeck.sdPlugin/images/control.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Run an iRacing, OBS or dashboard action through Sim Kit.",
+        "uuid": "net.simkit.streamdeck.control",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.8.0",
+      "current_state": 0,
+      "settings": {
+        "action": "iracing.reload-textures",
+        "activeAppearance": {
+          "accent": "",
+          "background": "",
+          "border": "",
+          "foreground": "",
+          "gradientEnd": "",
+          "icon": "",
+          "palette": "auto",
+          "style": "auto",
+          "text": ""
+        },
+        "attribute": "",
+        "behavior": "action",
+        "cameraGroup": 0,
+        "cameraNumber": 0,
+        "cameraTarget": "number",
+        "car": 0,
+        "colors": "theme",
+        "control": "ABS",
+        "dashboardId": "",
+        "decimals": 1,
+        "ffbReadout": "max-force",
+        "flagOverlay": "none",
+        "font": "auto",
+        "fuelOperation": "add",
+        "fuelUnit": "L",
+        "iconScale": 100,
+        "inactiveAppearance": {
+          "accent": "",
+          "background": "",
+          "border": "",
+          "foreground": "",
+          "gradientEnd": "",
+          "icon": "",
+          "palette": "auto",
+          "style": "auto",
+          "text": ""
+        },
+        "inputControl": "PitSpeedLimiter",
+        "inputMethod": "keyboard",
+        "inputPhase": "tap",
+        "label": "",
+        "layout": "auto",
+        "lease": "",
+        "marker": "Highlight",
+        "message": "",
+        "mode": "toggle",
+        "operation": "increase",
+        "pageId": "main",
+        "pageOperation": "next",
+        "pressBehavior": "press",
+        "replayOperation": "toggle",
+        "scene": "",
+        "sceneActivity": "target",
+        "shortcut": "",
+        "simhubHold": false,
+        "simhubPort": 8888,
+        "simhubReverseRole": "",
+        "simhubRole": "",
+        "style": "outlined",
+        "target": "preview",
+        "textScale": 100,
+        "textTemplate": "",
+        "threshold": "none",
+        "thresholdValue": 0,
+        "tireOperation": "select",
+        "tires": 15,
+        "value": 1
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "plugins/net.simkit.streamdeck.sdPlugin/images/control.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    null,
+    {
+      "action": {
+        "controllers": [
+          "Keypad"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/com.kylemcd.dictation-to-linear.sdPlugin/imgs/action.svg",
+        "name": "Dictate issue",
+        "plugin": "com.kylemcd.dictation-to-linear.sdPlugin",
+        "property_inspector": "plugins/com.kylemcd.dictation-to-linear.sdPlugin/ui/dictation-settings.html",
+        "states": [
+          {
+            "alignment": "bottom",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "plugins/com.kylemcd.dictation-to-linear.sdPlugin/imgs/key.svg",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 10,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "Dictate\nissue",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": false,
+        "tooltip": "Press once to record, then press again to create an issue in Linear Triage.",
+        "uuid": "com.kylemcd.dictation-to-linear.dictate",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.10.0",
+      "current_state": 0,
+      "settings": {
+        "microphoneId": "{0.0.1.00000000}.{0a933925-c974-40db-a7bd-8b1a081ebca7}"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "plugins/com.kylemcd.dictation-to-linear.sdPlugin/imgs/action.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 10,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "SIM-433",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/com.amansprojects.starterpack.sdPlugin/icons/openUrl.png",
+        "name": "Open URL",
+        "plugin": "com.amansprojects.starterpack.sdPlugin",
+        "property_inspector": "plugins/com.amansprojects.starterpack.sdPlugin/propertyInspector/openUrl.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "plugins/com.amansprojects.starterpack.sdPlugin/icons/openUrl.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": true,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Open a URL",
+        "uuid": "com.amansprojects.starterpack.openurl",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.11.0",
+      "current_state": 0,
+      "settings": {
+        "url": "${KPM_ISSUE_TRACKER_URL}"
+      },
+      "states": [
+        {
+          "alignment": "middle",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "images/streamdeck-xl/builtin/com.elgato.streamdeck.system.website/Images/btn_website.svg",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": true,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/net.simkit.streamdeck.sdPlugin/images/control.png",
+        "name": "Action",
+        "plugin": "net.simkit.streamdeck.sdPlugin",
+        "property_inspector": "plugins/net.simkit.streamdeck.sdPlugin/inspector.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "plugins/net.simkit.streamdeck.sdPlugin/images/control.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Run an iRacing, OBS or dashboard action through Sim Kit.",
+        "uuid": "net.simkit.streamdeck.control",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.12.0",
+      "current_state": 0,
+      "settings": {
+        "action": "lighting.brightness",
+        "activeAppearance": {
+          "accent": "",
+          "background": "",
+          "border": "",
+          "foreground": "",
+          "gradientEnd": "",
+          "icon": "",
+          "palette": "auto",
+          "style": "auto",
+          "text": ""
+        },
+        "attribute": "",
+        "behavior": "action",
+        "brightnessBar": "paired",
+        "brightnessOperation": "decrease",
+        "cameraGroup": 0,
+        "cameraNumber": 0,
+        "cameraTarget": "number",
+        "car": 0,
+        "colors": "theme",
+        "control": "ABS",
+        "dashboardId": "",
+        "decimals": 1,
+        "ffbReadout": "max-force",
+        "flagOverlay": "none",
+        "font": "auto",
+        "fuelOperation": "add",
+        "fuelUnit": "L",
+        "iconScale": 100,
+        "inactiveAppearance": {
+          "accent": "#069a2f",
+          "background": "",
+          "border": "",
+          "foreground": "",
+          "gradientEnd": "",
+          "icon": "none",
+          "palette": "auto",
+          "style": "auto",
+          "text": ""
+        },
+        "inputControl": "PitSpeedLimiter",
+        "inputMethod": "keyboard",
+        "inputPhase": "tap",
+        "label": "",
+        "layout": "icon-label",
+        "lease": "",
+        "lightingColor": "custom",
+        "lightingDeviceId": "${KPM_SIMKIT_LAMP_ID}",
+        "lightingProfileId": "${KPM_SIMKIT_LIGHTING_PROFILE_ID}",
+        "marker": "Highlight",
+        "message": "",
+        "mode": "toggle",
+        "operation": "increase",
+        "pageId": "main",
+        "pageOperation": "next",
+        "pressBehavior": "repeat",
+        "profileOperation": "toggle",
+        "replayOperation": "toggle",
+        "scene": "",
+        "sceneActivity": "target",
+        "shortcut": "",
+        "simhubHold": false,
+        "simhubPort": 8888,
+        "simhubReverseRole": "",
+        "simhubRole": "",
+        "style": "outlined",
+        "target": "preview",
+        "textAlignment": "auto",
+        "textScale": 150,
+        "textTemplate": "",
+        "threshold": "none",
+        "thresholdValue": 0,
+        "tireOperation": "select",
+        "tires": 15,
+        "value": 5,
+        "valueDisplay": "slider",
+        "valueOrientation": "horizontal",
+        "valueSpan": "paired"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "plugins/net.simkit.streamdeck.sdPlugin/images/control.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/net.simkit.streamdeck.sdPlugin/images/control.png",
+        "name": "Action",
+        "plugin": "net.simkit.streamdeck.sdPlugin",
+        "property_inspector": "plugins/net.simkit.streamdeck.sdPlugin/inspector.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "plugins/net.simkit.streamdeck.sdPlugin/images/control.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Run an iRacing, OBS or dashboard action through Sim Kit.",
+        "uuid": "net.simkit.streamdeck.control",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.13.0",
+      "current_state": 0,
+      "settings": {
+        "action": "lighting.brightness",
+        "activeAppearance": {
+          "accent": "",
+          "background": "",
+          "border": "",
+          "foreground": "",
+          "gradientEnd": "",
+          "icon": "",
+          "palette": "auto",
+          "style": "auto",
+          "text": ""
+        },
+        "attribute": "",
+        "behavior": "action",
+        "brightnessBar": "paired",
+        "brightnessOperation": "increase",
+        "cameraGroup": 0,
+        "cameraNumber": 0,
+        "cameraTarget": "number",
+        "car": 0,
+        "colors": "theme",
+        "control": "ABS",
+        "dashboardId": "",
+        "decimals": 1,
+        "ffbReadout": "max-force",
+        "flagOverlay": "none",
+        "font": "auto",
+        "fuelOperation": "add",
+        "fuelUnit": "L",
+        "iconScale": 100,
+        "inactiveAppearance": {
+          "accent": "#069a2f",
+          "background": "",
+          "border": "",
+          "foreground": "",
+          "gradientEnd": "",
+          "icon": "",
+          "palette": "auto",
+          "style": "auto",
+          "text": ""
+        },
+        "inputControl": "PitSpeedLimiter",
+        "inputMethod": "keyboard",
+        "inputPhase": "tap",
+        "label": "",
+        "layout": "auto",
+        "lease": "",
+        "lightingDeviceId": "${KPM_SIMKIT_LAMP_ID}",
+        "lightingProfileId": "${KPM_SIMKIT_LIGHTING_PROFILE_ID}",
+        "marker": "Highlight",
+        "message": "",
+        "mode": "toggle",
+        "operation": "increase",
+        "pageId": "main",
+        "pageOperation": "next",
+        "pressBehavior": "repeat",
+        "profileOperation": "toggle",
+        "replayOperation": "toggle",
+        "scene": "",
+        "sceneActivity": "target",
+        "shortcut": "",
+        "simhubHold": false,
+        "simhubPort": 8888,
+        "simhubReverseRole": "",
+        "simhubRole": "",
+        "style": "outlined",
+        "target": "preview",
+        "textScale": 100,
+        "textTemplate": "",
+        "threshold": "none",
+        "thresholdValue": 0,
+        "tireOperation": "select",
+        "tires": 15,
+        "value": 5,
+        "valueOrientation": "horizontal",
+        "valueSpan": "paired"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "plugins/net.simkit.streamdeck.sdPlugin/images/control.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    },
+    {
+      "action": {
+        "controllers": [
+          "Keypad",
+          "Encoder"
+        ],
+        "disable_automatic_states": false,
+        "encoder": null,
+        "icon": "plugins/net.simkit.streamdeck.sdPlugin/images/control.png",
+        "name": "Action",
+        "plugin": "net.simkit.streamdeck.sdPlugin",
+        "property_inspector": "plugins/net.simkit.streamdeck.sdPlugin/inspector.html",
+        "states": [
+          {
+            "alignment": "middle",
+            "background_colour": "#000000",
+            "colour": "#ffffff",
+            "family": "Arial",
+            "image": "plugins/net.simkit.streamdeck.sdPlugin/images/control.png",
+            "image_override": null,
+            "image_scale": 100,
+            "name": "",
+            "show": false,
+            "size": 12,
+            "stroke_colour": "#000000",
+            "stroke_size": 2,
+            "style": "Regular",
+            "text": "",
+            "text_override": null,
+            "underline": false
+          }
+        ],
+        "supported_in_multi_actions": true,
+        "tooltip": "Run an iRacing, OBS or dashboard action through Sim Kit.",
+        "uuid": "net.simkit.streamdeck.control",
+        "visible_in_action_list": true
+      },
+      "children": null,
+      "context": "Keypad.14.0",
+      "current_state": 0,
+      "settings": {
+        "action": "lighting.power",
+        "activeAppearance": {
+          "accent": "",
+          "background": "",
+          "border": "",
+          "foreground": "",
+          "gradientEnd": "",
+          "icon": "none",
+          "palette": "auto",
+          "style": "auto",
+          "text": ""
+        },
+        "attribute": "",
+        "behavior": "action",
+        "brightnessBar": "paired",
+        "brightnessOperation": "decrease",
+        "cameraGroup": 0,
+        "cameraNumber": 0,
+        "cameraTarget": "number",
+        "car": 0,
+        "colors": "theme",
+        "control": "ABS",
+        "dashboardId": "",
+        "decimals": 1,
+        "ffbReadout": "max-force",
+        "flagOverlay": "none",
+        "font": "auto",
+        "fuelOperation": "add",
+        "fuelUnit": "L",
+        "iconScale": 125,
+        "inactiveAppearance": {
+          "accent": "#069a2f",
+          "background": "",
+          "border": "",
+          "foreground": "",
+          "gradientEnd": "",
+          "icon": "none",
+          "palette": "auto",
+          "style": "auto",
+          "text": ""
+        },
+        "inputControl": "PitSpeedLimiter",
+        "inputMethod": "keyboard",
+        "inputPhase": "tap",
+        "label": "",
+        "layout": "icon-label",
+        "lease": "",
+        "lightingColor": "custom",
+        "lightingDeviceId": "${KPM_SIMKIT_LAMP_ID}",
+        "lightingProfileId": "${KPM_SIMKIT_LIGHTING_PROFILE_ID}",
+        "marker": "Highlight",
+        "message": "",
+        "mode": "toggle",
+        "operation": "increase",
+        "pageId": "main",
+        "pageOperation": "next",
+        "pressBehavior": "press",
+        "profileOperation": "toggle",
+        "replayOperation": "toggle",
+        "scene": "",
+        "sceneActivity": "target",
+        "shortcut": "",
+        "simhubHold": false,
+        "simhubPort": 8888,
+        "simhubReverseRole": "",
+        "simhubRole": "",
+        "style": "outlined",
+        "target": "preview",
+        "textScale": 135,
+        "textTemplate": "",
+        "threshold": "none",
+        "thresholdValue": 0,
+        "tireOperation": "select",
+        "tires": 15,
+        "value": 1,
+        "valueDisplay": "slider",
+        "valueOrientation": "horizontal",
+        "valueSpan": "paired"
+      },
+      "states": [
+        {
+          "alignment": "bottom",
+          "background_colour": "#000000",
+          "colour": "#ffffff",
+          "family": "Arial",
+          "image": "plugins/net.simkit.streamdeck.sdPlugin/images/control.png",
+          "image_override": null,
+          "image_scale": 100,
+          "name": "",
+          "show": false,
+          "size": 12,
+          "stroke_colour": "#000000",
+          "stroke_size": 2,
+          "style": "Regular",
+          "text": "",
+          "text_override": null,
+          "underline": false
+        }
+      ]
+    }
+  ],
+  "sliders": []
+}

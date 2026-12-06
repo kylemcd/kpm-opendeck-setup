@@ -1,0 +1,67 @@
+{
+  "Name": "MasterHUB Sim Kit Knobs",
+  "Description": "Independent force-feedback and lighting knobs with temporary dial readouts.",
+  "Author": "Kyle",
+  "Version": "1.0.0",
+  "UUID": "com.kylemcd.masterhubknobs",
+  "SDKVersion": 2,
+  "Software": {
+    "MinimumVersion": "6.5"
+  },
+  "Nodejs": {
+    "Version": "20"
+  },
+  "CodePath": "plugin.cjs",
+  "CodePathWin": "plugin.cjs",
+  "Icon": "images/ffb",
+  "Category": "MasterHUB Knobs",
+  "CategoryIcon": "images/ffb",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Actions": [
+    {
+      "UUID": "com.kylemcd.masterhubknobs.ffb",
+      "Name": "Force Feedback Knob",
+      "Tooltip": "Turn for stronger/weaker FFB. Press to show the value.",
+      "Icon": "images/ffb",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "images/ffb",
+          "ShowTitle": false
+        }
+      ],
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "inspector.html",
+      "Encoder": {
+        "layout": "$Round240"
+      }
+    },
+    {
+      "UUID": "com.kylemcd.masterhubknobs.lighting",
+      "Name": "Sim Lights Knob",
+      "Tooltip": "Turn for brightness. Press to toggle the selected lights.",
+      "Icon": "images/lighting",
+      "Controllers": [
+        "Encoder"
+      ],
+      "States": [
+        {
+          "Image": "images/lighting",
+          "ShowTitle": false
+        }
+      ],
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "inspector.html",
+      "Encoder": {
+        "layout": "$Round240"
+      }
+    }
+  ]
+}
