@@ -1,0 +1,47 @@
+diff --git a/src/mqtt.rs b/src/mqtt.rs
+index 67fb165..3a0619b 100644
+--- a/src/mqtt.rs
++++ b/src/mqtt.rs
+@@ -613,6 +613,7 @@ fn session(shared: &Shared, up: &Sender<Up>, s: &Settings, options: MqttOptions,
+     let availability = format!("{}/+/availability", s.prefix);
+     let mut announced: Vec<Led> = Vec::new();
+     let mut published_software = Value::Null;
++    let mut published_faders: HashMap<String, u8> = HashMap::new();
+     // modules the broker remembers as online from an earlier run (retained availability)
+     let mut remembered: BTreeSet<String> = BTreeSet::new();
+     let mut connected = false;
+@@ -620,12 +621,13 @@ fn session(shared: &Shared, up: &Sender<Up>, s: &Settings, options: MqttOptions,
+     // the MQTT value actions' topics subscribed to
+     let mut reading: BTreeSet<String> = BTreeSet::new();
+     loop {
+-        match events.recv_timeout(Duration::from_millis(500)) {
++        match events.recv_timeout(Duration::from_millis(16)) {
+             Ok(Ok(Event::Incoming(Packet::ConnAck(ack)))) if ack.code == ConnectReturnCode::Success => {
+                 connected = true;
+                 reading.clear(); // a clean session: subscribe again
+                 announced.clear(); // a new session: announce everything again
+                 published_software = Value::Null;
++                published_faders.clear();
+                 status(format!("Connected to {}:{}{}.", s.host, s.port, if s.tls { " (TLS)" } else { "" }));
+                 let _ = client.try_subscribe(format!("{}/+/+/set", s.prefix), QoS::AtLeastOnce);
+                 let _ = client.try_subscribe(format!("{}/status", s.discovery), QoS::AtLeastOnce);
+@@ -691,6 +693,19 @@ fn session(shared: &Shared, up: &Sender<Up>, s: &Settings, options: MqttOptions,
+             Err(RecvTimeoutError::Timeout) => {}
+             Err(RecvTimeoutError::Disconnected) => break,
+         }
++        // Absolute input positions must not wait for the one-second light discovery pass.
++        // Keep only the newest hardware snapshot; never integrate relative encoder ticks.
++        if connected {
++            let positions = shared.read().unwrap().fader_values.clone();
++            for (key, percent) in positions.iter().filter(|(key, _)| key.starts_with("mh-0200-")) {
++                if published_faders.get(key) != Some(percent)
++                    && send(format!("{}/{key}/position", s.prefix), percent.to_string(), false)
++                {
++                    published_faders.insert(key.clone(), *percent);
++                }
++            }
++            published_faders.retain(|key, _| positions.contains_key(key));
++        }
+         if last_check.elapsed() < Duration::from_secs(1) {
+             continue;
+         }

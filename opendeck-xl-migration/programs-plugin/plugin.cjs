@@ -3,12 +3,14 @@ const path = require('node:path');
 const { spawn } = require('node:child_process');
 const WebSocket = require('ws');
 const { ProgramGestures } = require('./program-gestures.cjs');
+const {ProgramCatalog}=require('./program-catalog.cjs');
+const catalog=new ProgramCatalog();let discovering;
 const args = process.argv.slice(2);
 const option = name => args[args.indexOf(name) + 1];
 const host = new WebSocket(`ws://127.0.0.1:${Number(option('-port'))}`);
 const contexts = new Map();
 const send = (event, context, payload = {}) => {
-  if (host.readyState === WebSocket.OPEN) host.send(JSON.stringify({ event, context, payload }));
+  if (host.readyState === WebSocket.OPEN) host.send(JSON.stringify({ event, context, payload,action:'com.kylemcd.programs.application' }));
 };
 
 /** Send settings as JSON on stdin, never as shell command text. */
@@ -37,11 +39,12 @@ const gestures = new ProgramGestures(async (operation, settings, context) => {
   } catch (error) { send('showAlert', context); console.error(`Programs action: ${settings.name}: ${error.message}`); }
 });
 host.on('open', () => host.send(JSON.stringify({ event: option('-registerEvent') || 'registerPlugin', uuid: option('-pluginUUID') })));
-host.on('message', raw => {
+host.on('message', async raw => {
   try {
     const message = JSON.parse(raw.toString());
-    const settings = message.payload?.settings;
-    if (message.event === 'willAppear' || message.event === 'didReceiveSettings') contexts.set(message.context, settings);
+    const rawSettings = message.payload?.settings;const settings=rawSettings?catalog.resolve(rawSettings):contexts.get(message.context);
+    if(message.event==='sendToPlugin'&&message.payload?.event==='programCatalog'){let error='';try{if(message.payload.refresh||catalog.entries.size<20){discovering??=catalog.discover().finally(()=>{discovering=null;});await discovering;}}catch(e){error=e.message;}const selected=catalog.resolve(contexts.get(message.context)||{});send('sendToPropertyInspector',message.context,{event:'programCatalog',programs:catalog.list(),selectedProgramId:selected.programId||'',error});return;}
+    if (message.event === 'willAppear' || message.event === 'didReceiveSettings') {contexts.set(message.context, settings);if(JSON.stringify(rawSettings)!==JSON.stringify(settings))send('setSettings',message.context,settings);if(settings?.programId){send('setTitle',message.context,{title:'',target:0});send('setImage',message.context,{image:catalog.image(settings),target:0});}}
     if (message.event === 'willDisappear') { gestures.cancel(message.context); contexts.delete(message.context); }
     if (message.event === 'keyDown') gestures.down(message.context, settings || contexts.get(message.context) || {});
     if (message.event === 'keyUp') void gestures.up(message.context);

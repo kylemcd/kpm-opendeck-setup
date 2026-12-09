@@ -19,6 +19,7 @@
 **/.env.*
 !**/.env.example
 **/masterhub-readout-bridge.json
+**/program-catalog.local.json
 opendeck-wave-link/elgato-assets/
 opendeck-masterhub-controls/shared/
 private/

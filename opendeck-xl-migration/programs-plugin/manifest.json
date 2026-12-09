@@ -13,7 +13,8 @@
   "OS": [{ "Platform": "windows", "MinimumVersion": "10" }],
   "Actions": [{
     "UUID": "com.kylemcd.programs.application",
-    "Name": "Open / Focus / Quit Application",
+    "Name": "Program",
+    "PropertyInspectorPath": "inspector.html",
     "Tooltip": "Tap to open or bring forward. Hold for one second and release to quit.",
     "Icon": "application",
     "Controllers": ["Keypad"],

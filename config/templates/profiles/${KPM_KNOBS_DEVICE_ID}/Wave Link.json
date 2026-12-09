@@ -12,7 +12,7 @@
           "background": "",
           "icon": "",
           "layout": "$Round240",
-          "stack_color": "#3ca0ff",
+          "stack_color": "#008cdc",
           "trigger_description": {
             "long_touch": "",
             "push": "Toggle lights",
@@ -169,7 +169,7 @@
           "background": "",
           "icon": "",
           "layout": "$Round240",
-          "stack_color": "#ffd700",
+          "stack_color": "#dcdc00",
           "trigger_description": {
             "long_touch": "",
             "push": "Show current FFB",

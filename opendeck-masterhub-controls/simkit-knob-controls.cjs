@@ -12,10 +12,10 @@ class SimkitKnobControls {
   updateState(state) {this.state=state;if(this.active==='ffb')this.ffb.observe(state?.iracing);else if(this.active==='lighting')this.lights.observe(state);}
   description(kind,settings) {
     if(kind==='ffb'){
-      return {label:'FFB strength',value:formatFfbStrength(this.state?.iracing),unit:'',color:[255,215,0]};
+      return {label:'FFB strength',value:formatFfbStrength(this.state?.iracing),unit:'',color:[220,220,0]};
     }
     const light=this.lightTarget(settings);
-    return {label:settings.label||'Sim lights',value:Number.isFinite(light?.brightness)?Math.round(light.brightness):'OFFLINE',unit:Number.isFinite(light?.brightness)?'%':'',detail:light?.name||'Start Sim Kit',color:[60,160,255]};
+    return {label:settings.label||'Sim lights',value:Number.isFinite(light?.brightness)?Math.round(light.brightness):'OFFLINE',unit:Number.isFinite(light?.brightness)?'%':'',detail:light?.name||'Start Sim Kit',color:[0,140,220]};
   }
   lightTarget(settings) {const profile=this.state?.lightingProfiles?.find(profile=>profile.id===settings.lightingProfileId);return settings.lightingDeviceId?profile?.devices?.find(device=>device.id===settings.lightingDeviceId):profile;}
   gesture(kind,settings,{ticks=0,press=false}={}) {

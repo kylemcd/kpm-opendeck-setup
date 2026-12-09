@@ -10,6 +10,10 @@ Original KPM plugin code, restore tools, and original vector artwork use the roo
 
 The patches under `patches/ampdeck` modify Ampdeck+ 2.0.23.0. Ampdeck+ is MIT licensed, copyright 2024 rackemrack and 2026 DreadHeadHippy. The full notice is in `LICENSES/AmpdeckPlus-MIT.txt`, copied from [the upstream license](https://github.com/DreadHeadHippy/AmpdeckPlus/blob/main/LICENSE). Keep that notice with patched distributions.
 
+## MasterHUB hardware driver
+
+`patches/masterhub-absolute-faders` modifies [opendeck-masterhub](https://github.com/KamilKobylarek/opendeck-masterhub), version 0.2.0 at revision `f8914f8e8c3dda5db21e4ae9dc7bcba54a4f3f18`. Its source and these modifications remain GPL-3.0-or-later. The patch directory identifies the source revision, changes and rebuild procedure. Driver binaries and downloaded source are local build artifacts excluded from Git. Preserve upstream notices and supply corresponding source when distributing a patched driver binary.
+
 ## Locally imported assets and plugins
 
 Elgato Wave Link UI assets, application logos, copied button art, and private layout screenshots are excluded. Setup imports Wave Link assets from an installation you supply into an ignored local folder. Other plugin icons in layout templates refer to installed plugins. Importing these assets does not grant permission to redistribute them. Obtain other plugins from their authors, using the inventory in `docs/plugin-inventory.json` as a reference.

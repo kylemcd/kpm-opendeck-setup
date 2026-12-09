@@ -6,12 +6,14 @@ const {resolveWaveLinkTarget}=require('./wave-link-controls.cjs');
 const {getWaveLinkColor}=require('./wave-link-colors.cjs');
 
 /** Maps a control's live audio peak to its own channel color and LED brightness, without touching audio volume. */
-function getMasterhubWaveLight(instance,state,readMeter){
+function getMasterhubWaveLight(instance,state,readMeter,channelColors={}){
   if(instance.controller!=='Encoder'||!/^mh-(0200|0202)-/.test(instance.context))return null;
   const [device,, ,position]=instance.context.split('.');
   const type=instance.action.split('.').at(-1);
   const target=resolveWaveLinkTarget(state,type,instance.settings);
-  const rgb=getWaveLinkColor(target),peak=target.isMuted?0:Math.max(0,Math.min(1,readMeter(type,target)));
+  const override=channelColors[target.channelId];
+  const rgb=Array.isArray(override)&&override.length===3&&override.every(v=>Number.isInteger(v)&&v>=0&&v<=255)?override:getWaveLinkColor(target);
+  const peak=target.isMuted?0:Math.max(0,Math.min(1,readMeter(type,target)));
   // A dim baseline keeps channel identity visible through silence. The rest follows the audio, not the volume setting.
   const brightness=Math.round(26+Math.sqrt(peak)*229);
   return {key:`${device}/${position}`,payload:{state:'ON',color:{r:rgb[0],g:rgb[1],b:rgb[2]},brightness,effect:'Solid'}};
@@ -19,7 +21,7 @@ function getMasterhubWaveLight(instance,state,readMeter){
 
 /** Uses the MasterHUB driver's supported MQTT lighting interface through a broker bound only to loopback. */
 class MasterhubWaveLighting {
-  constructor(config,onError=console.error){this.config=config;this.onError=onError;this.last=new Map();this.applied=new Map();this.confirmed=new Map();this.frames=0;this.statusAt=0;this.diagnosticsUntil=Date.now()+5*60*1000;}
+  constructor(config,onError=console.error,onFaderPosition=()=>{}){this.config=config;this.onError=onError;this.onFaderPosition=onFaderPosition;this.last=new Map();this.applied=new Map();this.confirmed=new Map();this.frames=0;this.statusAt=0;this.diagnosticsUntil=Date.now()+5*60*1000;}
   async startMasterhubLighting(){
     const {Aedes}=await import('aedes');
     this.broker=await Aedes.createBroker({heartbeatInterval:0});
@@ -30,6 +32,11 @@ class MasterhubWaveLighting {
       }
     });
     this.broker.on('publish',(packet,client)=>{
+      if(client&&this.config.absoluteFaders&&packet.topic.startsWith(this.config.prefix+'/')&&packet.topic.endsWith('/position')){
+        const parts=packet.topic.slice(this.config.prefix.length+1).split('/');
+        if(parts.length===3&&/^mh-0200-[A-Za-z0-9-]+$/.test(parts[0])&&/^[0-4]$/.test(parts[1])&&/^(?:100|[0-9]{1,2})$/.test(packet.payload.toString())){this.onFaderPosition(parts[0],Number(parts[1]),Number(packet.payload.toString()));}
+        return;
+      }
       const key=packet.topic.startsWith(this.config.prefix+'/')&&packet.topic.endsWith('/state')
         ?packet.topic.slice(this.config.prefix.length+1,-6):'';
       if(!client||!/^mh-[^/]+\/\d+$/.test(key))return;
@@ -47,7 +54,7 @@ class MasterhubWaveLighting {
     if(!this.broker)return;
     const wanted=new Set(),lights=new Map();
     if(state)for(const instance of contexts.values()){
-      let light;try{light=getMasterhubWaveLight(instance,state,readMeter);}catch{continue;}
+      let light;try{light=getMasterhubWaveLight(instance,state,readMeter,this.config.channelColors);}catch{continue;}
       if(!light)continue;
       lights.set(light.key,light);
     }

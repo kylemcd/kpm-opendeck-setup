@@ -274,9 +274,9 @@
         "disable_automatic_states": true,
         "encoder": null,
         "icon": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
-        "name": "Open / Focus / Quit Application",
+        "name": "Program",
         "plugin": "com.kylemcd.programs.sdPlugin",
-        "property_inspector": "",
+        "property_inspector": "plugins/com.kylemcd.programs.sdPlugin/inspector.html",
         "states": [
           {
             "alignment": "middle",
@@ -315,7 +315,8 @@
         "processPaths": [
           "${KPM_STREAMDECK_EXE}"
         ],
-        "source": "C:/ProgramData/Microsoft/Windows/Start Menu/Programs/Elgato/Stream Deck/Stream Deck.lnk"
+        "source": "C:/ProgramData/Microsoft/Windows/Start Menu/Programs/Elgato/Stream Deck/Stream Deck.lnk",
+        "programId": "program:stream-deck"
       },
       "states": [
         {
@@ -348,9 +349,9 @@
         "disable_automatic_states": true,
         "encoder": null,
         "icon": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
-        "name": "Open / Focus / Quit Application",
+        "name": "Program",
         "plugin": "com.kylemcd.programs.sdPlugin",
-        "property_inspector": "",
+        "property_inspector": "plugins/com.kylemcd.programs.sdPlugin/inspector.html",
         "states": [
           {
             "alignment": "middle",
@@ -389,7 +390,8 @@
         "processPaths": [
           "${KPM_STREAMERBOT_EXE}"
         ],
-        "source": "${KPM_STREAMERBOT_EXE}"
+        "source": "${KPM_STREAMERBOT_EXE}",
+        "programId": "program:streamer-bot"
       },
       "states": [
         {
@@ -422,9 +424,9 @@
         "disable_automatic_states": true,
         "encoder": null,
         "icon": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
-        "name": "Open / Focus / Quit Application",
+        "name": "Program",
         "plugin": "com.kylemcd.programs.sdPlugin",
-        "property_inspector": "",
+        "property_inspector": "plugins/com.kylemcd.programs.sdPlugin/inspector.html",
         "states": [
           {
             "alignment": "middle",
@@ -463,7 +465,8 @@
         "processPaths": [
           "${KPM_TRADING_PAINTS_EXE}"
         ],
-        "source": "${KPM_TRADING_PAINTS_EXE}"
+        "source": "${KPM_TRADING_PAINTS_EXE}",
+        "programId": "program:trading-paints"
       },
       "states": [
         {
@@ -495,9 +498,9 @@
         "disable_automatic_states": true,
         "encoder": null,
         "icon": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
-        "name": "Open / Focus / Quit Application",
+        "name": "Program",
         "plugin": "com.kylemcd.programs.sdPlugin",
-        "property_inspector": "",
+        "property_inspector": "plugins/com.kylemcd.programs.sdPlugin/inspector.html",
         "states": [
           {
             "alignment": "middle",
@@ -541,7 +544,8 @@
             "filePrefix": "Elgato.WaveLink.exe"
           }
         ],
-        "source": "${KPM_WAVELINK_EXE}"
+        "source": "${KPM_WAVELINK_EXE}",
+        "programId": "program:elgato-wave-link"
       },
       "states": [
         {
@@ -769,9 +773,9 @@
         "disable_automatic_states": true,
         "encoder": null,
         "icon": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
-        "name": "Open / Focus / Quit Application",
+        "name": "Program",
         "plugin": "com.kylemcd.programs.sdPlugin",
-        "property_inspector": "",
+        "property_inspector": "plugins/com.kylemcd.programs.sdPlugin/inspector.html",
         "states": [
           {
             "alignment": "middle",
@@ -810,7 +814,8 @@
         "processPaths": [
           "${KPM_FIREFOX_EXE}"
         ],
-        "source": "${USERPROFILE}/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Firefox.lnk"
+        "source": "${USERPROFILE}/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Firefox.lnk",
+        "programId": "program:firefox"
       },
       "states": [
         {
@@ -843,9 +848,9 @@
         "disable_automatic_states": true,
         "encoder": null,
         "icon": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
-        "name": "Open / Focus / Quit Application",
+        "name": "Program",
         "plugin": "com.kylemcd.programs.sdPlugin",
-        "property_inspector": "",
+        "property_inspector": "plugins/com.kylemcd.programs.sdPlugin/inspector.html",
         "states": [
           {
             "alignment": "middle",
@@ -884,7 +889,8 @@
         "processPaths": [
           "${KPM_OBS_EXE}"
         ],
-        "source": "C:/ProgramData/Microsoft/Windows/Start Menu/Programs/OBS Studio/OBS Studio (64bit).lnk"
+        "source": "C:/ProgramData/Microsoft/Windows/Start Menu/Programs/OBS Studio/OBS Studio (64bit).lnk",
+        "programId": "program:obs-studio-64bit-"
       },
       "states": [
         {
@@ -917,9 +923,9 @@
         "disable_automatic_states": true,
         "encoder": null,
         "icon": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
-        "name": "Open / Focus / Quit Application",
+        "name": "Program",
         "plugin": "com.kylemcd.programs.sdPlugin",
-        "property_inspector": "",
+        "property_inspector": "plugins/com.kylemcd.programs.sdPlugin/inspector.html",
         "states": [
           {
             "alignment": "middle",
@@ -958,7 +964,8 @@
         "processPaths": [
           "${KPM_SIMHUB_EXE}"
         ],
-        "source": "C:/ProgramData/Microsoft/Windows/Start Menu/Programs/SimHub/SimHub.lnk"
+        "source": "C:/ProgramData/Microsoft/Windows/Start Menu/Programs/SimHub/SimHub.lnk",
+        "programId": "program:simhub"
       },
       "states": [
         {
@@ -990,9 +997,9 @@
         "disable_automatic_states": true,
         "encoder": null,
         "icon": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
-        "name": "Open / Focus / Quit Application",
+        "name": "Program",
         "plugin": "com.kylemcd.programs.sdPlugin",
-        "property_inspector": "",
+        "property_inspector": "plugins/com.kylemcd.programs.sdPlugin/inspector.html",
         "states": [
           {
             "alignment": "middle",
@@ -1034,7 +1041,8 @@
         "processPaths": [
           "${PROGRAM_FILES_X86}/SIMAGIC/Simpro3/bin/simpro3.exe"
         ],
-        "source": "C:/ProgramData/Microsoft/Windows/Start Menu/Programs/Simagic/Simpro3/SimPro Manager 3.lnk"
+        "source": "C:/ProgramData/Microsoft/Windows/Start Menu/Programs/Simagic/Simpro3/SimPro Manager 3.lnk",
+        "programId": "program:simpro-manager-3"
       },
       "states": [
         {
@@ -1387,9 +1395,9 @@
         "disable_automatic_states": true,
         "encoder": null,
         "icon": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
-        "name": "Open / Focus / Quit Application",
+        "name": "Program",
         "plugin": "com.kylemcd.programs.sdPlugin",
-        "property_inspector": "",
+        "property_inspector": "plugins/com.kylemcd.programs.sdPlugin/inspector.html",
         "states": [
           {
             "alignment": "middle",
@@ -1429,7 +1437,8 @@
           "${KPM_STEAM_EXE}",
           "${PROGRAM_FILES_X86}/Steam/bin/cef/cef.win64/steamwebhelper.exe"
         ],
-        "source": "${USERPROFILE}/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Steam/Steam.lnk"
+        "source": "${USERPROFILE}/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Steam/Steam.lnk",
+        "programId": "program:steam"
       },
       "states": [
         {
@@ -1462,9 +1471,9 @@
         "disable_automatic_states": true,
         "encoder": null,
         "icon": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
-        "name": "Open / Focus / Quit Application",
+        "name": "Program",
         "plugin": "com.kylemcd.programs.sdPlugin",
-        "property_inspector": "",
+        "property_inspector": "plugins/com.kylemcd.programs.sdPlugin/inspector.html",
         "states": [
           {
             "alignment": "middle",
@@ -1503,7 +1512,8 @@
         "processPaths": [
           "${KPM_PLEXAMP_EXE}"
         ],
-        "source": "${KPM_PLEXAMP_EXE}"
+        "source": "${KPM_PLEXAMP_EXE}",
+        "programId": "program:plexamp"
       },
       "states": [
         {
@@ -1535,9 +1545,9 @@
         "disable_automatic_states": true,
         "encoder": null,
         "icon": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
-        "name": "Open / Focus / Quit Application",
+        "name": "Program",
         "plugin": "com.kylemcd.programs.sdPlugin",
-        "property_inspector": "",
+        "property_inspector": "plugins/com.kylemcd.programs.sdPlugin/inspector.html",
         "states": [
           {
             "alignment": "middle",
@@ -1576,7 +1586,8 @@
         "processPaths": [
           "${KPM_SCREENSHOT_EXE}"
         ],
-        "source": "${USERPROFILE}/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/iRacing Screenshot Tool.lnk"
+        "source": "${USERPROFILE}/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/iRacing Screenshot Tool.lnk",
+        "programId": "program:iracing-screenshot-tool"
       },
       "states": [
         {
@@ -1608,9 +1619,9 @@
         "disable_automatic_states": true,
         "encoder": null,
         "icon": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
-        "name": "Open / Focus / Quit Application",
+        "name": "Program",
         "plugin": "com.kylemcd.programs.sdPlugin",
-        "property_inspector": "",
+        "property_inspector": "plugins/com.kylemcd.programs.sdPlugin/inspector.html",
         "states": [
           {
             "alignment": "middle",
@@ -1655,7 +1666,8 @@
             "filePrefix": "garage61-agent-"
           }
         ],
-        "source": "${USERPROFILE}/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Garage 61/Garage 61 Telemetry Agent.lnk"
+        "source": "${USERPROFILE}/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Garage 61/Garage 61 Telemetry Agent.lnk",
+        "programId": "program:garage-61-telemetry-agent"
       },
       "states": [
         {
@@ -1687,9 +1699,9 @@
         "disable_automatic_states": true,
         "encoder": null,
         "icon": "plugins/com.kylemcd.programs.sdPlugin/application.svg",
-        "name": "Open / Focus / Quit Application",
+        "name": "Program",
         "plugin": "com.kylemcd.programs.sdPlugin",
-        "property_inspector": "",
+        "property_inspector": "plugins/com.kylemcd.programs.sdPlugin/inspector.html",
         "states": [
           {
             "alignment": "middle",
@@ -1728,7 +1740,8 @@
         "processPaths": [
           "${KPM_IRACING_EXE}"
         ],
-        "source": "${USERPROFILE}/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/iRacing/iRacing UI.lnk"
+        "source": "${USERPROFILE}/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/iRacing/iRacing UI.lnk",
+        "programId": "program:iracing-ui"
       },
       "states": [
         {

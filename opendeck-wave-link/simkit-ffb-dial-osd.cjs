@@ -16,7 +16,7 @@ function createFfbDialFeedback(publish = publishDialReadout, now = Date.now) {
     const available = value !== 'NO SIM';
     if (value === previous) return;
     previous = value;
-    publish({ label: 'FFB strength', value, unit: '', detail: available ? 'Sim Kit' : 'Start an iRacing session', color: [255, 215, 0] });
+    publish({ label: 'FFB strength', value, unit: '', detail: available ? 'Sim Kit' : 'Start an iRacing session', color: [220, 220, 0] });
   };
   return {
     begin(state) { until = now() + 3000; previous = ''; observe(state); },

@@ -1,7 +1,8 @@
 'use strict';
 const WebSocket = require('ws');
 const { WaveLinkConnection } = require('./wave-link-client.cjs');
-const { WaveLinkControls, normalizeWaveLinkSettings, resolveWaveLinkTarget } = require('./wave-link-controls.cjs');
+const { WaveLinkControls, normalizeWaveLinkSettings, resolveWaveLinkTarget, writeWaveLinkTarget } = require('./wave-link-controls.cjs');
+const {MasterhubAbsoluteFaders}=require('./masterhub-absolute-faders.cjs');
 const { getWaveLinkColor } = require('./wave-link-colors.cjs');
 const { publishDialReadout } = require('./masterhub-dial-osd.cjs');
 const { renderWaveLinkKey, renderWaveLinkDial } = require('./wave-link-design.cjs');
@@ -22,6 +23,7 @@ const connection = new WaveLinkConnection(process.env.WAVELINK_PORT ? Number(pro
 const controls = new WaveLinkControls(connection);
 const contexts = new Map();
 let waveState = null, offlineMessage = 'Start Wave Link', polling = false, closing = false;
+let waveStateRevision=0;
 const lastDisplays = new Map();
 const actionType = action => action.split('.').at(-1);
 let meterRenderTimer;
@@ -31,7 +33,13 @@ const meters=new WaveLinkMeters(connection,()=>{
 });
 const readMeter=(type,target)=>meters.readWaveLinkMeter(type,target);
 const lightingConfig=path.join(__dirname,'masterhub-lighting.json');
-const lighting=!process.env.WAVELINK_PORT&&fs.existsSync(lightingConfig)?new MasterhubWaveLighting(JSON.parse(fs.readFileSync(lightingConfig,'utf8'))):null;
+const absoluteFaders=new MasterhubAbsoluteFaders(async(instance,percent)=>{
+  const revision=++waveStateRevision,type=actionType(instance.action),state=waveState||await connection.readWaveLinkState();
+  const target=resolveWaveLinkTarget(state,type,instance.settings);
+  await writeWaveLinkTarget(connection,type,target,{level:percent/100});
+  const confirmed=await connection.readWaveLinkState();if(revision===waveStateRevision){waveState=confirmed;renderAllControls();}return confirmed;
+},{onApplied:(instance,percent,state)=>{const target=resolveWaveLinkTarget(state,actionType(instance.action),instance.settings);publishDialReadout({label:instance.settings.label||target.name,value:Math.round(target.level*100),unit:'%',detail:target.detail,color:getMasterhubReadoutColor(target)});},onError:reportControlError});
+const lighting=!process.env.WAVELINK_PORT&&fs.existsSync(lightingConfig)?new MasterhubWaveLighting(JSON.parse(fs.readFileSync(lightingConfig,'utf8')),console.error,(device,index,percent)=>absoluteFaders.position(device,index,percent)):null;
 if(lighting)void lighting.startMasterhubLighting().then(()=>lighting.updateMasterhubLighting(contexts,waveState,readMeter)).catch(error=>console.error('MasterHUB lighting: '+error.message));
 let readoutBridge;
 const readoutBridgeConfig = path.join(__dirname, 'masterhub-readout-bridge.json');
@@ -42,6 +50,7 @@ if (!process.env.WAVELINK_PORT && fs.existsSync(readoutBridgeConfig)) {
 function sendHostEvent(event, context, payload, action) {
   if (host.readyState === WebSocket.OPEN) host.send(JSON.stringify({ event, context, payload, ...(action ? { action } : {}) }));
 }
+function getMasterhubReadoutColor(target){return lighting?.config.channelColors?.[target.channelId]||getWaveLinkColor(target);}
 function renderControl(instance) {
   const encoder=instance.controller==='Encoder';
   const display=encoder?renderWaveLinkDial(instance,waveState,readMeter):renderWaveLinkKey(instance,waveState,offlineMessage,readMeter);
@@ -68,7 +77,8 @@ function sendWaveLinkCatalog(context, action) {
 async function refreshWaveLink() {
   if (polling || closing) return;
   polling = true;
-  try { waveState = await connection.readWaveLinkState(); offlineMessage = ''; }
+  const revision=waveStateRevision;
+  try { const state=await connection.readWaveLinkState();if(revision===waveStateRevision)waveState=state;offlineMessage = ''; }
   catch (error) { waveState = null; offlineMessage = error.message.includes('ENOENT') ? 'Start Wave Link 3' : 'Reconnecting to Wave Link'; }
   finally { polling = false; renderAllControls(); void meters.syncWaveLinkMeters(contexts,waveState).catch(error=>console.error('Wave Link meters: '+error.message)); }
 }
@@ -84,7 +94,7 @@ async function runControlGesture(instance, gesture) {
     if (instance.controller === 'Encoder' && /^mh-(0200|0202|0204)-/.test(instance.context) && !process.env.WAVELINK_PORT) {
       const target = resolveWaveLinkTarget(waveState, actionType(instance.action), instance.settings);
       publishDialReadout({ label: instance.settings.label || target.name, value: target.isMuted ? 'MUTED' : Math.round(target.level * 100),
-        unit: target.isMuted ? '' : '%', detail: target.detail, color: getWaveLinkColor(target) });
+        unit: target.isMuted ? '' : '%', detail: target.detail, color: getMasterhubReadoutColor(target) });
     }
   }
   catch (error) { reportControlError(instance, error); }
@@ -110,15 +120,15 @@ host.on('open', () => {
 host.on('message', async bytes => {
   let event; try { event = JSON.parse(bytes.toString()); } catch { return; }
   const { context, action, payload = {} } = event;
-  if (event.event === 'willDisappear') { contexts.delete(context); lastDisplays.delete(context); return; }
+  if (event.event === 'willDisappear') { absoluteFaders.forget(context);contexts.delete(context); lastDisplays.delete(context); return; }
   if (event.event === 'sendToPlugin') { await refreshWaveLink(); sendWaveLinkCatalog(context, action); return; }
   if (!action || !context) return;
   if (event.event === 'willAppear' || event.event === 'didReceiveSettings') {
     const instance = { context, action, settings: normalizeWaveLinkSettings(payload.settings || {}), controller: payload.controller || contexts.get(context)?.controller || 'Keypad' };
-    contexts.set(context, instance); lastDisplays.delete(context); renderControl(instance); return;
+    contexts.set(context, instance);if(lighting?.config.absoluteFaders)absoluteFaders.register(instance);lastDisplays.delete(context); renderControl(instance); return;
   }
   const instance = contexts.get(context) || { context, action, settings: normalizeWaveLinkSettings(payload.settings || {}), controller: payload.controller || 'Keypad' };
-  if (event.event === 'dialRotate') queueDialMovement(instance, Number(payload.ticks));
+  if (event.event === 'dialRotate') {if(lighting?.config.absoluteFaders&&MasterhubAbsoluteFaders.key(context))return;queueDialMovement(instance, Number(payload.ticks));}
   else if (event.event === 'keyDown' || event.event === 'dialDown' || event.event === 'touchTap') {
     const type = actionType(action);
     let operation = event.event === 'keyDown' ? (instance.settings.buttonOperation || 'toggle') : 'toggle';

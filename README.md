@@ -41,6 +41,7 @@ npm run setup
 node scripts/configure-machine.cjs --wave-link
 node opendeck-wave-link/build-plugin.cjs
 powershell -File scripts/build-program-control.ps1
+powershell -File scripts/build-masterhub-driver.ps1
 npm test
 npm run restore:preview
 ```
@@ -65,6 +66,14 @@ Streamer.bot actions have a separate preview/apply tool, `scripts/restore-stream
 Main pages are Racing, Streaming, Audio, Replay, Programs, and Tools, with folders for racing extras, cameras, and stream levels. The screen dial turns pages and briefly shows control changes. While music plays it returns to album art; otherwise it returns to the page icon.
 
 Five faders control Game, Chat, Music, Browser, and Microphone. The microphone affects all configured mixes. The yellow knob controls FFB, the green knob skips tracks and toggles playback, and the blue knob controls the desk lights. Lighting profiles and devices come from local configuration.
+
+The Program action has an installed-program dropdown. Existing buttons retain their application selection. Tap opens or focuses the selected app; holding for one second and releasing quits it. Refresh the installed-program list after installing an app. The catalog stays local and is excluded from Git.
+
+The MasterHUB faders use physical positions, with pending movements replaced by the latest position during fast sweeps. The lower stop sets exactly 0%. This requires the patched native driver described in `patches/masterhub-absolute-faders/README.md` and `absoluteFaders: true` in the local lighting configuration.
+
+The physical fader colors are Game red, Chat purple, Music green and Browser orange. Fader volume popups use the same colors. The FFB and lighting knobs use vivid yellow and sky blue, with matching dial borders. These colors are in `opendeck-wave-link/masterhub-lighting.example.json`.
+
+In Wave Link, Chat and Browser use **Standard app icon** in each channel's icon menu. Chat shows Discord; Browser shows Firefox and VLC when both are assigned. Configure this in Wave Link after a restore; the app's private settings and icon catalog are not included here.
 
 ## Publishing checks
 

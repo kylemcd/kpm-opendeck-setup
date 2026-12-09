@@ -15,7 +15,7 @@ function createLightingDialFeedback(publish = publishDialReadout, now = Date.now
     const signature = JSON.stringify([value, unit, light?.name]);
     if (signature === previous) return;
     previous = signature;
-    publish({ label: 'Sim lights', value, unit, detail: available ? light.name : 'Start Sim Kit', color: [60, 160, 255] });
+    publish({ label: 'Sim lights', value, unit, detail: available ? light.name : 'Start Sim Kit', color: [0, 140, 220] });
   }
   return {
     begin(state, settings, gesture = 'brightness') {

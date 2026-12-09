@@ -1,21 +1,44 @@
 {
   "port": 18883,
   "prefix": "wavelink-masterhub",
+  "absoluteFaders": true,
+  "channelColors": {
+    "${KPM_WAVELINK_MUSIC_CHANNEL_ID}": [
+      0,
+      220,
+      0
+    ],
+    "${KPM_WAVELINK_BROWSER_CHANNEL_ID}": [
+      220,
+      70,
+      0
+    ],
+    "${KPM_WAVELINK_GAME_CHANNEL_ID}": [
+      220,
+      0,
+      0
+    ],
+    "${KPM_WAVELINK_CHAT_CHANNEL_ID}": [
+      140,
+      0,
+      220
+    ]
+  },
   "fixedLights": {
     "${KPM_KNOBS_DEVICE_ID}/1": [
       0,
       220,
-      90
+      0
     ],
     "${KPM_KNOBS_DEVICE_ID}/2": [
-      255,
-      215,
+      220,
+      220,
       0
     ],
     "${KPM_KNOBS_DEVICE_ID}/0": [
-      60,
-      160,
-      255
+      0,
+      140,
+      220
     ]
   }
 }
