@@ -22,7 +22,7 @@ test('FFB follows confirmed telemetry, ignores unrelated updates, and stops afte
   feedback.observe({ connected: true, maxForceNm: 40 }); assert.equal(readouts.length, 0);
   feedback.begin({ connected: true, maxForceNm: 40 });
   clock = 1200; feedback.observe({ connected: true, maxForceNm: 39 }); feedback.observe({ connected: true, maxForceNm: 39 });
-  assert.deepEqual(readouts.map(r => [r.value, r.unit]), [['40.0', 'Nm'], ['39.0', 'Nm']]);
+  assert.deepEqual(readouts.map(r => [r.value, r.unit]), [['8.5', ''], ['8.7', '']]);
   clock = 4000; feedback.observe({ connected: true, maxForceNm: 38 }); assert.equal(readouts.length, 2);
 });
 test('offline FFB never invents a value or reports an offline rejection as a setup error', () => {

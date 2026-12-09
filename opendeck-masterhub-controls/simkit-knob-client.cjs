@@ -36,8 +36,9 @@ class SimkitKnobClient {
   readState() {return this.request();}
   async execute(command) {
     // Only these two knob functions may issue commands. A failed command is never retried.
-    const allowed = ['iracing.ffb-increase','iracing.ffb-decrease','lighting.brightness','lighting.power'];
+    const allowed = ['simhub.role','lighting.brightness','lighting.power'];
     if(!allowed.includes(command.action))throw Error('Sim Kit knobs: unsupported action');
+    if(command.action==='simhub.role'&&(!['FFB Increase','FFB Decrease'].includes(command.role)||command.port!==8888||command.phase!=='tap'||command.lease!==''))throw Error('Sim Kit knobs: unsupported FFB binding');
     return this.request(command);
   }
 }

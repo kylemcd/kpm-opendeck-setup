@@ -14,7 +14,8 @@ async function main(){
     await page.locator('#stepPercent').fill('10');await page.locator('#stepPercent').press('Tab');
     await page.waitForTimeout(60);assert.equal(updates.at(-1).stepPercent,10);assert.equal(updates.at(-1).lightingDeviceId,'desk');
     fs.mkdirSync(path.join(__dirname,'verification'),{recursive:true});await page.screenshot({path:path.join(__dirname,'verification/lighting-settings.png')});
-    await init('ffb',{stepNm:1});await page.locator('#stepNm').waitFor({state:'visible'});assert.equal(await page.locator('#lighting').isVisible(),false);await page.locator('#stepNm').fill('0.5');await page.locator('#stepNm').press('Tab');await page.waitForTimeout(60);assert.equal(updates.at(-1).stepNm,0.5);
+    await init('ffb',{stepNm:1});await page.locator('#stepNm').waitFor({state:'visible'});assert.equal(await page.locator('#lighting').isVisible(),false);await page.locator('#stepNm').fill('2');await page.locator('#stepNm').press('Tab');await page.waitForTimeout(60);assert.equal(updates.at(-1).stepNm,2);
+    const updateCount=updates.length;await page.locator('#stepNm').fill('0.5');await page.locator('#stepNm').press('Tab');await page.waitForTimeout(60);assert.equal(updates.length,updateCount);
     assert.deepEqual(errors,[]);console.log('PASS: standalone knob settings retain target IDs, save steps, and show the correct controls.');
   }finally{await browser.close();for(const client of sdk.clients)client.terminate();await new Promise(resolve=>sdk.close(resolve));await new Promise(resolve=>web.close(resolve));}
 }

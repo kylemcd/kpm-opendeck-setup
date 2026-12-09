@@ -1,5 +1,5 @@
 'use strict';
-const {createFfbDialFeedback}=require('./shared/simkit-ffb-dial-osd.cjs');
+const {createFfbDialFeedback,formatFfbStrength}=require('./shared/simkit-ffb-dial-osd.cjs');
 const {createLightingDialFeedback}=require('./shared/simkit-lighting-dial-osd.cjs');
 const {publishDialReadout}=require('./shared/masterhub-dial-osd.cjs');
 
@@ -12,9 +12,7 @@ class SimkitKnobControls {
   updateState(state) {this.state=state;if(this.active==='ffb')this.ffb.observe(state?.iracing);else if(this.active==='lighting')this.lights.observe(state);}
   description(kind,settings) {
     if(kind==='ffb'){
-      const value=this.state?.iracing;
-      const available=value?.connected&&Number.isFinite(value.maxForceNm)&&value.maxForceNm>0;
-      return {label:settings.label||'Force feedback',value:available?value.maxForceNm.toFixed(1):'NO SIM',unit:available?'Nm':'',color:[255,215,0]};
+      return {label:'FFB strength',value:formatFfbStrength(this.state?.iracing),unit:'',color:[255,215,0]};
     }
     const light=this.lightTarget(settings);
     return {label:settings.label||'Sim lights',value:Number.isFinite(light?.brightness)?Math.round(light.brightness):'OFFLINE',unit:Number.isFinite(light?.brightness)?'%':'',detail:light?.name||'Start Sim Kit',color:[60,160,255]};
@@ -29,11 +27,13 @@ class SimkitKnobControls {
         this.ffb.begin(this.state?.iracing);
         // Press is display-only. Clockwise means stronger FFB, not a larger max-force value.
         if(press||!this.state?.iracing?.connected)return;
-        const step=Number(settings.stepNm??settings.value??1);
-        if(!Number.isFinite(step)||step<=0||step>10)throw Error('Sim Kit knobs: FFB step must be greater than zero and at most 10 Nm');
-        let remaining=Math.min(20,Math.abs(ticks))*step;
+        const step=Number(settings.stepsPerTick??settings.stepNm??settings.value??1);
+        if(!Number.isInteger(step)||step<1||step>10)throw Error('Sim Kit knobs: choose 1 to 10 FFB steps per tick');
+        const count=Math.min(20,Math.abs(ticks))*step;
         try {
-          while(remaining>0.000001){const stepNm=Math.min(10,remaining);await this.client.execute({action:ticks>0?'iracing.ffb-increase':'iracing.ffb-decrease',stepNm});remaining-=stepNm;}
+          // Use the same native bindings as the FFB buttons. SDK MaxForce takes over
+          // iRacing's force output and locks its Strength slider until the next session.
+          for(let i=0;i<count;i++)await this.client.execute({action:'simhub.role',role:ticks>0?'FFB Increase':'FFB Decrease',port:8888,phase:'tap',lease:''});
           this.updateState(await this.client.readState());
         }catch(error){this.ffb.failure();throw error;}
       }else if(kind==='lighting'){

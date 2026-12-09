@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>MasterHUB knob</title>
 <style>body{font:13px system-ui;background:#252525;color:#eee;margin:16px}label{display:block;margin:16px 0 6px}input,select{box-sizing:border-box;width:100%;padding:7px;background:#333;color:#fff;border:1px solid #666;border-radius:4px}p{line-height:1.5;color:#bbb}button{margin-top:12px;padding:6px 10px}</style></head>
-<body><div id="ffb" hidden><label for="stepNm">FFB step in Nm</label><input id="stepNm" type="number" min="0.1" max="10" step="0.1"><p>Turn for stronger or weaker feedback. Press to display the current value.</p></div>
+<body><div id="ffb" hidden><label for="stepNm">FFB steps per tick</label><input id="stepNm" type="number" min="1" max="10" step="1"><p>Turn for stronger or weaker feedback. Press to display the current value.</p></div>
 <div id="lighting" hidden><label for="profile">Lighting profile</label><select id="profile"></select><label for="device">Lights</label><select id="device"></select><label for="stepPercent">Brightness step in percent</label><input id="stepPercent" type="number" min="1" max="100" step="1"><p>Turn to adjust brightness. Press to turn the selected lights on or off.</p><button id="refresh" type="button">Refresh lights</button><p id="status" role="status"></p></div>
 <script src="inspector.js"></script></body></html>

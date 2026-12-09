@@ -11,8 +11,7 @@ async function fixture(t){
     assert.equal(req.method,'POST');assert.equal(req.url,'/kpm-sim-kit/v1/actions/execute');
     const chunks=[];for await(const chunk of req)chunks.push(chunk);const command=JSON.parse(Buffer.concat(chunks));commands.push(command);
     if(fail){fail=false;res.writeHead(503).end('{"message":"Rejected"}');return;}
-    if(command.action==='iracing.ffb-increase')state.iracing.maxForceNm-=command.stepNm;
-    else if(command.action==='iracing.ffb-decrease')state.iracing.maxForceNm+=command.stepNm;
+    if(command.action==='simhub.role'){assert.equal(command.port,8888);assert.equal(command.phase,'tap');assert.equal(command.lease,'');assert(['FFB Increase','FFB Decrease'].includes(command.role));state.iracing.maxForceNm+=command.role==='FFB Increase'?-1:1;}
     else {assert.equal(command.profileId,'main');assert.equal(command.deviceId,'desk');const desk=state.lightingProfiles[0].devices[0];if(command.action==='lighting.brightness')desk.brightness=Math.max(0,Math.min(100,desk.brightness+(command.operation==='increase'?command.amount:-command.amount)));else if(command.action==='lighting.power'){if(desk.brightness){lastBrightness=desk.brightness;desk.brightness=0;}else desk.brightness=lastBrightness;}else throw Error('Unexpected action');}
     res.end('{"ok":true}');
   });
@@ -23,9 +22,9 @@ async function fixture(t){
 test('FFB rotation uses confirmed max force, reverses strength correctly, and press never changes it',async t=>{
   const f=await fixture(t),packets=[],controls=new SimkitKnobControls(f.client,{publish:p=>packets.push(p)});
   controls.updateState(await f.client.readState());assert.equal(packets.length,0);
-  await controls.gesture('ffb',{stepNm:1},{ticks:2});assert.deepEqual(f.commands,[{action:'iracing.ffb-increase',stepNm:2}]);assert.equal(packets.at(-1).value,'18.0');
-  await controls.gesture('ffb',{stepNm:1},{ticks:-1});assert.deepEqual(f.commands.at(-1),{action:'iracing.ffb-decrease',stepNm:1});assert.equal(packets.at(-1).value,'19.0');
-  const count=f.commands.length;await controls.gesture('ffb',{stepNm:1},{press:true});assert.equal(f.commands.length,count);assert.equal(packets.at(-1).value,'19.0');
+  await controls.gesture('ffb',{stepNm:1},{ticks:2});assert.deepEqual(f.commands,[{action:'simhub.role',role:'FFB Increase',port:8888,phase:'tap',lease:''},{action:'simhub.role',role:'FFB Increase',port:8888,phase:'tap',lease:''}]);assert.equal(packets.at(-1).value,'18.9');
+  await controls.gesture('ffb',{stepNm:1},{ticks:-1});assert.deepEqual(f.commands.at(-1),{action:'simhub.role',role:'FFB Decrease',port:8888,phase:'tap',lease:''});assert.equal(packets.at(-1).value,'17.9');
+  const count=f.commands.length;await controls.gesture('ffb',{stepNm:1},{press:true});assert.equal(f.commands.length,count);assert.equal(packets.at(-1).value,'17.9');
 });
 test('lighting changes only the selected target and power presses report actual OFF and ON',async t=>{
   const f=await fixture(t),packets=[],controls=new SimkitKnobControls(f.client,{publish:p=>packets.push(p)}),settings={lightingProfileId:'main',lightingDeviceId:'desk',stepPercent:5};
@@ -44,9 +43,9 @@ test('a rejected command is never retried, and idle polling does not publish rea
   controls.updateState(f.state);assert.equal(packets.length,0);f.failNext();await assert.rejects(controls.gesture('ffb',{stepNm:1},{ticks:1}));assert.equal(f.commands.length,1);assert.equal(packets.at(-1).value,'CHECK SETUP');
   const count=packets.length;clock=5000;controls.updateState(f.state);assert.equal(packets.length,count);
 });
-test('large FFB turns respect the API step limit and preserve their total adjustment',async t=>{
+test('large FFB turns send separate native binding taps',async t=>{
   const f=await fixture(t),controls=new SimkitKnobControls(f.client,{publish:()=>{}});f.state.iracing.maxForceNm=50;
-  await controls.gesture('ffb',{stepNm:1},{ticks:12});assert.deepEqual(f.commands,[{action:'iracing.ffb-increase',stepNm:10},{action:'iracing.ffb-increase',stepNm:2}]);assert.equal(f.state.iracing.maxForceNm,38);
+  await controls.gesture('ffb',{stepNm:1},{ticks:12});assert.equal(f.commands.length,12);assert(f.commands.every(c=>c.action==='simhub.role'&&c.role==='FFB Increase'));assert.equal(f.state.iracing.maxForceNm,38);
 });
 test('connection token changes are reread and invalid connection ports are rejected',async t=>{
   const f=await fixture(t);assert.equal((await f.client.readState()).iracing.maxForceNm,20);const original=JSON.parse(fs.readFileSync(f.file));
@@ -66,5 +65,5 @@ test('the standalone SDK plugin writes a native readout and routes light rotatio
   send('dialRotate',action,context,{ticks:1});
   async function packet(label,value){const until=Date.now()+4000;let last;while(Date.now()<until){try{const p=JSON.parse(fs.readFileSync(osd));last={label:p.label,value:p.value};if(p.label===label&&p.value===value)return p;}catch{}await new Promise(r=>setTimeout(r,20));}throw Error('Missing standalone knob readout '+JSON.stringify({label,value,last,errors}));}
   const light=await packet('Sim lights',25),png=Buffer.from(light.image.split(',')[1],'base64');assert.equal(png.readUInt32BE(16),240);assert.equal(png.readUInt32BE(20),240);
-  const ffb='com.kylemcd.masterhubknobs.ffb',ffbContext='mh-0202-fixture.Wave Link.Encoder.2.0';send('willAppear',ffb,ffbContext,{settings:{stepNm:1}});send('dialDown',ffb,ffbContext);await packet('Force feedback','NO SIM');assert.equal(f.commands.length,1);
+  const ffb='com.kylemcd.masterhubknobs.ffb',ffbContext='mh-0202-fixture.Wave Link.Encoder.2.0';send('willAppear',ffb,ffbContext,{settings:{stepNm:1}});send('dialDown',ffb,ffbContext);await packet('FFB strength','NO SIM');assert.equal(f.commands.length,1);
 });
