@@ -1722,79 +1722,57 @@
         ],
         "disable_automatic_states": false,
         "encoder": null,
-        "icon": "plugins/bot.streamer.streamdeck.sdPlugin/images/action.png",
-        "name": "Action",
-        "plugin": "bot.streamer.streamdeck.sdPlugin",
-        "property_inspector": "plugins/bot.streamer.streamdeck.sdPlugin/propertyinspector.html",
+        "icon": "plugins/com.kylemcd.dictation-to-linear.sdPlugin/imgs/action.svg",
+        "name": "Dictate issue",
+        "plugin": "com.kylemcd.dictation-to-linear.sdPlugin",
+        "property_inspector": "plugins/com.kylemcd.dictation-to-linear.sdPlugin/ui/dictation-settings.html",
         "states": [
           {
-            "alignment": "middle",
+            "alignment": "bottom",
             "background_colour": "#000000",
             "colour": "#ffffff",
             "family": "Arial",
-            "image": "plugins/bot.streamer.streamdeck.sdPlugin/images/buttons/action.png",
+            "image": "plugins/com.kylemcd.dictation-to-linear.sdPlugin/imgs/key.svg",
             "image_override": null,
             "image_scale": 100,
             "name": "",
             "show": true,
-            "size": 12,
+            "size": 10,
             "stroke_colour": "#000000",
             "stroke_size": 2,
             "style": "Regular",
-            "text": "",
+            "text": "Dictate\nissue",
             "text_override": null,
             "underline": false
           }
         ],
-        "supported_in_multi_actions": true,
-        "tooltip": "Execute a Streamer.bot action on button press and/or release",
-        "uuid": "bot.streamer.streamdeck.action",
+        "supported_in_multi_actions": false,
+        "tooltip": "Press once to record, then press again to create an issue in Linear Triage.",
+        "uuid": "com.kylemcd.dictation-to-linear.dictate",
         "visible_in_action_list": true
       },
       "children": null,
       "context": "Keypad.13.0",
       "current_state": 0,
       "settings": {
-        "backgroundColorMap": {
-          "0": "#454545"
-        },
-        "backgroundSrcMap": {
-          "0": ""
-        },
-        "id": "514b4e16-8897-4aae-ad9f-6620eb03fec4",
-        "instanceId": "${KPM_STREAMERBOT_INSTANCE_ID}",
-        "keyDownAction": {
-          "args": [],
-          "id": "1d07a755-6179-4bb2-8915-a7dddd09377b",
-          "name": "Twitch + YouTube - Toggle and Status"
-        },
-        "keyDownLongAction": {
-          "args": [],
-          "id": "",
-          "name": ""
-        },
-        "keyUpAction": {
-          "args": [],
-          "id": "",
-          "name": ""
-        }
+        "microphoneId": "${KPM_DICTATION_MICROPHONE_ID}"
       },
       "states": [
         {
-          "alignment": "middle",
+          "alignment": "bottom",
           "background_colour": "#000000",
           "colour": "#ffffff",
           "family": "Arial",
-          "image": "plugins/bot.streamer.streamdeck.sdPlugin/images/action.png",
+          "image": "plugins/com.kylemcd.dictation-to-linear.sdPlugin/imgs/key.svg",
           "image_override": null,
           "image_scale": 100,
           "name": "",
           "show": true,
-          "size": 12,
+          "size": 10,
           "stroke_colour": "#000000",
           "stroke_size": 2,
           "style": "Regular",
-          "text": "",
+          "text": "Dictate\nissue",
           "text_override": null,
           "underline": false
         }
