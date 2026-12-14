@@ -1,6 +1,6 @@
 {
   "upstream": "https://github.com/nekename/OpenDeck",
-  "commit": "010bee1affb28e02ba5bdb961a1785fd680391f8",
+  "commit": "42d777df2a721ca29dca654cb100603e66627605",
   "files": [
     {
       "file": ".fossim.json",
@@ -64,7 +64,7 @@
     },
     {
       "file": ".vscode/tasks.json",
-      "sha256": "764f4e655722ada0fbd5d38307279b892bcc5fb3d197fb37ed98384e599e281b"
+      "sha256": "0455471ce34d138d5b37ffa50c4165e3e4e1325e8e24b4f5e1142098c1abd8ed"
     },
     {
       "file": "AGENTS.md",
@@ -76,7 +76,7 @@
     },
     {
       "file": "LOCAL_CHANGES.md",
-      "sha256": "e96df22eeeecbf50d41cc361546506e820e0a990537938c80df20528219de79b"
+      "sha256": "5af471ea572ce7ee9fc96d526637431790fa4c52d14da49b632ffb03628b52cb"
     },
     {
       "file": "README.md",
@@ -168,7 +168,7 @@
     },
     {
       "file": "plugins/com.amansprojects.starterpack.sdPlugin/build.ts",
-      "sha256": "cc996ac097ebd2b644b20e472d503e29278000bf99afd4c34c84e0fb88cf10ae"
+      "sha256": "7e53132ddc443db6690916ea4be05aeb0cb6d363426ccad9a36fa30387a010e0"
     },
     {
       "file": "plugins/com.amansprojects.starterpack.sdPlugin/rustfmt.toml",
@@ -224,7 +224,7 @@
     },
     {
       "file": "src-tauri/Info.plist",
-      "sha256": "8b6d3d991551d0f0de30efe43cee6389167d203a143a25625bef1d971c7b097a"
+      "sha256": "80c37e7bc561c90765e8332de12af52213f5a3ab7ce9b32b242cd4b32e16108d"
     },
     {
       "file": "src-tauri/build.rs",
@@ -268,7 +268,7 @@
     },
     {
       "file": "src-tauri/src/application_watcher.rs",
-      "sha256": "fc95138321a4fcbb2d4203616b0fdb16c1a0d1466c24bcaff28e9b272a9fa9b1"
+      "sha256": "6cba64748807e577f7c5c11ed5d165a2235f1dd4dd528c3d5e0ef7bba6726aef"
     },
     {
       "file": "src-tauri/src/device_sleep.rs",
@@ -276,7 +276,7 @@
     },
     {
       "file": "src-tauri/src/elgato.rs",
-      "sha256": "8a8517d213420e41a5a7d51df96d5563c4767d65760c69efe7f3aa55d0cae081"
+      "sha256": "ce5ff7c9a9769dc42e42fb568d09fa2419dd7874d0a168caf2056ccb35e141bd"
     },
     {
       "file": "src-tauri/src/encoder_layouts.rs",
@@ -284,15 +284,15 @@
     },
     {
       "file": "src-tauri/src/events/frontend/instances.rs",
-      "sha256": "446ee304ea13a39f912c5cd2b3aacedb31168628988832909456932e16c737ab"
+      "sha256": "5e8b5be32c95b5a3e4064234c886d88c7399e8e67cdd347e0c2314047276f992"
     },
     {
       "file": "src-tauri/src/events/frontend/mod.rs",
-      "sha256": "60e3b20efe82579c46be9928f448aa57836e85204e733ebb22e81f89d602a24d"
+      "sha256": "7a66cea70cf388795f2882e53ec23526fd0c5ba69184f7c4f695543be41810ae"
     },
     {
       "file": "src-tauri/src/events/frontend/plugins.rs",
-      "sha256": "b7ee73e4ac190c51f86e94ea4142000830a08ae0eeaf4909c4366a5b06f7bf35"
+      "sha256": "54185e581b65b85db4f2b8d8856f43fb6fe941e27ccdf60a6dfd55b8fdeff460"
     },
     {
       "file": "src-tauri/src/events/frontend/profiles.rs",
@@ -332,7 +332,7 @@
     },
     {
       "file": "src-tauri/src/events/mod.rs",
-      "sha256": "48bee73db02a2ee51419856c5f0d78f7de296662fea807dd3b79f86af355ccc6"
+      "sha256": "57bdc55d6a57b9932e13d395e43921d398bc045d8bb6b539ffdd9cc677544e6d"
     },
     {
       "file": "src-tauri/src/events/outbound/applications.rs",
@@ -360,7 +360,7 @@
     },
     {
       "file": "src-tauri/src/events/outbound/mod.rs",
-      "sha256": "c989fccbaa8fce829cb16ca96ecc85b06dfbc20896dc5506341e7dbbd2cbbedd"
+      "sha256": "40ac5a702d1d26872026d9e274f4167dfeb63f2289d7694bd99c3b7cbda6fc67"
     },
     {
       "file": "src-tauri/src/events/outbound/property_inspector.rs",
@@ -380,7 +380,7 @@
     },
     {
       "file": "src-tauri/src/main.rs",
-      "sha256": "bc2492c288f3509055cea21b65d97274669e6ee9abf330293adcd6a4b0745bc8"
+      "sha256": "e0dad3854268cb1e8c020bc85fc1d75e4b2fa5c0b7f8892d17016da3a7ef9b20"
     },
     {
       "file": "src-tauri/src/plugins/info_param.rs",
@@ -392,11 +392,11 @@
     },
     {
       "file": "src-tauri/src/plugins/mod.rs",
-      "sha256": "7d2a922b7052b413b86a3893b188b16db1ce13c602334875c37bc1c358f842b4"
+      "sha256": "b30e9c0556bef475d7f179cd542852ae9c0b929b2dc24b8e761292b488ee99e1"
     },
     {
       "file": "src-tauri/src/plugins/webserver.rs",
-      "sha256": "fab91d2d154f6136523531f24734d1d3d77b9dfb98776cc9949edaff1c01ec13"
+      "sha256": "b42a0bc54ee3132f60a72aaf2e6a163184debf7354ffeb8b22e5e9b20bed9049"
     },
     {
       "file": "src-tauri/src/power_events.rs",
@@ -404,7 +404,7 @@
     },
     {
       "file": "src-tauri/src/shared.rs",
-      "sha256": "a182dcfd7b7c6d8897e03ac16a08e02e3fafb48b7d244d92f5b9655a625805ce"
+      "sha256": "04b1ec293790918d6268573215aa28a124ea5363264a2153d16f284dd5473d92"
     },
     {
       "file": "src-tauri/src/store/mod.rs",
@@ -416,7 +416,7 @@
     },
     {
       "file": "src-tauri/src/store/simplified_profile.rs",
-      "sha256": "269acc93cc48adab5bd1e31e13c818b94ad5d2b5b5bf7e8023d7b7df5f9c9f5f"
+      "sha256": "adeefa1b234706e9d5ce387d3d271cf3108bec6e9348c6b74c6b677a93443a16"
     },
     {
       "file": "src-tauri/src/zip_extract.rs",
@@ -448,11 +448,11 @@
     },
     {
       "file": "src/components/DeviceSelector.svelte",
-      "sha256": "5212811854de1714f176cfa4a6be2a43aa650566b378526d2e579d1d75eb0baf"
+      "sha256": "29d3414a06e3eec429b8f9ea5488d379b2ff1d473a62b09d38d8b810bdc438c8"
     },
     {
       "file": "src/components/DeviceView.svelte",
-      "sha256": "bd42025488a79eb14b0a6d4feac7991459852ac93b7394140a5273ffce2162d5"
+      "sha256": "9d733aa2535415a7ef61fda0cdd30df2d9859f865c1515de168b6fc155eaadba"
     },
     {
       "file": "src/components/InstanceEditor.svelte",
@@ -835,6 +835,9 @@
       "sha256": "25152276840e2af96c4881296305657bc2fff1923c0f62d0e97365e54a1f0ce7"
     }
   ],
-  "hashNotes": "sha256 records original captured bytes; gitBlobSha256 also identifies the normalized Git snapshot.",
-  "note": "SHA-256 hashes of indexed public source contents. See OpenDeck/LOCAL_CHANGES.md for changes from upstream."
+  "hashNotes": "sha256 records indexed Git source bytes (LF for normalized text), independent of working-tree line endings.",
+  "note": "SHA-256 hashes of indexed public source contents. See OpenDeck/LOCAL_CHANGES.md for changes from upstream.",
+  "updated": "2026-12-13",
+  "previousCommit": "010bee1affb28e02ba5bdb961a1785fd680391f8",
+  "localModifications": "See opendeck-xl-migration/OpenDeck/LOCAL_CHANGES.md"
 }

@@ -17,5 +17,10 @@ try {
 }
 
 await copy("assets", outDir);
-if (!(await new Deno.Command("cargo", { args: ["install", "--path", ".", "--target", target, "--root", join(outDir, target)] }).spawn().status).success)
+// Modified by kylemcd, 2026-12-13: keep locked dependencies and isolate the
+// nested Cargo target so a shared CARGO_TARGET_DIR cannot deadlock the host build.
+if (!(await new Deno.Command("cargo", {
+	args: ["install", "--locked", "--path", ".", "--target", target, "--root", join(outDir, target)],
+	env: { CARGO_TARGET_DIR: join(Deno.cwd(), "target") },
+}).spawn().status).success)
 	Deno.exit(1);
