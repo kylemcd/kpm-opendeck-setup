@@ -16,18 +16,27 @@ try {
         git checkout $revision
         if ($LASTEXITCODE -ne 0) { throw 'Could not select the pinned driver revision.' }
     }
-    $savedPreference = $ErrorActionPreference
-    $ErrorActionPreference = 'Continue'
-    git apply --reverse --check (Join-Path $patchRoot 'absolute-positions.patch') 2>$null
-    $alreadyApplied = $LASTEXITCODE -eq 0
-    $ErrorActionPreference = $savedPreference
-    if (-not $alreadyApplied) {
-        git apply --check (Join-Path $patchRoot 'absolute-positions.patch')
-        if ($LASTEXITCODE -ne 0) { throw 'The absolute-position patch does not apply cleanly.' }
-        git apply (Join-Path $patchRoot 'absolute-positions.patch')
-        if ($LASTEXITCODE -ne 0) { throw 'Could not apply the absolute-position patch.' }
+    foreach ($patchName in @('absolute-positions.patch', 'windows-pending-io.patch')) {
+        $patch = Join-Path $patchRoot $patchName
+        $savedPreference = $ErrorActionPreference
+        try {
+            $ErrorActionPreference = 'Continue'
+            git apply --reverse --check $patch 2>$null
+            $alreadyApplied = $LASTEXITCODE -eq 0
+        } finally { $ErrorActionPreference = $savedPreference }
+        if (-not $alreadyApplied) {
+            git apply --check $patch
+            if ($LASTEXITCODE -ne 0) { throw "Patch does not apply cleanly: $patchName" }
+            git apply $patch
+            if ($LASTEXITCODE -ne 0) { throw "Could not apply patch: $patchName" }
+        }
     }
+    cargo test --release --locked host_socket::tests
+    if ($LASTEXITCODE -ne 0) { throw 'The MasterHUB socket regression tests failed.' }
     cargo build --release --locked
     if ($LASTEXITCODE -ne 0) { throw 'The MasterHUB driver build failed.' }
-    Copy-Item -LiteralPath 'target/release/opendeck-masterhub.exe' -Destination (Join-Path $buildRoot 'opendeck-masterhub.exe') -Force
+    $driverMetadata = cargo metadata --format-version 1 --no-deps --locked | ConvertFrom-Json
+    if ($LASTEXITCODE -ne 0) { throw 'Could not locate the MasterHUB build output.' }
+    $driverBinary = Join-Path $driverMetadata.target_directory 'release/opendeck-masterhub.exe'
+    Copy-Item -LiteralPath $driverBinary -Destination (Join-Path $buildRoot 'opendeck-masterhub.exe') -Force
 } finally { Pop-Location }

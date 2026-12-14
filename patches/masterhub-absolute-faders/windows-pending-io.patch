@@ -1,0 +1,144 @@
+diff --git a/src/host_socket.rs b/src/host_socket.rs
+new file mode 100644
+index 0000000..2433fbc
+--- /dev/null
++++ b/src/host_socket.rs
+@@ -0,0 +1,95 @@
++//! Host socket polling. Modified by kylemcd, 2026-12-14 (GPL-3.0-or-later).
++
++use std::io::{ErrorKind, Read, Write};
++use tungstenite::{Error, Message, WebSocket};
++
++pub fn read<S: Read + Write>(socket: &mut WebSocket<S>) -> tungstenite::Result<Option<Message>> {
++    match socket.read() {
++        Ok(message) => Ok(Some(message)),
++        Err(Error::Io(error)) if matches!(error.kind(), ErrorKind::WouldBlock | ErrorKind::TimedOut) => Ok(None),
++        Err(Error::Io(error)) if cfg!(windows) && error.raw_os_error() == Some(997) => {
++            // WSA_IO_PENDING is not a disconnect. Keep Tungstenite's partial
++            // frame and retry on the next poll. Back off if Windows returns it
++            // immediately instead of waiting for the socket's read timeout.
++            std::thread::sleep(std::time::Duration::from_millis(20));
++            Ok(None)
++        }
++        Err(error) => Err(error),
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use std::collections::VecDeque;
++    use std::io::{self, Cursor};
++    use tungstenite::protocol::Role;
++
++    struct Stream {
++        steps: VecDeque<io::Result<Cursor<Vec<u8>>>>,
++    }
++
++    impl Read for Stream {
++        fn read(&mut self, buffer: &mut [u8]) -> io::Result<usize> {
++            match self.steps.front_mut() {
++                Some(Ok(bytes)) => {
++                    let count = bytes.read(buffer)?;
++                    if count > 0 { return Ok(count); }
++                    self.steps.pop_front();
++                    self.read(buffer)
++                }
++                Some(Err(_)) => Err(self.steps.pop_front().unwrap().unwrap_err()),
++                None => Err(io::Error::from(ErrorKind::WouldBlock)),
++            }
++        }
++    }
++
++    impl Write for Stream {
++        fn write(&mut self, bytes: &[u8]) -> io::Result<usize> { Ok(bytes.len()) }
++        fn flush(&mut self) -> io::Result<()> { Ok(()) }
++    }
++
++    fn socket(steps: Vec<io::Result<Vec<u8>>>) -> WebSocket<Stream> {
++        WebSocket::from_raw_socket(Stream {
++            steps: steps.into_iter().map(|step| step.map(Cursor::new)).collect(),
++        }, Role::Client, None)
++    }
++
++    #[cfg(windows)]
++    #[test]
++    fn pending_windows_read_keeps_the_connection_and_partial_frame() {
++        // One server text frame, interrupted between its header bytes by the
++        // exact error recorded before the live driver returned to firmware mode.
++        let mut socket = socket(vec![
++            Ok(vec![0x81]),
++            Err(io::Error::from_raw_os_error(997)),
++            Ok(vec![0x05, b'r', b'e', b'a', b'd', b'y']),
++        ]);
++        assert!(matches!(read(&mut socket), Ok(None)), "pending I/O must not shut down the driver");
++        assert_eq!(read(&mut socket).unwrap(), Some(Message::Text("ready".into())));
++    }
++
++    #[test]
++    fn normal_idle_reads_do_not_end_the_connection() {
++        let mut socket = socket(vec![
++            Err(io::Error::from(ErrorKind::TimedOut)),
++            Err(io::Error::from(ErrorKind::WouldBlock)),
++            Ok(vec![0x81, 0x02, b'o', b'k']),
++        ]);
++        assert!(matches!(read(&mut socket), Ok(None)));
++        assert!(matches!(read(&mut socket), Ok(None)));
++        assert_eq!(read(&mut socket).unwrap(), Some(Message::Text("ok".into())));
++    }
++
++    #[test]
++    fn a_real_connection_failure_still_reaches_shutdown() {
++        let mut socket = socket(vec![Err(io::Error::from(ErrorKind::ConnectionReset))]);
++        assert!(matches!(read(&mut socket), Err(Error::Io(error)) if error.kind() == ErrorKind::ConnectionReset));
++    }
++
++    #[test]
++    fn a_host_close_frame_still_reaches_shutdown() {
++        let mut socket = socket(vec![Ok(vec![0x88, 0x00])]);
++        assert!(matches!(read(&mut socket), Ok(Some(Message::Close(None)))));
++    }
++}
+diff --git a/src/main.rs b/src/main.rs
+index f6d3de5..9f6ff8c 100644
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -12,6 +12,7 @@ mod device;
+ mod device_info;
+ mod finetune;
+ mod gpu;
++mod host_socket;
+ mod lights;
+ mod location;
+ mod mqtt;
+@@ -29,7 +30,7 @@ use pictures::*;
+ use web::*;
+ 
+ use std::collections::{HashMap, HashSet};
+-use std::io::{BufRead, BufReader, Cursor, ErrorKind, Write};
++use std::io::{BufRead, BufReader, Cursor, Write};
+ use std::net::{TcpListener, TcpStream};
+ use std::sync::mpsc::{self, Receiver, Sender, TryRecvError};
+ use std::sync::{Arc, Mutex, RwLock};
+@@ -747,8 +748,8 @@ fn main() {
+             }
+         }
+ 
+-        match ws.read() {
+-            Ok(Message::Text(text)) => {
++        match host_socket::read(&mut ws) {
++            Ok(Some(Message::Text(text))) => {
+                 if let Ok(msg) = serde_json::from_str::<Value>(text.as_str()) {
+                     match msg["event"].as_str() {
+                         Some("didReceiveGlobalSettings") => {
+@@ -889,9 +890,8 @@ fn main() {
+                     }
+                 }
+             }
+-            Ok(Message::Close(_)) => return shutdown(&modules),
++            Ok(Some(Message::Close(_))) => return shutdown(&modules),
+             Ok(_) => {}
+-            Err(tungstenite::Error::Io(e)) if matches!(e.kind(), ErrorKind::WouldBlock | ErrorKind::TimedOut) => {}
+             Err(e) => {
+                 eprintln!("WebSocket closed: {e}");
+                 return shutdown(&modules);

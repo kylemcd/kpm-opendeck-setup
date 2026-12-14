@@ -4,9 +4,17 @@ The Wave Link plugin uses physical slider positions instead of relative encoder 
 
 Upstream: https://github.com/KamilKobylarek/opendeck-masterhub
 
-Source revision: `f8914f8e8c3dda5db21e4ae9dc7bcba54a4f3f18`, version 0.2.0, GPL-3.0-or-later. The patch changes only `src/mqtt.rs`. The driver continues to own the USB connection; no second hardware reader is started.
+Source revision: `f8914f8e8c3dda5db21e4ae9dc7bcba54a4f3f18`, version 0.2.0, GPL-3.0-or-later. The absolute-position patch changes only `src/mqtt.rs`. The driver continues to own the USB connection; no second hardware reader is started.
 
-Run `powershell -File scripts/build-masterhub-driver.ps1` from the repository root. Git, Rust/rustup and the MSVC build tools are required. The script downloads the pinned upstream source, applies the included patch, and builds the Windows driver. Build output stays in the ignored `build` directory. `scripts/install-local-plugins.cjs` installs that binary before enabling absolute faders.
+Run `powershell -File scripts/build-masterhub-driver.ps1` from the repository root. Git, Rust/rustup and the MSVC build tools are required. The script downloads the pinned upstream source, applies both included patches, runs the socket regression tests, and builds the Windows driver. Build output stays in the ignored `build` directory. `scripts/install-local-plugins.cjs` installs that binary before enabling absolute faders.
+
+## Windows socket polling fix (December 14, 2026)
+
+`windows-pending-io.patch` updates `src/main.rs` and adds `src/host_socket.rs`. The driver previously treated Windows socket error 997 (`WSA_IO_PENDING`) as fatal, shut down its USB workers, and returned the screens to firmware mode. OpenDeck could remain responsive while the MasterHUB showed its default screens. A recorded live failure and a regression test reproduced this shutdown path.
+
+The patched read path waits 20 ms and polls again for that Windows pending result, preserving any partial WebSocket frame. Real connection failures and host Close frames still reach the existing shutdown path. This fixes the observed pending-I/O exit; it does not introduce a general restart supervisor or change how real disconnects are handled.
+
+`cargo test --release --locked host_socket::tests` covers pending I/O between frame header bytes, ordinary idle read timeouts, a real connection reset, and a host Close frame. The pending-I/O test failed with the original read policy and passed after the fix.
 
 The native MQTT tests passed with `cargo test --locked mqtt::tests --quiet`: four passed and two ignored. JavaScript tests cover direct position mapping, fast sweeps, independent sliders, exact zero at the lower stop, and position messages through the real local MQTT broker.
 

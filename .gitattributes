@@ -2,3 +2,5 @@
 *.png binary
 *.ico binary
 *.icns binary
+# Blank context lines in unified patches contain a required space marker.
+*.patch -whitespace
