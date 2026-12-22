@@ -16,22 +16,28 @@ try {
         git checkout $revision
         if ($LASTEXITCODE -ne 0) { throw 'Could not select the pinned driver revision.' }
     }
-    foreach ($patchName in @('absolute-positions.patch', 'windows-pending-io.patch')) {
+    function Test-DriverPatchApplied([string]$Path) {
+        $ErrorActionPreference = 'Continue'
+        git apply --reverse --check $Path 2>$null
+        return ($LASTEXITCODE -eq 0)
+    }
+
+    # Recovery edits the polling patch's read call, so the earlier patch no longer
+    # reverse-applies once recovery is installed. Check the dependent patch first.
+    $patches = @('absolute-positions.patch')
+    if (-not (Test-DriverPatchApplied (Join-Path $patchRoot 'websocket-recovery.patch'))) {
+        $patches += @('windows-pending-io.patch', 'websocket-recovery.patch')
+    }
+    foreach ($patchName in $patches) {
         $patch = Join-Path $patchRoot $patchName
-        $savedPreference = $ErrorActionPreference
-        try {
-            $ErrorActionPreference = 'Continue'
-            git apply --reverse --check $patch 2>$null
-            $alreadyApplied = $LASTEXITCODE -eq 0
-        } finally { $ErrorActionPreference = $savedPreference }
-        if (-not $alreadyApplied) {
+        if (-not (Test-DriverPatchApplied $patch)) {
             git apply --check $patch
             if ($LASTEXITCODE -ne 0) { throw "Patch does not apply cleanly: $patchName" }
             git apply $patch
             if ($LASTEXITCODE -ne 0) { throw "Could not apply patch: $patchName" }
         }
     }
-    cargo test --release --locked host_socket::tests
+    cargo test --release --locked host_socket
     if ($LASTEXITCODE -ne 0) { throw 'The MasterHUB socket regression tests failed.' }
     cargo build --release --locked
     if ($LASTEXITCODE -ne 0) { throw 'The MasterHUB driver build failed.' }

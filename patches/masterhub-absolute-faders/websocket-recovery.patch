@@ -1,0 +1,233 @@
+diff --git a/src/host_socket.rs b/src/host_socket.rs
+index 2433fbc..511112b 100644
+--- a/src/host_socket.rs
++++ b/src/host_socket.rs
+@@ -93,3 +93,31 @@ mod tests {
+         assert!(matches!(read(&mut socket), Ok(Some(Message::Close(None)))));
+     }
+ }
++
++pub fn recover<S: Read + Write>(
++    ws: &mut WebSocket<S>,
++    replace: impl FnOnce(&mut WebSocket<S>) -> tungstenite::Result<WebSocket<S>>,
++) -> tungstenite::Result<Option<Message>> {
++    match read(ws) {
++        Err(Error::Protocol(tungstenite::error::ProtocolError::InvalidOpcode(code))) => {
++            eprintln!("Invalid WebSocket opcode {code}, reconnecting to OpenDeck");
++            *ws = replace(ws)?;
++            Ok(None)
++        }
++        result => result,
++    }
++}
++
++#[cfg(test)]
++mod recovery_tests {
++    use super::*;
++    use std::io::Cursor;
++    use tungstenite::protocol::Role;
++    #[test]
++    fn opcode_four_replaces_broken_stream() {
++        let client = |bytes| WebSocket::from_raw_socket(Cursor::new(bytes), Role::Client, None);
++        let mut ws = client(vec![0x84, 0]);
++        recover(&mut ws, |_| Ok(client(vec![0x81, 2, b'o', b'k']))).unwrap();
++        assert_eq!(read(&mut ws).unwrap(), Some(Message::text("ok")));
++    }
++}
+diff --git a/src/main.rs b/src/main.rs
+index 9f6ff8c..1f039a2 100644
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -368,6 +368,7 @@ struct Base {
+ 
+ /// What the main thread keeps per registered module.
+ struct Handle {
++    registration: Value,
+     tx: Sender<Down>,
+     kind: Kind,
+     rot: u16,
+@@ -748,7 +749,7 @@ fn main() {
+             }
+         }
+ 
+-        match host_socket::read(&mut ws) {
++        match poll_host(&mut ws, &port, &uuid, &register_event, &modules) {
+             Ok(Some(Message::Text(text))) => {
+                 if let Ok(msg) = serde_json::from_str::<Value>(text.as_str()) {
+                     match msg["event"].as_str() {
+@@ -1287,16 +1288,16 @@ fn register(
+         (_, false) => (model.rows, model.columns),
+     };
+     let functions = if matches!(model.kind, Kind::Knobs | Kind::Dial) { shared.read().unwrap().functions } else { 1 };
+-    up_tx
+-        .send(Up::Send(json!({ "event": "registerDevice", "payload": {
+-            "id": id, "name": name, "rows": rows, "columns": columns, "encoders": model.encoders * functions, "type": 0,
+-            "layoutVersion": 1, "layout": placement::layout(model.kind, rot, functions),
+-        }})))
+-        .unwrap();
++    let registration = json!({ "event": "registerDevice", "payload": {
++        "id": id, "name": name, "rows": rows, "columns": columns, "encoders": model.encoders * functions, "type": 0,
++        "layoutVersion": 1, "layout": placement::layout(model.kind, rot, functions),
++    }});
++    up_tx.send(Up::Send(registration.clone())).unwrap();
+ 
+     let (down_tx, down_rx) = mpsc::channel();
+     let n = model.encoders as usize;
+     let handle = Handle {
++        registration,
+         tx: down_tx,
+         kind: model.kind,
+         rot,
+@@ -1778,7 +1779,16 @@ mod tests {
+     }
+ 
+     fn knobs(tx: Sender<Down>, rot: u16, functions: u8) -> Handle {
+-        Handle { tx, kind: Kind::Knobs, rot, encoders: 3, functions, active: vec![0; 3], pressed_at: vec![None; 3] }
++        Handle {
++            registration: Value::Null,
++            tx,
++            kind: Kind::Knobs,
++            rot,
++            encoders: 3,
++            functions,
++            active: vec![0; 3],
++            pressed_at: vec![None; 3],
++        }
+     }
+ 
+     #[test]
+@@ -1786,6 +1796,7 @@ mod tests {
+         let (tx, rx) = mpsc::channel();
+         let (ptx, prx) = mpsc::channel();
+         let dial = |tx| Handle {
++            registration: Value::Null,
+             tx,
+             kind: Kind::Dial,
+             rot: 0,
+@@ -1862,8 +1873,16 @@ mod tests {
+         assert_eq!(switched.as_deref(), Some("K"));
+ 
+         // the dial's key takes its press at position 0, whatever function the dial is on
+-        let dial =
+-            Handle { tx, kind: Kind::Dial, rot: 0, encoders: 1, functions: 2, active: vec![1], pressed_at: vec![None] };
++        let dial = Handle {
++            registration: Value::Null,
++            tx,
++            kind: Kind::Dial,
++            rot: 0,
++            encoders: 1,
++            functions: 2,
++            active: vec![1],
++            pressed_at: vec![None],
++        };
+         let mut modules = HashMap::from([("D".to_string(), dial)]);
+         slots.occupied.extend(["D/0".to_string(), "D/1".to_string()]);
+         let key = json!({ "event": "keyDown", "payload": { "device": "D", "position": 0 } });
+@@ -1884,3 +1903,107 @@ mod tests {
+         assert!(rx.try_iter().any(|d| matches!(d, Down::LedColour { index: 0, rgb: [255, 0, 0], .. })));
+     }
+ }
++#[cfg(test)]
++#[test]
++fn host_socket_retries_duplicate_registration_and_replays_layout() {
++    use std::io::Write;
++    let server = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
++    let addr = server.local_addr().unwrap();
++    let port = addr.port().to_string();
++    let uuid = "test.sdPlugin";
++    let register_event = "registerPlugin";
++    let (tx, _rx) = mpsc::channel();
++    let registration = json!({"event":"registerDevice","payload":{"id":"mh_test"}});
++    let modules = HashMap::from([(
++        "mh_test".to_string(),
++        Handle {
++            registration,
++            tx,
++            kind: Kind::Dial,
++            rot: 0,
++            encoders: 1,
++            functions: 1,
++            active: vec![0],
++            pressed_at: vec![None],
++        },
++    )]);
++    let worker = std::thread::spawn(move || {
++        let mut broken = tungstenite::accept(server.accept().unwrap().0).unwrap();
++        broken.get_mut().write_all(&[0x84, 0]).unwrap();
++        drop(broken);
++        let mut duplicate = tungstenite::accept(server.accept().unwrap().0).unwrap();
++        let _ = duplicate.read();
++        drop(duplicate);
++        let mut good = tungstenite::accept(server.accept().unwrap().0).unwrap();
++        good.get_ref().set_read_timeout(Some(Duration::from_secs(3))).unwrap();
++        assert!(good.read().unwrap().to_text().unwrap().contains("registerPlugin"));
++        assert!(good.read().unwrap().to_text().unwrap().contains("getGlobalSettings"));
++        good.send(Message::text(r#"{"event":"didReceiveGlobalSettings","payload":{"settings":{}}}"#)).unwrap();
++        assert!(good.read().unwrap().to_text().unwrap().contains("mh_test"));
++    });
++    let mut ws = tungstenite::client(format!("ws://{addr}"), TcpStream::connect(addr).unwrap()).unwrap().0;
++    CLOSED.store(true, std::sync::atomic::Ordering::Relaxed);
++    let outcome = poll_host(&mut ws, &port, &uuid, &register_event, &modules);
++    assert!(outcome.is_ok());
++    assert!(!CLOSED.load(std::sync::atomic::Ordering::Relaxed), "fresh connection inherits shutdown");
++    assert!(matches!(outcome, Ok(Some(Message::Text(_)))));
++    worker.join().unwrap();
++}
++
++fn poll_host(
++    ws: &mut Ws,
++    port: &str,
++    uuid: &str,
++    register_event: &str,
++    modules: &HashMap<String, Handle>,
++) -> tungstenite::Result<Option<Message>> {
++    let mut first = None;
++    let result = host_socket::recover(ws, |old| {
++        let _ = old.get_ref().shutdown(std::net::Shutdown::Both);
++        let addr = format!("127.0.0.1:{port}").parse().map_err(|_| std::io::Error::other("invalid OpenDeck port"))?;
++        // OpenDeck rejects a duplicate UUID until its old reader finishes cleanup.
++        for delay in [250, 750, 1500] {
++            std::thread::sleep(Duration::from_millis(delay));
++            match reconnect(addr, uuid, register_event, modules) {
++                Ok((fresh, msg)) => {
++                    first = Some(msg);
++                    CLOSED.store(false, std::sync::atomic::Ordering::Relaxed);
++                    return Ok(fresh);
++                }
++                Err(e) => eprintln!("OpenDeck reconnect failed: {e}"),
++            }
++        }
++        Err(tungstenite::Error::ConnectionClosed)
++    })?;
++    Ok(result.or(first))
++}
++
++fn reconnect(
++    addr: std::net::SocketAddr,
++    uuid: &str,
++    register_event: &str,
++    modules: &HashMap<String, Handle>,
++) -> tungstenite::Result<(Ws, Message)> {
++    let stream = TcpStream::connect_timeout(&addr, Duration::from_secs(1))?;
++    stream.set_read_timeout(Some(Duration::from_secs(2)))?;
++    stream.set_write_timeout(Some(Duration::from_secs(2)))?;
++    let (mut fresh, _) = tungstenite::client(format!("ws://{addr}"), stream)
++        .map_err(|_| std::io::Error::other("OpenDeck reconnect handshake failed"))?;
++    fresh.send(Message::text(json!({"event": register_event, "uuid": uuid}).to_string()))?;
++    fresh.send(Message::text(json!({"event": "getGlobalSettings", "context": uuid}).to_string()))?;
++    // The first host event (possibly queued) confirms registration. Preserve it.
++    let first = fresh.read()?;
++    if first.is_close() {
++        return Ok((fresh, first));
++    }
++    if !first.is_text() {
++        return Err(tungstenite::Error::ConnectionClosed);
++    }
++    // Keep HID workers alive. Replay layouts before forwarding queued input.
++    for handle in modules.values() {
++        fresh.send(Message::text(handle.registration.to_string()))?;
++    }
++    fresh.get_ref().set_read_timeout(Some(Duration::from_millis(20)))?;
++    fresh.get_ref().set_write_timeout(None)?;
++    Ok((fresh, first))
++}

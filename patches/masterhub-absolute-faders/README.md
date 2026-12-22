@@ -6,7 +6,15 @@ Upstream: https://github.com/KamilKobylarek/opendeck-masterhub
 
 Source revision: `f8914f8e8c3dda5db21e4ae9dc7bcba54a4f3f18`, version 0.2.0, GPL-3.0-or-later. The absolute-position patch changes only `src/mqtt.rs`. The driver continues to own the USB connection; no second hardware reader is started.
 
-Run `powershell -File scripts/build-masterhub-driver.ps1` from the repository root. Git, Rust/rustup and the MSVC build tools are required. The script downloads the pinned upstream source, applies both included patches, runs the socket regression tests, and builds the Windows driver. Build output stays in the ignored `build` directory. `scripts/install-local-plugins.cjs` installs that binary before enabling absolute faders.
+Run `powershell -File scripts/build-masterhub-driver.ps1` from the repository root. Git, Rust/rustup and the MSVC build tools are required. The script downloads the pinned upstream source, applies all three patches, runs the socket regression tests, and builds the Windows driver. Build output stays in the ignored `build` directory. `scripts/install-local-plugins.cjs` installs that binary before enabling absolute faders.
+
+## WebSocket recovery (December 22, 2026)
+
+Apply `websocket-recovery.patch` after `windows-pending-io.patch`. An invalid WebSocket opcode (observed with opcode 4) could make the driver exit while OpenDeck kept running. The MasterHUB then displayed its firmware screens.
+
+On an invalid opcode, the driver discards the damaged stream and retries registration up to three times on the original local port. This gives OpenDeck time to remove the old connection. After receiving a text event, the driver resends each connected module's layout, clears the old send failure and delivers the first event to the normal handler. USB workers stay open during recovery. A host Close frame or exhausted retries still lead to shutdown.
+
+The build runs `cargo test --release --locked host_socket`. Alongside the four polling tests, one test injects opcode 4 and another uses a loopback server to reject the first reconnect, accept the next one and verify layout replay and shutdown flag clearing. No hardware is needed for these tests.
 
 ## Windows socket polling fix (December 14, 2026)
 
