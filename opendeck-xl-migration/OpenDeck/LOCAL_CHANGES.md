@@ -1,8 +1,8 @@
 # Local changes
 
-Modified by kylemcd, 2026-12-06; updated 2026-12-13. Base: nekename/OpenDeck commit `42d777df2a721ca29dca654cb100603e66627605`. OpenDeck and this modified copy remain GPL-3.0-or-later; see LICENSE.md.
+Modified by kylemcd, 2026-12-06; updated 2026-12-29. Base: nekename/OpenDeck commit `98943370a1ad807976b1752c426775962a4dba24`. OpenDeck and this modified copy remain GPL-3.0-or-later; see LICENSE.md.
 
-The December 13 update incorporates upstream fixes for lock deadlocks, malformed WebSocket/asset requests, blocked plugin registrations, application watching, and shutdown. The package version remains 2.14.3 because these changes postdate the latest published release. Existing device rotation, encoder layouts, MasterHUB controls, and Starter Pack modifications are retained. The existing renderer already includes upstream's keypress transform reset, with additional balanced canvas save/restore handling.
+OpenDeck 2.14.4 includes the December 13 upstream fixes for deadlocks, plugin registration, asset handling, shutdown and double rotation on keypress. This build retains the additional renderer save/restore logic, per-device settings, encoder layouts and custom Starter Pack. Both the host and bundled Starter Pack use the 2.14.4 release sources and lockfiles. The separately patched MasterHUB driver is unchanged.
 
 Changes from the base:
 

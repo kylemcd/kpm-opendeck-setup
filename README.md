@@ -7,7 +7,7 @@ OpenDeck and Cooler Master MasterHUB plugins, layout templates, and restore tool
 | Folder | Contents |
 | --- | --- |
 | `opendeck-wave-link` | Wave Link 3 controls, paired horizontal/vertical faders, meters, LED feedback, music readouts |
-| `opendeck-masterhub-controls` | Independent Sim Kit FFB and lighting knobs |
+| `opendeck-masterhub-controls` | Archived knob implementation, excluded from setup and installation |
 | `opendeck-xl-migration/OpenDeck` | Modified OpenDeck source, including rotation and persistent page dial support |
 | `opendeck-xl-migration/programs-plugin` | Tap to open, hold to quit, and Windows helper source |
 | `config/templates` | Portable layouts with environment placeholders and installed-plugin icon references |
@@ -46,7 +46,7 @@ npm test
 npm run restore:preview
 ```
 
-`npm run setup` imports artwork and installs locked Node dependencies without lifecycle scripts. You can pass an extracted official Wave Link plugin folder to `scripts/bootstrap-local-assets.cjs` separately. The knob plugin build copies the shared readout helpers from the Wave Link source.
+`npm run setup` imports artwork and installs locked Node dependencies without lifecycle scripts. You can pass an extracted official Wave Link plugin folder to `scripts/bootstrap-local-assets.cjs` separately. Use Sim Kit’s OpenDeck plugin 0.2.72.0 or later for the two native knob actions. Keep the OpenDeck page-dial helper for their three-second readouts.
 
 Close OpenDeck and its helpers before installing or restoring:
 
@@ -65,13 +65,13 @@ Streamer.bot actions have a separate preview/apply tool, `scripts/restore-stream
 
 Main pages are Racing, Streaming, Audio, Replay, Programs, and Tools, with folders for racing extras, cameras, and stream levels. The screen dial turns pages and briefly shows control changes. While music plays it returns to album art; otherwise it returns to the page icon.
 
-Five faders control Game, Chat, Music, Browser, and Microphone. The microphone affects all configured mixes. The yellow knob controls FFB, the green knob skips tracks and toggles playback, and the blue knob controls the desk lights. Lighting profiles and devices come from local configuration.
+Five faders control Game, Chat, Music, Browser, and Microphone. The microphone affects all configured mixes. The yellow knob controls FFB, the green knob skips tracks and toggles playback, and the blue knob controls the desk lights. Each click changes desk brightness by 5 percentage points or FFB strength by one SimHub step. Press blue to toggle power or yellow to display strength. Configure FFB Increase and FFB Decrease in SimHub Control Mapper on port 8888. Private restores translate legacy knob actions without modifying the snapshot.
 
 The Program action has an installed-program dropdown. Existing buttons retain their application selection. Tap opens or focuses the selected app; holding for one second and releasing quits it. Refresh the installed-program list after installing an app. The catalog stays local and is excluded from Git.
 
 The MasterHUB faders use physical positions, with pending movements replaced by the latest position during fast sweeps. The lower stop sets exactly 0%. This requires the patched native driver described in `patches/masterhub-absolute-faders/README.md` and `absoluteFaders: true` in the local lighting configuration.
 
-The physical fader colors are Game red, Chat purple, Music green and Browser orange. Fader volume popups use the same colors. The FFB and lighting knobs use vivid yellow and sky blue, with matching dial borders. These colors are in `opendeck-wave-link/masterhub-lighting.example.json`.
+The physical fader colors are Game red, Chat purple, Music green and Browser orange. Fader volume popups use the same colors. The FFB and lighting knobs use vivid yellow and sky blue, with matching Sim Kit readout accents. These colors are in `opendeck-wave-link/masterhub-lighting.example.json`.
 
 In Wave Link, Chat and Browser use **Standard app icon** in each channel's icon menu. Chat shows Discord; Browser shows Firefox and VLC when both are assigned. Configure this in Wave Link after a restore; the app's private settings and icon catalog are not included here.
 

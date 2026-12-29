@@ -1,6 +1,6 @@
 {
   "upstream": "https://github.com/nekename/OpenDeck",
-  "commit": "42d777df2a721ca29dca654cb100603e66627605",
+  "commit": "98943370a1ad807976b1752c426775962a4dba24",
   "files": [
     {
       "file": ".fossim.json",
@@ -76,11 +76,11 @@
     },
     {
       "file": "LOCAL_CHANGES.md",
-      "sha256": "5af471ea572ce7ee9fc96d526637431790fa4c52d14da49b632ffb03628b52cb"
+      "sha256": "f032dcfbae577222e42101547fca7644f446947e4b772b86544272b478420758"
     },
     {
       "file": "README.md",
-      "sha256": "e26b201d68ae1aeae89ff51efb69e41626c1ef9b9308b05a233ec08d7459fa32"
+      "sha256": "00d2a3e6024449e13ed6900e977b76a379618bc11b2202778f81b00fbb128817"
     },
     {
       "file": "deno.json",
@@ -100,7 +100,7 @@
     },
     {
       "file": "plugins/com.amansprojects.starterpack.sdPlugin/Cargo.lock",
-      "sha256": "47bab36ccbaa232437d794f68c743ec4ccb0c1313272957d7ec52fe0f80e9657"
+      "sha256": "6b588604dbbcb596097aecf3291e75985b479a9f0d9450d128968fd5fd5cdd32"
     },
     {
       "file": "plugins/com.amansprojects.starterpack.sdPlugin/Cargo.toml",
@@ -136,7 +136,7 @@
     },
     {
       "file": "plugins/com.amansprojects.starterpack.sdPlugin/assets/manifest.json",
-      "sha256": "da09a9bdf32ebecee2f4f7d2f31e39a413bffdf6a6f3702d856e0c58ce518ec5"
+      "sha256": "4ba85ee4c30e50cc1dc5252905e2831748b5849d3ab910cc5d180e85de1e3a69"
     },
     {
       "file": "plugins/com.amansprojects.starterpack.sdPlugin/assets/propertyInspector/check.svg",
@@ -216,11 +216,11 @@
     },
     {
       "file": "src-tauri/Cargo.lock",
-      "sha256": "5dab1396cf2bd0eabbf63338b176f519a47bcf36f714e7053d596db523224f6e"
+      "sha256": "519830a0d6667914ee9c372d94978eba9329e356acf170324079ff7a586eb75a"
     },
     {
       "file": "src-tauri/Cargo.toml",
-      "sha256": "75a630b696e83ada66e29323b6c5f211f57e875dfd03d0650b2de9388cd45c1a"
+      "sha256": "ae2900ddc7f9bee3af337b25d967e49cb7329510a3162f74f8dcda60ae7c7ab6"
     },
     {
       "file": "src-tauri/Info.plist",
@@ -240,7 +240,7 @@
     },
     {
       "file": "src-tauri/bundle/opendeck.metainfo.xml",
-      "sha256": "07ba7d48a81a043d9f1d06e95b53368a1950c23fbfe7d5ca4fb52a64d1c0c488"
+      "sha256": "2eaa42ec255816719289d69240008c24a3de39bfd8471881f650fe86884b6523"
     },
     {
       "file": "src-tauri/capabilities/corsfetch.json",
@@ -268,7 +268,7 @@
     },
     {
       "file": "src-tauri/src/application_watcher.rs",
-      "sha256": "6cba64748807e577f7c5c11ed5d165a2235f1dd4dd528c3d5e0ef7bba6726aef"
+      "sha256": "08be10027f458e70ae732f948573061f3a1b0d891547ff6fe0c9efd28df8636a"
     },
     {
       "file": "src-tauri/src/device_sleep.rs",
@@ -288,7 +288,7 @@
     },
     {
       "file": "src-tauri/src/events/frontend/mod.rs",
-      "sha256": "7a66cea70cf388795f2882e53ec23526fd0c5ba69184f7c4f695543be41810ae"
+      "sha256": "83c1b676313118d46d16c2111b52be511c7b08088159a2d1704912385b0790af"
     },
     {
       "file": "src-tauri/src/events/frontend/plugins.rs",
@@ -380,7 +380,7 @@
     },
     {
       "file": "src-tauri/src/main.rs",
-      "sha256": "e0dad3854268cb1e8c020bc85fc1d75e4b2fa5c0b7f8892d17016da3a7ef9b20"
+      "sha256": "78c5a5edecdf41c0a22c5b836af5a3c748c1ccbe643936052887ba8cf950cef2"
     },
     {
       "file": "src-tauri/src/plugins/info_param.rs",
@@ -408,7 +408,7 @@
     },
     {
       "file": "src-tauri/src/store/mod.rs",
-      "sha256": "8f11634b31b4cfd34f3c55f8dbfc505bc94169e7b5a2bb381a9a8067dd575b5a"
+      "sha256": "d039c2fb8d252f9a9f30ca4151fe481dfd2a56fa05be46db9932405be9510a9a"
     },
     {
       "file": "src-tauri/src/store/profiles.rs",
@@ -416,7 +416,7 @@
     },
     {
       "file": "src-tauri/src/store/simplified_profile.rs",
-      "sha256": "adeefa1b234706e9d5ce387d3d271cf3108bec6e9348c6b74c6b677a93443a16"
+      "sha256": "96d88edf490b3ff4846117c96da9ab6b435abdc463dc7b2b6e642356e92544ad"
     },
     {
       "file": "src-tauri/src/zip_extract.rs",
@@ -428,7 +428,7 @@
     },
     {
       "file": "src-tauri/tauri.linux.conf.json",
-      "sha256": "e3ae29cc040f81abf3be36c1c07abec12da88b9a49ba55d419466a9243dcc9fe"
+      "sha256": "a49e5b34a6566dfa9035ce303d3e2133db0887dceedaccd2cdbc326f850f177a"
     },
     {
       "file": "src-tauri/tauri.windows.conf.json",
@@ -456,7 +456,7 @@
     },
     {
       "file": "src/components/InstanceEditor.svelte",
-      "sha256": "d8de592c330823a9af019ce7c35aa5d1b73b857c8953e9a59ab6c05d69439d8f"
+      "sha256": "be636bd12d8e3cde467a3cbef88e84055013655db483099f171ef3cb2e3d0f50"
     },
     {
       "file": "src/components/Key.svelte",
@@ -480,7 +480,7 @@
     },
     {
       "file": "src/components/PluginManager.svelte",
-      "sha256": "2e44947fc8e59cd7747485f4043de40da9a78839f3ee9b5e82475dbd668ff3ae"
+      "sha256": "b648f396e461ba028f99ff51991ce14a69913c30b02908b400a2eb626efd8f46"
     },
     {
       "file": "src/components/Popup.svelte",
@@ -488,7 +488,7 @@
     },
     {
       "file": "src/components/ProfileManager.svelte",
-      "sha256": "d2f0a798ae9d91d531e7f9268f7b81103e8ee5dd8768f90dfe165cd9df9bd771"
+      "sha256": "6695556a416165422ec3bfd0d831c0c59098c3daa69d17e519f4044570e711fc"
     },
     {
       "file": "src/components/PropertyInspectorView.svelte",
@@ -552,7 +552,7 @@
     },
     {
       "file": "src/lib/rendererHelper.ts",
-      "sha256": "18510be459e3464a4c5c5fa7ea3442d643bd3d4bbc26df64554bdb249536692a"
+      "sha256": "a52f7d1b9738e356c65c507f471da4cc0fe966c80398ff5f63c3c9b98166e663"
     },
     {
       "file": "src/lib/settings.ts",
@@ -837,7 +837,7 @@
   ],
   "hashNotes": "sha256 records indexed Git source bytes (LF for normalized text), independent of working-tree line endings.",
   "note": "SHA-256 hashes of indexed public source contents. See OpenDeck/LOCAL_CHANGES.md for changes from upstream.",
-  "updated": "2026-12-13",
-  "previousCommit": "010bee1affb28e02ba5bdb961a1785fd680391f8",
+  "updated": "2026-12-29",
+  "previousCommit": "42d777df2a721ca29dca654cb100603e66627605",
   "localModifications": "See opendeck-xl-migration/OpenDeck/LOCAL_CHANGES.md"
 }

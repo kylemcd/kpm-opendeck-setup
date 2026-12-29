@@ -14,7 +14,7 @@ function inspect(v){if(!v||typeof v!=='object')return;
   if(v.settings){const s=v.settings,name=(s.name||v.states?.map(x=>x.text_override||x.text||'').join(' ')||'').replace(/\s+/g,' ').trim().toLowerCase(),alias=aliases[name];
     if(alias){set('KPM_'+alias+'_EXE',s.executable);set('KPM_'+alias+'_APP_ID',s.appId);}
     if(name==='chatgpt'){set('KPM_CHATGPT_EXE',s.executable);set('KPM_CHATGPT_APP_ID',s.appId);}
-    if(v.action?.uuid==='com.kylemcd.masterhubknobs.lighting'){set('KPM_SIMKIT_LIGHTING_PROFILE_ID',s.lightingProfileId);set('KPM_SIMKIT_DESK_LIGHT_ID',s.lightingDeviceId);}
+    if(v.action?.uuid==='com.kylemcd.masterhubknobs.lighting'||(v.context?.startsWith('Encoder.')&&s.action==='lighting.brightness'&&s.lightingDeviceId)){set('KPM_SIMKIT_LIGHTING_PROFILE_ID',s.lightingProfileId);set('KPM_SIMKIT_DESK_LIGHT_ID',s.lightingDeviceId);}
     if(s.action==='lighting.power'){set('KPM_SIMKIT_LIGHTING_PROFILE_ID',s.lightingProfileId);set('KPM_SIMKIT_LAMP_ID',s.lightingDeviceId);}
     if(s.screen)screens.set(s.screen,(screens.get(s.screen)||0)+1);
   }

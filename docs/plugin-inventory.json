@@ -9,7 +9,7 @@
     {
       "id": "com.amansprojects.starterpack.sdPlugin",
       "name": "OpenDeck Starter Pack",
-      "version": "2.14.3",
+      "version": "2.14.4",
       "url": null
     },
     {
@@ -34,12 +34,6 @@
       "id": "com.kylemcd.dictation-to-linear.sdPlugin",
       "name": "Dictation to Linear",
       "version": "0.1.0.0",
-      "url": null
-    },
-    {
-      "id": "com.kylemcd.masterhubknobs.sdPlugin",
-      "name": "MasterHUB Sim Kit Knobs",
-      "version": "1.0.0",
       "url": null
     },
     {
@@ -69,7 +63,7 @@
     {
       "id": "net.simkit.streamdeck.sdPlugin",
       "name": "Sim Kit",
-      "version": "0.2.45.0",
+      "version": "0.2.72.0",
       "url": null
     },
     {
