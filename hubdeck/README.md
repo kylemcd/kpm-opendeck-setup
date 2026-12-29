@@ -1,0 +1,51 @@
+# Racing Desk for HubDeck
+
+This Windows setup moves the MasterHUB controls from OpenDeck to HubDeck. The Stream Deck XL stays in OpenDeck. HubDeck owns the hardware directly. Do not run both hardware drivers together.
+
+## Controls
+
+Turn the large dial to cycle through Racing, Streaming, Audio, Replay, Programs and Tools. Press to return to Racing. Predictions and Racing extras open from Racing, Cameras from Replay, and Stream levels from Streaming. Each child page has a return button. Predictions returns to Racing with a native page action. The original plugin’s picker-specific Back behavior is not part of that button.
+
+The blue knob adjusts the configured Sim Kit light in five-point steps and toggles power on press. Green controls AMPDeck+ playback. Yellow adjusts FFB through the two existing SimHub roles and shows strength on press. The big dial shows encoder pictures for three seconds, then restores the active song or page icon. The five Wave Link faders use absolute positions. Two roller bindings adjust the saved mixes when their module is attached.
+
+## Rebuild
+
+Use PowerShell 7, Git, Node 22 or newer, pnpm, stable Rust with the Windows MSVC toolchain, Visual Studio C++ build tools, and WebView2. The patch targets [HubDeck v1.0.1](https://github.com/Przemotar/hubdeck/tree/v1.0.1), revision 2eb437976b916914c727b57890177f25ce053ac3. Upstream is dual-licensed MIT or Apache-2.0. Keep its notices and licenses with distributions. The setup repository stores the local patch and conversion code. Obtain the application and third-party plugins separately.
+
+Run from this directory. Use a new private folder outside Git. The staging folder includes local app paths, plugin credentials, artwork and executables. Keep all generated files local.
+
+```powershell
+$private = Join-Path $env:LOCALAPPDATA ("RacingDesk-" + (Get-Date -Format yyyyMMdd-HHmmss))
+New-Item -ItemType Directory $private
+./build.ps1 -Source "$private/source"
+$apps = @{}
+Get-Process ChatGPT,Elgato.WaveLink -ErrorAction SilentlyContinue |
+  Where-Object Path | ForEach-Object { $apps[(Split-Path $_.Path -Leaf)] = $_.Path }
+$apps | ConvertTo-Json | Set-Content "$private/apps.json"
+node migrate.cjs "$private/stage" "$private/apps.json"
+```
+
+The converter reads the installed Racing Desk and Wave Link layouts and builds a new profile. It keeps plugins and global settings that HubDeck already has. Use `--standalone` as the final argument for a full private staging copy, including plugins HubDeck already has. Check that copy with `node verify.cjs "$private/stage"`. The installer refuses to overwrite existing files. Use a fresh staging directory without that flag for an existing installation.
+
+## First installation
+
+Start HubDeck once and close OpenDeck. In Windows Startup Apps, leave HubDeck enabled and disable OpenDeck. Keep the original OpenDeck setup for rollback. With HubDeck running, back up the executable and data first.
+
+```powershell
+$backup = "$private/backup"
+New-Item -ItemType Directory $backup
+Copy-Item "$env:LOCALAPPDATA/HubDeck/hubdeck.exe" $backup
+Copy-Item "$env:APPDATA/dev.hubdeck.app" "$backup/data" -Recurse
+./install.ps1 -Stage "$private/stage" -Build "$private/source/target/release/hubdeck.exe" -Backup $backup
+node verify.cjs
+```
+
+Installation pins Racing Desk and sets it as home. Unpin it to use automatic app switching. Keep Sim Kit, SimHub, Wave Link and any services used by the buttons running. Recheck sign-ins in HubDeck if a service stored its authorization outside OpenDeck’s plugin settings. Dictation to Linear uses the Elgato SDK legacy settings option. The official Sim Kit executable and plugin code stay unchanged.
+
+A stock update replaces the patched host. Rebase the patch onto the new version and retest the dial and faders before replacing it. To roll back, quit HubDeck, save the current data folder under another name, restore the backed-up executable and data folder, then select one deck application for startup.
+
+## Checks
+
+Run `cargo test --locked -p hubdeck --lib --release --features tauri/custom-protocol` from the patched source. The local verifier checks the original layout counts, page links, plugin actions, app launch steps and knob settings. It does not operate external services. Check live audio, SimHub, recording, streaming and account integrations separately.
+
+The local HubDeck executable also serves its official profile-editing MCP tools over stdio with `--mcp`. The migration does not change AI client configuration or enable remote control.

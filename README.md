@@ -1,5 +1,7 @@
 # KPM OpenDeck setup
 
+[HubDeck migration](hubdeck/README.md) covers the Racing Desk layout, MasterHUB controls and the patched Windows host.
+
 OpenDeck and Cooler Master MasterHUB plugins, layout templates, and restore tools. The source includes the Wave Link integration, FFB and lighting knobs, page dial, music feedback, and program launch controls.
 
 ## What is included

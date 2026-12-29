@@ -1,0 +1,311 @@
+diff --git a/app/src-tauri/src/engine/actions.rs b/app/src-tauri/src/engine/actions.rs
+index e38ffbf..e30972f 100644
+--- a/app/src-tauri/src/engine/actions.rs
++++ b/app/src-tauri/src/engine/actions.rs
+@@ -1168,7 +1168,7 @@ pub fn catalog() -> Vec<ActionDef> {
+             name: "Go to page",
+             group: "HubDeck",
+             description: "Shows another page of keys, like a folder. Put a key back to the main page on that page.",
+-            inputs: vec![Press],
++            inputs: vec![Press, Turn],
+             params: vec![p("page", "Page", ParamKind::Page, json!(""))],
+             icon: "folder",
+         },
+diff --git a/app/src-tauri/src/engine/mod.rs b/app/src-tauri/src/engine/mod.rs
+index 3c75a8f..1c35d33 100644
+--- a/app/src-tauri/src/engine/mod.rs
++++ b/app/src-tauri/src/engine/mod.rs
+@@ -32,6 +32,7 @@ pub mod demo;
+ pub mod desks;
+ pub mod diagnostics;
+ mod dialscene;
++mod racing;
+ pub mod doctor;
+ pub mod elevated;
+ pub(crate) mod exec;
+@@ -940,6 +941,7 @@ impl Engine {
+             renderer: Renderer::default(),
+             sent: HashMap::new(),
+             feedback: None,
++            racing: racing::Dial::load(data_dir),
+             slot_table: parse_slot_table(),
+             dial_dirty: true,
+             gestures: Gestures::default(),
+@@ -2145,6 +2147,7 @@ struct Worker {
+     /// Last SVG sent per screen, so unchanged keys are not re-sent.
+     sent: HashMap<String, String>,
+     feedback: Option<(Feedback, Instant)>,
++    racing: racing::Dial,
+     slot_table: HashMap<String, i32>,
+     dial_dirty: bool,
+     gestures: Gestures,
+@@ -2764,6 +2767,8 @@ impl Worker {
+                 self.feedback = None;
+                 self.dial_dirty = true;
+             }
++            let page_dial = self.lock().active_profile().and_then(|p|p.controls.get("dial")).is_some_and(|b| b.params.get("dialPages").is_some());
++            if self.racing.tick(&self.data_dir,page_dial) {self.dial_dirty=true;}
+             // only the newest dial state is drawn, at most every DIAL_FRAME
+             // games animate the dial at up to 30 fps
+             let frame = self.dial_frame();
+@@ -3285,6 +3290,13 @@ impl Worker {
+     /// A step of a multi-action or a switch. What works on the deck itself (the open windows, a desk) has no control of its own
+     /// here: such a step came to nothing (found 2026-12-22).
+     fn run_step(&mut self, step: &Binding) {
++        if plugins::is_plugin_action(&step.action) {
++            let context=format!("multi-action/keys.{}",self.scheduled.len());
++            for down in [true,false] {
++                plugins::input(&step.action,&context,&step.params,InputEvent::Press(down),false);
++            }
++            return;
++        }
+         let on_deck = sheet::is(&step.action) || [hush::ACTION, crank::ACTION, desks::ACTION].contains(&step.action.as_str());
+         if on_deck {
+             self.fire_binding("multi-action", step, InputEvent::Press(true));
+@@ -3296,6 +3308,21 @@ impl Worker {
+     /// Run a binding for the control `id`: the one it has now, or at the end of a press the one it had then.
+     /// A `run` message's binding on no control has a place of its own as `id` (see `run.rs`).
+     fn fire_binding(&mut self, id: &str, binding: &Binding, event: InputEvent) {
++        if binding.action == "core.page" && id == "dial" && binding.params.get("dialPages").is_some() {
++            let current = self.lock().page.clone().unwrap_or_default();
++            let next = match event {
++                InputEvent::Turn(ticks) => racing::navigate(&binding.params,&current,ticks),
++                InputEvent::Press(true) => Some(String::new()),
++                _ => None,
++            };
++            if let Some(dest)=next {
++                self.show_page((!dest.is_empty()).then_some(dest));
++                self.racing.page_since=Some(Instant::now());
++                self.racing.strip=None;
++                self.dial_dirty=true;
++            }
++            return;
++        }
+         if binding.action == actions::GAMES {
+             if matches!(event, InputEvent::Press(true)) {
+                 self.set_playing(true);
+@@ -3373,6 +3400,17 @@ impl Worker {
+             return;
+         }
+         if plugins::is_plugin_action(&binding.action) {
++            // A read-only press may leave telemetry unchanged, so the plugin will not
++            // necessarily resend its picture. Show the current one until a new frame arrives.
++            if id.starts_with("knobs.") && matches!(event,InputEvent::Press(true) | InputEvent::Turn(_))
++                && binding.action.starts_with("net.simkit.streamdeck/")
++                && let Some(pic) = self.plugin_looks.get(id).and_then(|p|p.strip.clone())
++            {
++                self.racing.strip = Some((pic,Instant::now()));
++                self.feedback = None;
++                self.racing.page_since = None;
++                self.dial_dirty = true;
++            }
+             plugins::input(&binding.action, id, &binding.params, event, binding.swap_turns);
+             // a Stream Deck two-state action flips on key-up, as Stream Deck does
+             if event == InputEvent::Press(false)
+@@ -3692,6 +3730,9 @@ impl Worker {
+             }
+             s.page = page;
+         }
++        self.racing.page_since=Some(Instant::now());
++        self.racing.strip=None;
++        self.dial_dirty=true;
+         self.gestures.clear();
+         self.next_page_came();
+         self.watch_live();
+@@ -4622,7 +4663,15 @@ impl Worker {
+                     let own = self.lock().active_profile().and_then(|p| p.controls.get(&context)).and_then(|b| b.look.label.clone()).filter(|l| !l.trim().is_empty());
+                     let t = own.unwrap_or(t);
+                     let caption = [t, main].into_iter().filter(|x| !x.is_empty()).collect::<Vec<_>>().join(" ");
+-                    self.feedback = Some((Feedback { value: v, caption }, Instant::now()));
++                    // A picture-only encoder has no text overlay. Keep the plugin's strip visible.
++                    if let Some(pic)=m["strip"].as_str().filter(|s|images::safe_data_uri(s)) {
++                        self.racing.strip=Some((pic.to_owned(),Instant::now()));
++                        self.feedback=None;
++                        self.racing.page_since=None;
++                    } else if v.is_some() || !caption.trim().is_empty() {
++                        self.feedback = Some((Feedback { value: v, caption }, Instant::now()));
++                        self.racing.page_since=None;
++                    }
+                 }
+                 self.dial_dirty = true;
+             }
+@@ -4798,6 +4847,10 @@ impl Worker {
+         }
+         // what a plugin set on a control that now shows something else is gone with it
+         for gone in plugins::set_visible(now) {
++            if self.plugin_leds.get(&gone).is_some_and(|(_,owner)|owner=="com.kylemcd.wavelink") {
++                self.plugin_leds.remove(&gone);
++                self.update_leds();
++            }
+             self.plugin_looks.remove(&gone);
+         }
+         plugins::set_titles(titles);
+@@ -6288,12 +6341,17 @@ impl Worker {
+             let calibration = self.lock().calibration.clone();
+             let game = self.arcade.as_ref().map(|a| a.screen(Instant::now()).dial);
+             let mut mochi: Option<(mochi::Plan, String)> = None;
++            let racing_page=self.lock().page.clone().unwrap_or_default();
++            let page_pic=binding.and_then(|b|self.racing.picture(&b.params,&racing_page));
++            let knob_pic=self.racing.strip.as_ref().filter(|_|dial_ctl=="dial" && binding.is_some_and(|b|b.params.get("dialPages").is_some() || b.params["dialFeedback"]==true));
+             let svg = match (calibration, game) {
+                 (None, Some(body)) => render::dial_body_svg(&body, rotation),
+                 (Some(c), _) => {
+                     let (_, name) = render::GEOMETRY_PARAMS[c.selected];
+                     render::calibration_dial_svg(name, c.geometry.get(c.selected), c.selected + 1, render::GEOMETRY_PARAMS.len(), rotation)
+                 }
++                (None,None) if value.is_none() && knob_pic.is_some()=>render::strip_dial_svg(&knob_pic.unwrap().0,rotation),
++                (None,None) if value.is_none() && page_pic.is_some()=>render::dial_body_svg(&format!(r#"<image href="{}" width="240" height="240"/>"#,page_pic.unwrap()),rotation),
+                 (None, None) if value.is_none() && sd_strip.is_some() => render::strip_dial_svg(sd_strip.as_deref().unwrap_or_default(), rotation),
+                 (None, None) if value.is_none() && sd_face.is_some() => {
+                     let (v, main, title) = sd_face.clone().expect("checked");
+diff --git a/app/src-tauri/src/engine/racing.rs b/app/src-tauri/src/engine/racing.rs
+new file mode 100644
+index 0000000..e590406
+--- /dev/null
++++ b/app/src-tauri/src/engine/racing.rs
+@@ -0,0 +1,102 @@
++use super::images;
++use serde_json::Value;
++use std::path::Path;
++use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
++
++pub fn navigate(params: &Value, current: &str, ticks: i8) -> Option<String> {
++    let pages = params.get("dialPages")?.as_array()?;
++    if pages.is_empty() {
++        return None;
++    }
++    let parent = params["parents"][current].as_str().unwrap_or(current);
++    let pos = pages.iter().position(|p| p.as_str() == Some(parent)).unwrap_or(0);
++    let i = (pos as isize + ticks as isize).rem_euclid(pages.len() as isize);
++    Some(pages[i as usize].as_str()?.to_owned())
++}
++
++fn packet(dir: &Path, file: &str) -> Option<Value> {
++    let path = dir.join(file);
++    if std::fs::metadata(&path).ok()?.len() > 512000 {
++        return None;
++    }
++    serde_json::from_slice(&std::fs::read(path).ok()?).ok()
++}
++fn fresh(p: &Value, now: u64) -> bool {
++    p["expiresAt"].as_u64().is_some_and(|end| end > now && end <= now + 12000)
++}
++fn read_media(dir: &Path) -> Option<String> {
++    let now = SystemTime::now().duration_since(UNIX_EPOCH).ok()?.as_millis() as u64;
++    if let Some(p) = packet(dir, "masterhub-dial-osd.json").filter(|p| fresh(p, now)) {
++        return p["image"].as_str().filter(|s| images::safe_data_uri(s)).map(String::from);
++    }
++    let lease = packet(dir, "masterhub-now-playing-lease.json")?;
++    if lease["active"] != true || !fresh(&lease, now) {
++        return None;
++    }
++    let p = packet(dir, "masterhub-now-playing.json")?;
++    if p["id"] != lease["id"] {
++        return None;
++    }
++    p["image"].as_str().filter(|s| images::safe_data_uri(s)).map(String::from)
++}
++#[derive(Default)]
++pub struct Dial {
++    pub canvases: Value,
++    pub strip: Option<(String, Instant)>,
++    pub media: Option<String>,
++    pub page_since: Option<Instant>,
++    poll: Option<Instant>,
++}
++impl Dial {
++    pub fn load(dir: &Path) -> Self {
++        let canvases = std::fs::read(dir.join("racing-canvases.json")).ok().and_then(|v| serde_json::from_slice(&v).ok()).unwrap_or_default();
++        Self { canvases, ..Self::default() }
++    }
++    pub fn tick(&mut self, dir: &Path, enabled: bool) -> bool {
++        let mut dirty = false;
++        if self.strip.as_ref().is_some_and(|(_, at)| at.elapsed() >= Duration::from_secs(3)) {
++            self.strip = None;
++            dirty = true;
++        }
++        if self.page_since.is_some_and(|at| at.elapsed() >= Duration::from_secs(3)) {
++            self.page_since = None;
++            dirty = true;
++        }
++        if !enabled {
++            return dirty;
++        }
++        if self.poll.is_none_or(|t| t.elapsed() >= Duration::from_millis(125)) {
++            self.poll = Some(Instant::now());
++            let next = read_media(dir);
++            if next != self.media {
++                self.media = next;
++                dirty = true
++            }
++        }
++        dirty
++    }
++    pub fn picture<'a>(&'a self, params: &'a Value, page: &str) -> Option<&'a str> {
++        params.get("dialPages")?;
++        let canvas = &self.canvases;
++        let parent = params["parents"][page].as_str().unwrap_or("");
++        let img = canvas[page].as_str().or_else(|| canvas[parent].as_str())?;
++        if self.page_since.is_none()
++            && let Some(s) = self.media.as_deref()
++        {
++            return Some(s);
++        }
++        images::safe_data_uri(img).then_some(img)
++    }
++}
++#[cfg(test)]
++mod tests {
++    use super::*;
++    #[test]
++    fn nested_pages_wrap() {
++        let p = serde_json::json!({"dialPages":["","stream","audio"],"parents":{"extras":"","levels":"stream"}});
++        assert_eq!(navigate(&p, "extras", -1).unwrap(), "audio");
++        assert_eq!(navigate(&p, "levels", 2).unwrap(), "");
++        assert_eq!(navigate(&p, "", 1).unwrap(), "stream");
++        assert_eq!(navigate(&Value::Null, "", 1), None);
++    }
++}
+diff --git a/app/src-tauri/src/engine/sdplugins.rs b/app/src-tauri/src/engine/sdplugins.rs
+index 8b9bc99..107d0aa 100644
+--- a/app/src-tauri/src/engine/sdplugins.rs
++++ b/app/src-tauri/src/engine/sdplugins.rs
+@@ -254,7 +254,7 @@ pub fn read(v: &Value, dir: &Path) -> Result<SdManifest, String> {
+     .find(|c| !c.is_empty())
+     .ok_or("no CodePath")?;
+     let platforms = v.get("OS").and_then(Value::as_array).map(|a| a.iter().filter_map(|o| o["Platform"].as_str().map(str::to_string)).collect()).unwrap_or_default();
+-    let node = v.get("Nodejs").is_some_and(Value::is_object) || [".js", ".mjs", ".cjs"].iter().any(|e| code_path.ends_with(e));
++    let node = (!code_path.ends_with(".exe") && v.get("Nodejs").is_some_and(Value::is_object)) || [".js", ".mjs", ".cjs"].iter().any(|e| code_path.ends_with(e));
+     let inspector = Some(s("PropertyInspectorPath")).filter(|p| !p.is_empty());
+     let actions = v
+         .get("Actions")
+@@ -321,6 +321,7 @@ pub fn to_manifest(sd: SdManifest) -> Manifest {
+             if a.encoder {
+                 inputs.push(InputKind::Turn);
+             }
++            if a.uuid=="com.kylemcd.wavelink.channel" { inputs.push(InputKind::Slide); }
+             ManifestAction { id: a.uuid.clone(), name: a.name.clone(), description: a.tooltip.clone(), icon: a.icon.clone().unwrap_or_default(), inputs, params: Vec::new() }
+         })
+         .collect();
+@@ -566,6 +567,10 @@ pub fn outgoing(m: &Value) -> Option<Value> {
+             payload["titleParameters"] = json!({"fontFamily": "", "fontSize": 9, "fontStyle": "", "fontUnderline": false, "showTitle": shows_title(&format!("x/{action}")), "titleAlignment": "bottom", "titleColor": "#ffffff"});
+             "titleParametersDidChange"
+         }
++        ("slide", _) if action=="com.kylemcd.wavelink.channel" => {
++            payload["value"]=m["value"].clone();
++            "slide"
++        }
+         ("keyDown", "Encoder") => "dialDown",
+         ("keyUp", "Encoder") => "dialUp",
+         ("keyDown", _) => "keyDown",
+@@ -651,6 +656,10 @@ pub fn incoming(plugin: &str, dir: &Path, m: &Value, shown: Option<&(String, Str
+                 .collect()
+         }
+         "getGlobalSettings" => vec![Incoming::Reply(json!({"event": "didReceiveGlobalSettings", "id": m["id"], "payload": {"settings": global(plugin)}}))],
++        // Only allow the active Wave Link binding to set its own physical fader LED.
++        "setFeedback" if plugin == "com.kylemcd.wavelink" && context.starts_with("faders.") && p.get("hubdeckLed").is_some() => {
++            vec![Incoming::Engine(json!({"event":"setLed","context":context,"color":p["hubdeckLed"]}))]
++        }
+         "setFeedback" => {
+             // pictures in a layout (`icon`, a cover...) as data URIs HubDeck can draw
+             let mut f = p.clone();
