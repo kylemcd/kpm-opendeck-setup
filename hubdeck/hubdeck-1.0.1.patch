@@ -12,7 +12,7 @@ index e38ffbf..e30972f 100644
              icon: "folder",
          },
 diff --git a/app/src-tauri/src/engine/mod.rs b/app/src-tauri/src/engine/mod.rs
-index 3c75a8f..0376b31 100644
+index 3c75a8f..61b1616 100644
 --- a/app/src-tauri/src/engine/mod.rs
 +++ b/app/src-tauri/src/engine/mod.rs
 @@ -32,6 +32,7 @@ pub mod demo;
@@ -23,32 +23,39 @@ index 3c75a8f..0376b31 100644
  pub mod doctor;
  pub mod elevated;
  pub(crate) mod exec;
-@@ -940,6 +941,7 @@ impl Engine {
+@@ -940,6 +941,8 @@ impl Engine {
              renderer: Renderer::default(),
              sent: HashMap::new(),
              feedback: None,
 +            racing: racing::Dial::load(data_dir),
++            programs: racing::Programs::load(data_dir),
              slot_table: parse_slot_table(),
              dial_dirty: true,
              gestures: Gestures::default(),
-@@ -2145,6 +2147,7 @@ struct Worker {
+@@ -2145,6 +2148,8 @@ struct Worker {
      /// Last SVG sent per screen, so unchanged keys are not re-sent.
      sent: HashMap<String, String>,
      feedback: Option<(Feedback, Instant)>,
 +    racing: racing::Dial,
++    programs: racing::Programs,
      slot_table: HashMap<String, i32>,
      dial_dirty: bool,
      gestures: Gestures,
-@@ -2764,6 +2767,8 @@ impl Worker {
+@@ -2764,6 +2769,13 @@ impl Worker {
                  self.feedback = None;
                  self.dial_dirty = true;
              }
 +            let page_dial = self.lock().active_profile().and_then(|p|p.controls.get("dial")).is_some_and(|b| b.params.get("dialPages").is_some());
 +            if self.racing.tick(&self.data_dir,page_dial) {self.dial_dirty=true;}
++            let show_programs = {
++                let s = self.lock();
++                s.page.as_deref() == Some("rd05") && s.active.as_deref() == Some("racing-desk-masterhub")
++            };
++            if self.programs.tick(show_programs) { self.redraw_keys(); }
              // only the newest dial state is drawn, at most every DIAL_FRAME
              // games animate the dial at up to 30 fps
              let frame = self.dial_frame();
-@@ -3285,6 +3290,13 @@ impl Worker {
+@@ -3285,6 +3297,13 @@ impl Worker {
      /// A step of a multi-action or a switch. What works on the deck itself (the open windows, a desk) has no control of its own
      /// here: such a step came to nothing (found 2026-12-22).
      fn run_step(&mut self, step: &Binding) {
@@ -62,7 +69,7 @@ index 3c75a8f..0376b31 100644
          let on_deck = sheet::is(&step.action) || [hush::ACTION, crank::ACTION, desks::ACTION].contains(&step.action.as_str());
          if on_deck {
              self.fire_binding("multi-action", step, InputEvent::Press(true));
-@@ -3296,6 +3308,21 @@ impl Worker {
+@@ -3296,6 +3315,21 @@ impl Worker {
      /// Run a binding for the control `id`: the one it has now, or at the end of a press the one it had then.
      /// A `run` message's binding on no control has a place of its own as `id` (see `run.rs`).
      fn fire_binding(&mut self, id: &str, binding: &Binding, event: InputEvent) {
@@ -84,7 +91,7 @@ index 3c75a8f..0376b31 100644
          if binding.action == actions::GAMES {
              if matches!(event, InputEvent::Press(true)) {
                  self.set_playing(true);
-@@ -3373,6 +3400,17 @@ impl Worker {
+@@ -3373,6 +3407,17 @@ impl Worker {
              return;
          }
          if plugins::is_plugin_action(&binding.action) {
@@ -102,7 +109,7 @@ index 3c75a8f..0376b31 100644
              plugins::input(&binding.action, id, &binding.params, event, binding.swap_turns);
              // a Stream Deck two-state action flips on key-up, as Stream Deck does
              if event == InputEvent::Press(false)
-@@ -3692,6 +3730,9 @@ impl Worker {
+@@ -3692,6 +3737,9 @@ impl Worker {
              }
              s.page = page;
          }
@@ -112,7 +119,19 @@ index 3c75a8f..0376b31 100644
          self.gestures.clear();
          self.next_page_came();
          self.watch_live();
-@@ -4622,7 +4663,15 @@ impl Worker {
+@@ -3890,7 +3938,10 @@ impl Worker {
+                             let pair = audio_pair(b);
+                             let shown_state = if sdplugins::is_sd_action(&b.action) || pair.is_some() { None } else { state };
+                             let look = self.plugin_look(&id, self.now_playing_look(b, b.look_for(shown_state)));
+-                            let look = self.joystick_look(b, self.sd_look(&id, b, look));
++                            let mut look = self.joystick_look(b, self.sd_look(&id, b, look));
++                            if profile.as_ref().is_some_and(|p| p.id == "racing-desk-masterhub") {
++                                self.programs.mark(&id, b, &mut look);
++                            }
+                             let look = match pair {
+                                 Some((first, second)) => Look { pair: Some((first, second, state == Some(true))), ..look },
+                                 None => look,
+@@ -4622,7 +4673,15 @@ impl Worker {
                      let own = self.lock().active_profile().and_then(|p| p.controls.get(&context)).and_then(|b| b.look.label.clone()).filter(|l| !l.trim().is_empty());
                      let t = own.unwrap_or(t);
                      let caption = [t, main].into_iter().filter(|x| !x.is_empty()).collect::<Vec<_>>().join(" ");
@@ -129,7 +148,21 @@ index 3c75a8f..0376b31 100644
                  }
                  self.dial_dirty = true;
              }
-@@ -4798,6 +4847,10 @@ impl Worker {
+@@ -4752,6 +4811,13 @@ impl Worker {
+                     now.insert(id.clone(), rules::apply(b.look_for(None), &at).0);
+                 }
+             }
++            if p.id == "racing-desk-masterhub" {
++                for (key, b) in p.controls.iter().filter(|(k, _)| k.starts_with("rd05/keys.")) {
++                    let mut look = now.get(key).cloned().unwrap_or_else(|| b.look_for(None));
++                    self.programs.mark(key, b, &mut look);
++                    if look.badge.is_some() { now.insert(key.clone(), look); }
++                }
++            }
+         }
+         let mut sent = LIVE_LOOKS.lock().unwrap_or_else(|e| e.into_inner());
+         if sent.0 != id || sent.1 != now {
+@@ -4798,6 +4864,10 @@ impl Worker {
          }
          // what a plugin set on a control that now shows something else is gone with it
          for gone in plugins::set_visible(now) {
@@ -140,7 +173,7 @@ index 3c75a8f..0376b31 100644
              self.plugin_looks.remove(&gone);
          }
          plugins::set_titles(titles);
-@@ -5871,6 +5924,11 @@ impl Worker {
+@@ -5871,6 +5941,11 @@ impl Worker {
              };
              let kind = module.kind();
              let mut reports = Vec::new();
@@ -152,7 +185,7 @@ index 3c75a8f..0376b31 100644
              match &wanted {
                  None => reports.extend(report::led_mode(kind, LedTarget::All, LedMode::Rainbow, false)),
                  Some(lights) => reports.extend(leds_reports(kind, lights, before.flatten().as_ref())),
-@@ -6288,12 +6346,17 @@ impl Worker {
+@@ -6288,12 +6363,17 @@ impl Worker {
              let calibration = self.lock().calibration.clone();
              let game = self.arcade.as_ref().map(|a| a.screen(Instant::now()).dial);
              let mut mochi: Option<(mochi::Plan, String)> = None;
@@ -172,14 +205,71 @@ index 3c75a8f..0376b31 100644
                      let (v, main, title) = sd_face.clone().expect("checked");
 diff --git a/app/src-tauri/src/engine/racing.rs b/app/src-tauri/src/engine/racing.rs
 new file mode 100644
-index 0000000..e590406
+index 0000000..7e77233
 --- /dev/null
 +++ b/app/src-tauri/src/engine/racing.rs
-@@ -0,0 +1,102 @@
+@@ -0,0 +1,159 @@
 +use super::images;
 +use serde_json::Value;
 +use std::path::Path;
++use std::collections::{HashMap, HashSet};
 +use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
++
++// Match launch targets, not key positions. Shortcuts can start a differently named process.
++#[derive(Default)]
++pub struct Programs {
++    targets: HashMap<String, Vec<String>>,
++    running: HashSet<String>,
++    next: Option<Instant>,
++    scan: Option<std::thread::JoinHandle<HashSet<String>>>,
++}
++
++impl Programs {
++    pub fn load(dir: &Path) -> Self {
++        let targets = std::fs::read(dir.join("racing-programs.json")).ok()
++            .and_then(|bytes| serde_json::from_slice(&bytes).ok()).unwrap_or_default();
++        Self { targets, ..Self::default() }
++    }
++
++    pub fn tick(&mut self, visible: bool) -> bool {
++        if !visible || self.targets.is_empty() {
++            self.next = None;
++            return false;
++        }
++        if self.scan.as_ref().is_some_and(|s| s.is_finished()) {
++            let Ok(names) = self.scan.take().unwrap().join() else { return false };
++            let active = self.targets.iter().filter(|(_, exes)| exes.iter().any(|exe| names.contains(&exe.to_lowercase())))
++                .map(|(target, _)| target.clone()).collect::<HashSet<_>>();
++            if active != self.running {
++                self.running = active;
++                return true;
++            }
++        }
++        if self.scan.is_none() && self.next.is_none_or(|n| Instant::now() >= n) {
++            self.next = Some(Instant::now() + Duration::from_millis(1500));
++            self.scan = std::thread::Builder::new().name("program indicators".into()).spawn(|| {
++                use sysinfo::{ProcessRefreshKind, ProcessesToUpdate, System};
++                let mut sys = System::new();
++                sys.refresh_processes_specifics(ProcessesToUpdate::All, true, ProcessRefreshKind::nothing());
++                sys.processes().values().map(|p| p.name().to_string_lossy().to_lowercase()).collect()
++            }).ok();
++        }
++        false
++    }
++
++    pub fn mark(&self, id: &str, b: &super::Binding, look: &mut super::Look) {
++        if !id.starts_with("rd05/keys.") || look.badge.is_some() { return; }
++        let target = match b.action.as_str() {
++            "core.launch" => b.params["target"].as_str().unwrap_or_default(),
++            "net.simkit.streamdeck/net.simkit.streamdeck.application" => "simkit",
++            _ => return,
++        };
++        if self.running.contains(target) {
++            look.badge = Some("\u{200b}".into());
++            look.badge_color = Some("#14d970".into());
++        }
++    }
++}
 +
 +pub fn navigate(params: &Value, current: &str, ticks: i8) -> Option<String> {
 +    let pages = params.get("dialPages")?.as_array()?;

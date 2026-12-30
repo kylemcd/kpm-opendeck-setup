@@ -32,7 +32,7 @@ function verify(binding) {
     return;
   }
   if (action === 'core.launch') {
-    assert.ok(/^https?:/.test(params.target) || fs.existsSync(params.target), 'Missing local app');
+    assert.ok(/^(https?:|shell:AppsFolder\\.+!)/i.test(params.target) || fs.existsSync(params.target), 'Missing local app');
     return;
   }
   const [plugin, uuid] = action.split('/');
@@ -44,7 +44,17 @@ function verify(binding) {
   actions.add(plugin);
 }
 Object.values(b).forEach(verify);
-assert.equal(actions.size, 11);
+assert.equal(actions.size, 10);
+assert.equal(b['rd05/keys.0'].action, 'net.simkit.streamdeck/net.simkit.streamdeck.application');
+const indicators = load('racing-programs.json');
+assert.deepEqual(indicators.simkit, ['KPM Sim Kit.exe']);
+for (let i = 1; i < 15; i++) {
+  const key = b['rd05/keys.' + i];
+  assert.equal(key.action, 'core.launch');
+  assert.ok(indicators[key.params.target]?.length, 'Missing running indicator for key ' + i);
+  assert.match(key.look.image, /^[a-z0-9]+\.(png|svg|jpg)$/i);
+  assert.ok(fs.statSync(path.join(root, 'images', key.look.image)).size);
+}
 const plugin = 'plugins/' + simkit.folder;
 const manifest = load(plugin + '/manifest.json');
 simkit.checkPlugin(manifest);
@@ -69,4 +79,4 @@ for (const [type, count] of [
   ['faders', 5],
 ])
   for (let n = 0; n < count; n++) assert.ok(b[type + '.' + n]);
-console.log('Checked 10 pages, 134 keys, 11 module controls, 11 plugins and all multi-action steps.');
+console.log('Checked 10 pages, 134 keys, 14 native app icons, 11 module controls, 10 plugins and all multi-action steps.');

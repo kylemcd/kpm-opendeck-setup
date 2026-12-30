@@ -8,6 +8,12 @@ Turn the large dial to cycle through Racing, Streaming, Audio, Replay, Programs 
 
 The blue knob adjusts the configured Sim Kit light in five-point steps and toggles power on press. Green controls AMPDeck+ playback. Yellow adjusts FFB through the two existing SimHub roles and shows strength on press. The big dial shows encoder pictures for three seconds, then restores the active song or page icon. The five Wave Link faders use absolute positions. Two roller bindings adjust the saved mixes when their module is attached.
 
+The Programs page keeps the official Sim Kit action in the first slot. The other 14 keys use HubDeck’s Open action with local shortcuts, executables or Windows Store IDs. The converter stores individual key pictures in the HubDeck images directory. The custom Programs plugin and its hold-to-quit gesture are no longer used on this page.
+
+The converter replaces the standard Firefox shortcut with Zen Browser when it finds `zen.exe` in the local apps list or the default Program Files folder. It uses Zen’s installed logo and keeps Firefox when Zen is unavailable.
+
+While Programs is visible, the patched host checks running executable names every 1.5 seconds. A green dot marks an app with a matching process, including minimized or tray apps. A background process can keep the dot on after its window closes. The local `racing-programs.json` maps launch targets to process names, so a shortcut can have a different name from the program it starts. Restart HubDeck after editing this file. Missing mappings leave the buttons usable without dots.
+
 ## Sim Kit and fader lighting
 
 This layout was tested with Sim Kit 0.7.20 and the official 0.2.73.0 plugin. Update the OpenDeck plugin in Sim Kit before converting. If HubDeck already has Sim Kit, update that integration too. The converter checks for the native Windows runtime and Dial action. It preserves existing Dial settings and upgrades legacy brightness and FFB knobs. HubDeck handles the large screen directly, so the converter turns off the OpenDeck page readout for these bindings.
@@ -27,7 +33,7 @@ $private = Join-Path $env:LOCALAPPDATA ("RacingDesk-" + (Get-Date -Format yyyyMM
 New-Item -ItemType Directory $private
 ./build.ps1 -Source "$private/source"
 $apps = @{}
-Get-Process ChatGPT,Elgato.WaveLink -ErrorAction SilentlyContinue |
+Get-Process ChatGPT,Elgato.WaveLink,zen -ErrorAction SilentlyContinue |
   Where-Object Path | ForEach-Object { $apps[(Split-Path $_.Path -Leaf)] = $_.Path }
 $apps | ConvertTo-Json | Set-Content "$private/apps.json"
 node migrate.cjs "$private/stage" "$private/apps.json"

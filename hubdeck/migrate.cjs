@@ -76,6 +76,11 @@ function resolveProgram(target) {
   if (!fs.existsSync(target)) console.warn('Check local app:', base);
   return target;
 }
+const indicators = { simkit: ['KPM Sim Kit.exe'] };
+const launchProgram = require('./programs.cjs')(
+  join(od, 'plugins', 'com.kylemcd.programs.sdPlugin'), out, resolveProgram, indicators,
+  currentApps['zen.exe'] || (process.env.ProgramFiles && join(process.env.ProgramFiles, 'Zen Browser', 'zen.exe')),
+);
 function convert(key, look = {}) {
   const uuid = key.action.uuid,
     params = structuredClone(key.settings || {});
@@ -101,13 +106,7 @@ function convert(key, look = {}) {
         return { action, params, delay: i ? 200 : 0 };
       }),
     });
-  if (uuid === 'com.kylemcd.programs.application' && params.executable) {
-    const prev = params.executable;
-    params.executable = resolveProgram(prev);
-    if (params.source === prev) params.source = params.executable;
-    if (params.processPaths)
-      params.processPaths = params.processPaths.map((x) => (x === prev ? params.executable : x));
-  }
+  if (uuid === 'com.kylemcd.programs.application') return launchProgram(params, look);
   const plugin = key.action.plugin;
   assert(/^[\w.-]+\.sdPlugin$/.test(plugin));
   plugins.add(plugin);
@@ -123,7 +122,10 @@ function picture(n, k) {
     look = {};
   const label = state.text_override || state.text;
   if (label && state.show !== false) look.label = label;
-  const file = state.image_override || k.action.states?.[0]?.image || state.image;
+  // The action image can contain damaged base64 or another program's icon.
+  // Read each Programs key's own rendered file instead.
+  const program = k.action.uuid === 'com.kylemcd.programs.application';
+  const file = state.image_override || (program ? state.image : k.action.states?.[0]?.image || state.image);
   if (file?.startsWith('data:image/')) look.image = file;
   else if (file) {
     const src = file.includes('/') ? join(od, file) : join(od, 'images', keypad, n, k.context, file);
@@ -170,8 +172,8 @@ for (const [kind, prefix] of [
     controls[kind + '.' + i] = b;
   });
 }
-write(join(out, 'profiles', profile.id + '.json'), profile);
 write(join(out, 'racing-canvases.json'), canvases);
+write(join(out, 'racing-programs.json'), indicators);
 for (const plugin of plugins) {
   const dest = join(out, 'plugins', plugin),
     src = join(od, 'plugins', plugin);
@@ -193,7 +195,6 @@ for (const plugin of plugins) {
       write(file, simkit.hubManifest(read(file)));
     }
     if (plugin === wave) require('./wave-link.cjs')(dest);
-    if (plugin === 'com.kylemcd.programs.sdPlugin') require('./programs.cjs')(dest, controls);
     if (plugin === 'com.barraider.windowsmover.sdPlugin') {
       const mf = join(dest, 'manifest.json'),
         m = read(mf);
@@ -214,6 +215,7 @@ for (const plugin of plugins) {
   if (fs.existsSync(settings) && (process.argv.includes('--standalone') || !fs.existsSync(join(hub, rel))))
     write(join(out, rel), read(settings));
 }
+write(join(out, 'profiles', profile.id + '.json'), profile);
 console.log({
   pages: ordered.length,
   keys: Object.keys(controls).filter((x) => x.includes('keys.')).length,
