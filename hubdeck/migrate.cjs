@@ -1,4 +1,5 @@
 'use strict';
+const simkit = require('./simkit.cjs');
 // Read an installed OpenDeck layout. Output contains private settings, never put it in Git.
 const fs = require('node:fs'),
   path = require('node:path'),
@@ -160,9 +161,12 @@ for (const [kind, prefix] of [
   const dev = device(prefix, 'Wave Link.json');
   sliders(prefix).forEach((s, i) => {
     const rgb = lights.fixedLights[dev + '/' + i] || lights.channelColors[s.settings.targetId];
-    const look = kind === 'rollers' ? {} : { led: hex(rgb || [220, 220, 220]) };
+    const color = rgb || [220, 220, 220];
+    const scale = kind === 'faders' ? 255 / Math.max(1, ...color) : 1;
+    const look = kind === 'rollers' ? {} : { led: hex(color.map((v) => Math.round(v * scale))) };
     const b = convert(s, look);
-    if (b.params.pageDialReadout) b.params.pageDialReadout = false;
+    if (kind === 'knobs') simkit.upgradeKnob(b);
+    if (b.action === simkit.dial || b.params.pageDialReadout) b.params.pageDialReadout = false;
     controls[kind + '.' + i] = b;
   });
 }
@@ -184,6 +188,10 @@ for (const plugin of plugins) {
         dest,
       ]);
     }
+    if (plugin === simkit.folder) {
+      const file = join(dest, 'manifest.json');
+      write(file, simkit.hubManifest(read(file)));
+    }
     if (plugin === wave) require('./wave-link.cjs')(dest);
     if (plugin === 'com.kylemcd.programs.sdPlugin') require('./programs.cjs')(dest, controls);
     if (plugin === 'com.barraider.windowsmover.sdPlugin') {
@@ -193,6 +201,13 @@ for (const plugin of plugins) {
         m.CodePathWin = m.CodePath + '.exe';
       write(mf, m);
     }
+  }
+  if (plugin === simkit.folder) {
+    const dir = fs.existsSync(dest) ? dest : join(hub, 'plugins', plugin);
+    const m = read(join(dir, 'manifest.json'));
+    simkit.checkPlugin(m);
+    assert(fs.existsSync(join(dir, m.CodePathWin)), 'Missing Sim Kit runtime');
+    continue; // HubDeck manages its own Sim Kit connection.
   }
   const settings = join(od, 'settings', plugin + '.json'),
     rel = join('plugin-settings', plugin.slice(0, -9) + '.json');

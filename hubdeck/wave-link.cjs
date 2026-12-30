@@ -17,16 +17,21 @@ module.exports = function adapt(dir) {
     [
       'function renderControl(instance) {',
       `function renderControl(instance) {
-  // The hardware belongs to HubDeck. Send only changes in peak brightness.
+  // Keep the fader colors visible at full brightness, even on silent channels.
   if (instance.context.startsWith('faders.')) {
     let color=null;
     if(waveState) {
       try {
         const type=actionType(instance.action);
         const target=resolveWaveLinkTarget(waveState,type,instance.settings);
-        const peak=target.isMuted?0:Math.max(0,Math.min(1,readMeter(type,target)||0));
-        const level=(26+229*Math.sqrt(peak))/255;
-        color='#'+getMasterhubReadoutColor(target).map(v=>Math.round(v*level).toString(16).padStart(2,'0')).join('');
+        const rgb=getMasterhubReadoutColor(target);
+        const max=Math.max(1,...rgb);
+        // Only the microphone follows speech. Hold across short pauses between words.
+        const mic=type==='channel' && (target.channelId?.startsWith('{0.0.1.') || /^microphone$/i.test(target.name));
+        const now=Date.now();
+        if(mic && !target.isMuted && readMeter(type,target)>=0.02) instance.micLitUntil=now+400;
+        const gain=mic && (target.isMuted || !(instance.micLitUntil>now)) ? 0.4 : 1;
+        color='#'+rgb.map(v=>Math.round(v*255*gain/max).toString(16).padStart(2,'0')).join('');
       } catch { /* disconnected targets revert to the configured color */ }
     }
     if(lastDisplays.get(instance.context)!==color){

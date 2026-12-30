@@ -1,4 +1,5 @@
 'use strict';
+const simkit = require('./simkit.cjs');
 const assert = require('node:assert/strict'),
   fs = require('node:fs'),
   path = require('node:path');
@@ -44,6 +45,20 @@ function verify(binding) {
 }
 Object.values(b).forEach(verify);
 assert.equal(actions.size, 11);
+const plugin = 'plugins/' + simkit.folder;
+const manifest = load(plugin + '/manifest.json');
+simkit.checkPlugin(manifest);
+assert.ok(fs.existsSync(path.join(root, plugin, manifest.CodePathWin)));
+for (const index of [0, 2]) {
+  const knob = b['knobs.' + index];
+  assert.equal(knob.action, simkit.dial);
+  assert.equal(knob.params.pageDialReadout, false);
+}
+assert.equal(b['knobs.0'].params.action, 'lighting.brightness');
+assert.equal(b['knobs.0'].params.dialPress, 'action');
+assert.equal(b['knobs.2'].params.action, 'iracing.ffb-increase');
+assert.equal(b['knobs.2'].params.ffbReadout, 'strength');
+assert.equal(b['knobs.2'].params.simhubRole, 'FFB Increase');
 assert.equal(b['knobs.0'].params.brightnessOperation, 'increase');
 assert.equal(b['knobs.0'].params.value, 5);
 assert.equal(b['knobs.2'].params.dialPress, 'readout');

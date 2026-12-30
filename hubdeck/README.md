@@ -8,6 +8,14 @@ Turn the large dial to cycle through Racing, Streaming, Audio, Replay, Programs 
 
 The blue knob adjusts the configured Sim Kit light in five-point steps and toggles power on press. Green controls AMPDeck+ playback. Yellow adjusts FFB through the two existing SimHub roles and shows strength on press. The big dial shows encoder pictures for three seconds, then restores the active song or page icon. The five Wave Link faders use absolute positions. Two roller bindings adjust the saved mixes when their module is attached.
 
+## Sim Kit and fader lighting
+
+This layout was tested with Sim Kit 0.7.20 and the official 0.2.73.0 plugin. Update the OpenDeck plugin in Sim Kit before converting. If HubDeck already has Sim Kit, update that integration too. The converter checks for the native Windows runtime and Dial action. It preserves existing Dial settings and upgrades legacy brightness and FFB knobs. HubDeck handles the large screen directly, so the converter turns off the OpenDeck page readout for these bindings.
+
+For a new plugin directory the converter stages the official OpenDeck files with the same manifest adjustment as Sim Kit’s HubDeck installer. It drops the Node.js declaration so HubDeck starts the Windows runtime directly. Manage subsequent updates in Sim Kit’s HubDeck integration.
+
+The host restores the fader module’s hardware brightness to 100% when it connects. Wave Link keeps Game, Chat, Music and Browser at full color intensity. The microphone rests at 40% when quiet or muted and lights fully at a meter level of 0.02 or higher. It holds for 400 ms between words. These settings only affect the LEDs.
+
 ## Rebuild
 
 Use PowerShell 7, Git, Node 22 or newer, pnpm, stable Rust with the Windows MSVC toolchain, Visual Studio C++ build tools, and WebView2. The patch targets [HubDeck v1.0.1](https://github.com/Przemotar/hubdeck/tree/v1.0.1), revision 2eb437976b916914c727b57890177f25ce053ac3. Upstream is dual-licensed MIT or Apache-2.0. Keep its notices and licenses with distributions. The setup repository stores the local patch and conversion code. Obtain the application and third-party plugins separately.
@@ -45,6 +53,8 @@ Installation pins Racing Desk and sets it as home. Unpin it to use automatic app
 A stock update replaces the patched host. Rebase the patch onto the new version and retest the dial and faders before replacing it. To roll back, quit HubDeck, save the current data folder under another name, restore the backed-up executable and data folder, then select one deck application for startup.
 
 ## Checks
+
+Run `node --test simkit.test.cjs` from this directory. After installation, check the light in both directions and press the FFB knob with the simulator disconnected. Expect “NO SIM” and then the previous page. Check the microphone LED while speaking and muted. If all five colors seem dim, check the fader module’s brightness in HubDeck diagnostics. Five hexadecimal `64` values mean 100% on all five channels.
 
 Run `cargo test --locked -p hubdeck --lib --release --features tauri/custom-protocol` from the patched source. The local verifier checks the original layout counts, page links, plugin actions, app launch steps and knob settings. It does not operate external services. Check live audio, SimHub, recording, streaming and account integrations separately.
 

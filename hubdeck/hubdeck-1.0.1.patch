@@ -12,7 +12,7 @@ index e38ffbf..e30972f 100644
              icon: "folder",
          },
 diff --git a/app/src-tauri/src/engine/mod.rs b/app/src-tauri/src/engine/mod.rs
-index 3c75a8f..1c35d33 100644
+index 3c75a8f..0376b31 100644
 --- a/app/src-tauri/src/engine/mod.rs
 +++ b/app/src-tauri/src/engine/mod.rs
 @@ -32,6 +32,7 @@ pub mod demo;
@@ -140,7 +140,19 @@ index 3c75a8f..1c35d33 100644
              self.plugin_looks.remove(&gone);
          }
          plugins::set_titles(titles);
-@@ -6288,12 +6341,17 @@ impl Worker {
+@@ -5871,6 +5924,11 @@ impl Worker {
+             };
+             let kind = module.kind();
+             let mut reports = Vec::new();
++            // A previous host can leave all five hardware gains at 10%. HubDeck
++            // already dims via RGB, so restore unity once per fader attachment.
++            if before.is_none() && kind == mh_protocol::ModuleKind::Faders {
++                reports.extend(report::led_brightness(kind, LedTarget::All, 100));
++            }
+             match &wanted {
+                 None => reports.extend(report::led_mode(kind, LedTarget::All, LedMode::Rainbow, false)),
+                 Some(lights) => reports.extend(leds_reports(kind, lights, before.flatten().as_ref())),
+@@ -6288,12 +6346,17 @@ impl Worker {
              let calibration = self.lock().calibration.clone();
              let game = self.arcade.as_ref().map(|a| a.screen(Instant::now()).dial);
              let mut mochi: Option<(mochi::Plan, String)> = None;
