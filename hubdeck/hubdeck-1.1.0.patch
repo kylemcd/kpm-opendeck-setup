@@ -1,5 +1,44 @@
+diff --git a/app/src-tauri/src/engine/faces.rs b/app/src-tauri/src/engine/faces.rs
+index 24ad3a2..4b95f38 100644
+--- a/app/src-tauri/src/engine/faces.rs
++++ b/app/src-tauri/src/engine/faces.rs
+@@ -140,7 +140,8 @@ fn tick(r1: f32, r2: f32, a: f32, stroke: &str, opacity: f32, w: f32) -> String
+ }
+ 
+ /// A volume or any other level of 0..=1, with its icon under it; `muted`: grey-red, the crossed speaker.
+-pub fn level(look: &Look, v: f32, caption: &str, icon: Option<(&str, &str)>, muted: Option<&str>, h: f32, rotation: i32) -> String {
++#[allow(clippy::too_many_arguments)]
++pub fn level_readout(look: &Look, v: f32, caption: &str, icon: Option<(&str, &str)>, muted: Option<&str>, h: f32, rotation: i32, reading: Option<&str>) -> String {
+     let (from, to, r, w) = (-135.0, 135.0, 101.0, 11.0);
+     let v = v.clamp(0.0, 1.0);
+     let mut body = track(r, from, to, w);
+@@ -151,7 +152,12 @@ pub fn level(look: &Look, v: f32, caption: &str, icon: Option<(&str, &str)>, mut
+         return face(look, 350.0, 0.30, &body, rotation);
+     }
+     body += &tube(r, from, from + (to - from) * v, h, h + 34.0, w);
+-    body += &t(C, 139.0, 76.0, WHITE, 500, &format!("{}", (v * 100.0).round() as i32));
++    if let Some(text) = reading {
++        let size = (260.0 / text.chars().count().max(4) as f32).min(65.0);
++        body += &t(C, 113.0 + 0.34 * size, size, WHITE, 500, text);
++    } else {
++        body += &t(C, 139.0, 76.0, WHITE, 500, &format!("{}", (v * 100.0).round() as i32));
++    }
+     body += &line(168.0, 18.0, DIM, 600, 34.0, caption);
+     if let Some((name, tone)) = icon {
+         body += &solid_mark(name, C - 15.5, 193.0, 31.0, tone);
+@@ -648,8 +654,8 @@ mod tests {
+         let look = Look::default();
+         let long = "A very long name of something that never ends";
+         for svg in [
+-            level(&look, 1.0, long, Some(("volume-2", "#79d9ec")), None, 190.0, 0),
+-            level(&look, 0.0, long, None, Some("muted"), 190.0, 0),
++            level_readout(&look, 1.0, long, Some(("volume-2", "#79d9ec")), None, 190.0, 0, None),
++            level_readout(&look, 0.0, long, None, Some("muted"), 190.0, 0, None),
+             load(&look, Some(1.0), long, Some(long), &[], 200.0, 90),
+             load(&look, None, "CPU", None, &[], 200.0, 0),
+             heat(&look, Some(104.0), long, false, 0),
 diff --git a/app/src-tauri/src/engine/mod.rs b/app/src-tauri/src/engine/mod.rs
-index 68a5a72..dd15211 100644
+index 68a5a72..68a2974 100644
 --- a/app/src-tauri/src/engine/mod.rs
 +++ b/app/src-tauri/src/engine/mod.rs
 @@ -35,6 +35,7 @@ pub mod demo;
@@ -110,7 +149,7 @@ index 68a5a72..dd15211 100644
                              let look = match pair {
                                  Some((first, second)) => Look { pair: Some((first, second, state == Some(true))), ..look },
                                  None => look,
-@@ -5173,6 +5214,28 @@ impl Worker {
+@@ -5173,6 +5214,29 @@ impl Worker {
          }
      }
  
@@ -124,9 +163,10 @@ index 68a5a72..dd15211 100644
 +        let at = Instant::now();
 +        let (value, caption) = if ffb {
 +            let reading = if text.trim().is_empty() { "NO SIM".to_string() } else { text };
-+            let v = reading.split_whitespace().next().and_then(|v| v.replace(',', ".").parse::<f32>().ok()).unwrap_or(0.0);
++            let number = reading.trim().trim_end_matches("Nm").trim().replace(',', ".").parse::<f32>().ok().filter(|n| n.is_finite());
++            let v = number.unwrap_or(0.0);
 +            let name = if reading.contains("Nm") { "FFB Nm" } else { "FFB strength" };
-+            self.racing.reading = Some((at, reading.trim_end_matches(" Nm").to_string()));
++            self.racing.reading = Some((at, number.map_or(reading, |n| format!("{n:.1}"))));
 +            (Some((v / 100.0).clamp(0.0, 1.0)), name.to_owned())
 +        } else {
 +            (level, if label.is_empty() { "Brightness".into() } else { label })
@@ -139,7 +179,7 @@ index 68a5a72..dd15211 100644
      fn on_plugin(&mut self, plugin: &str, m: serde_json::Value) {
          let context = m["context"].as_str().or(m["control"].as_str()).unwrap_or("").to_string();
          let mut look = self.plugin_looks.get(&context).cloned().unwrap_or_default();
-@@ -5232,13 +5295,20 @@ impl Worker {
+@@ -5232,13 +5296,20 @@ impl Worker {
                  // knobs have no screen: what they set shows on the dial, but only while they are turned
                  // or pressed (a song's clock ticking on a knob must not take the dial)
                  let dial = if self.several() { context.starts_with("dial") } else { context == "dial" || context.ends_with("/dial") };
@@ -167,7 +207,7 @@ index 68a5a72..dd15211 100644
                  }
                  self.dial_dirty = true;
              }
-@@ -5376,6 +5446,13 @@ impl Worker {
+@@ -5376,6 +5447,13 @@ impl Worker {
                      now.insert(own(id), rules::apply(b.look_for(None), &at).0);
                  }
              }
@@ -181,7 +221,7 @@ index 68a5a72..dd15211 100644
          }
          let mut sent = LIVE_LOOKS.lock().unwrap_or_else(|e| e.into_inner());
          if sent.0 != id || sent.1 != now {
-@@ -5409,7 +5486,14 @@ impl Worker {
+@@ -5409,7 +5487,14 @@ impl Worker {
                      Some((pg, _)) => page.as_deref() == Some(pg),
                      None => !(base.starts_with("keys.") && page.is_some()),
                  };
@@ -197,7 +237,7 @@ index 68a5a72..dd15211 100644
                      now.insert(id.clone(), (plugin.to_string(), action.to_string(), b.params.clone()));
                      if sdplugins::is_sd_action(&b.action) {
                          titles.insert(id.clone(), (plugin.to_string(), action.to_string(), b.params.clone(), sdplugins::title_of(&b.action, b.look.label.as_deref())));
-@@ -5419,6 +5503,10 @@ impl Worker {
+@@ -5419,6 +5504,10 @@ impl Worker {
          }
          // what a plugin set on a control that now shows something else is gone with it
          for gone in plugins::set_visible(now) {
@@ -208,7 +248,7 @@ index 68a5a72..dd15211 100644
              self.plugin_looks.remove(&gone);
          }
          plugins::set_titles(titles);
-@@ -6603,6 +6691,11 @@ impl Worker {
+@@ -6603,6 +6692,11 @@ impl Worker {
              };
              let kind = module.kind();
              let mut reports = Vec::new();
@@ -220,7 +260,7 @@ index 68a5a72..dd15211 100644
              match &wanted {
                  None => reports.extend(report::led_mode(kind, LedTarget::All, LedMode::Rainbow, false)),
                  Some(lights) => reports.extend(leds_reports(kind, lights, before.flatten().as_ref())),
-@@ -7043,12 +7136,19 @@ impl Worker {
+@@ -7043,12 +7137,19 @@ impl Worker {
              let calibration = self.lock().calibration.clone();
              let game = self.arcade.as_ref().filter(|_| !several || main).map(|a| a.screen(Instant::now()).dial);
              let mut mochi: Option<(mochi::Plan, String)> = None;
@@ -242,10 +282,10 @@ index 68a5a72..dd15211 100644
                      let (v, main, title) = sd_face.clone().expect("checked");
 diff --git a/app/src-tauri/src/engine/racing.rs b/app/src-tauri/src/engine/racing.rs
 new file mode 100644
-index 0000000..8e3f80d
+index 0000000..8123569
 --- /dev/null
 +++ b/app/src-tauri/src/engine/racing.rs
-@@ -0,0 +1,156 @@
+@@ -0,0 +1,166 @@
 +use super::images;
 +use serde_json::Value;
 +use std::path::Path;
@@ -394,6 +434,16 @@ index 0000000..8e3f80d
 +mod tests {
 +    use super::*;
 +    #[test]
++    fn plain_ffb_keeps_tenths_while_brightness_stays_whole() {
++        use super::super::{Look, render};
++        let look = Look::default();
++        for reading in ["12.7", "12.0", "NO SIM"] {
++            let svg = render::dial_readout_svg(&look, Some((Some(0.127), "FFB strength")), 0, Some(reading));
++            assert!(svg.contains(reading));
++        }
++        assert!(render::dial_svg(&look, Some((Some(0.4), "Brightness")), 0).contains(">40<"));
++    }
++    #[test]
 +    fn nested_pages_wrap() {
 +        let p = serde_json::json!({"dialPages":["","stream","audio"],"parents":{"extras":"","levels":"stream"}});
 +        assert_eq!(navigate(&p, "extras", -1).unwrap(), "audio");
@@ -402,6 +452,30 @@ index 0000000..8e3f80d
 +        assert_eq!(navigate(&Value::Null, "", 1), None);
 +    }
 +}
+diff --git a/app/src-tauri/src/engine/render/dials.rs b/app/src-tauri/src/engine/render/dials.rs
+index bcfc268..2ea0539 100644
+--- a/app/src-tauri/src/engine/render/dials.rs
++++ b/app/src-tauri/src/engine/render/dials.rs
+@@ -18,6 +18,10 @@ pub fn calibration_dial_svg(name: &str, value: f32, step: usize, steps: usize, r
+ /// Dial screen: the binding's icon and label, or a value ring with a number while something is
+ /// being turned (`value` 0.0..=1.0, `caption` under it).
+ pub fn dial_svg(look: &Look, value: Option<(Option<f32>, &str)>, rotation: i32) -> String {
++    dial_readout_svg(look, value, rotation, None)
++}
++
++pub fn dial_readout_svg(look: &Look, value: Option<(Option<f32>, &str)>, rotation: i32, reading: Option<&str>) -> String {
+     use super::super::house::hue;
+     let label = look.label.as_deref().unwrap_or("").trim();
+     let icon_name = look.icon.as_deref().filter(|n| icon_svg(n).is_some());
+@@ -28,7 +32,7 @@ pub fn dial_svg(look: &Look, value: Option<(Option<f32>, &str)>, rotation: i32)
+             // "Music: muted" / "Music: wyciszone": the crossed speaker instead of a 0 (a 0 reads as a volume, not as "off")
+             let muted = caption.rsplit_once(": ").filter(|(_, w)| ["muted", "wyciszone"].contains(&w.to_lowercase().as_str()));
+             let icon = icon_name.map(|n| (n, ic.as_str()));
+-            faces::level(look, v, muted.map_or(caption, |(name, _)| name), icon, muted.map(|(_, word)| word), faces::hue(look, hue::SOUND), rotation)
++            faces::level_readout(look, v, muted.map_or(caption, |(name, _)| name), icon, muted.map(|(_, word)| word), faces::hue(look, hue::SOUND), rotation, reading)
+         }
+         None if !picture_as_icon(look) && look.image.as_deref().and_then(super::super::images::uri).is_some() => {
+             let (s, bg, fg) = (DIAL_PX as f32, color(look.bg.as_ref(), DEFAULT_BG), color(look.fg.as_ref(), DEFAULT_FG));
 diff --git a/app/src-tauri/src/engine/sdplugins.rs b/app/src-tauri/src/engine/sdplugins.rs
 index 9455fca..9f8ceaf 100644
 --- a/app/src-tauri/src/engine/sdplugins.rs
@@ -472,7 +546,7 @@ index abee6ad..ae48def 100644
          body += &name(171.0, 18.0, 1.0);
      }
 diff --git a/app/src-tauri/src/engine/turning.rs b/app/src-tauri/src/engine/turning.rs
-index 1bc5eae..62dd313 100644
+index 1bc5eae..595a9d6 100644
 --- a/app/src-tauri/src/engine/turning.rs
 +++ b/app/src-tauri/src/engine/turning.rs
 @@ -284,18 +284,53 @@ impl Worker {
@@ -538,12 +612,22 @@ index 1bc5eae..62dd313 100644
      }
  
      /// The sources of a monitor.
-@@ -351,7 +386,9 @@ impl Worker {
+@@ -320,8 +355,9 @@ impl Worker {
+     /// The face of a level on the dial `dial`: in steel, or the plain one when that is chosen in Look. `by_hand`: it is turned now.
+     #[allow(clippy::too_many_arguments)]
+     pub(super) fn level_svg(&mut self, dial: &str, look: &Look, value: f32, caption: &str, by_hand: bool, rotation: i32, now: Instant) -> String {
++        let reading = self.racing.reading.as_ref().filter(|(at, _)| by_hand && self.feedback.as_ref().is_some_and(|(_, t)| t == at)).map(|(_, s)| s.as_str());
+         if !self.steel_face() {
+-            return render::dial_svg(look, Some((Some(value), caption)), rotation);
++            return render::dial_readout_svg(look, Some((Some(value), caption)), rotation, reading);
+         }
+         let (name, muted) = who(caption);
+         let value = match self.turning.back {
+@@ -351,7 +387,8 @@ impl Worker {
          self.turning.moves |= soft.moves(now);
          let soft = soft.clone();
          let word = Words::of(&self.lock().store.settings.language).pick("muted", "wyciszone", "ミュート");
 -        steel::level(
-+        let reading = self.racing.reading.as_ref().filter(|(at, _)| by_hand && self.feedback.as_ref().is_some_and(|(_, t)| t == at)).map(|(_, s)| s.as_str());
 +        steel::level_readout(
 +            reading,
              &self.renderer,
