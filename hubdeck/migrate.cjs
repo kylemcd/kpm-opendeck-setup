@@ -54,17 +54,14 @@ const profile = {
 };
 const controls = profile.controls,
   plugins = new Set(),
-  canvases = {},
   parents = {};
 for (const n of ordered) {
   const parent = dial.parents[n] || dial.home;
   parents[pageId(n)] = pageId(parent);
-  canvases[pageId(n)] = dial.canvases[n] || dial.canvases[parent];
-  assert.match(canvases[pageId(n)], /^data:image\/png;base64,/);
 }
 controls.dial = {
-  action: 'core.page',
-  params: { page: '', dialPages: dial.pages.map(pageId), parents },
+  action: 'core.nextPage',
+  params: { dialPages: dial.pages.map(pageId), parents },
   look: {},
 };
 const currentApps = process.argv[3] && !process.argv[3].startsWith('--') ? read(process.argv[3]) : {};
@@ -77,6 +74,12 @@ function resolveProgram(target) {
   return target;
 }
 const indicators = { simkit: ['KPM Sim Kit.exe'] };
+function pluginSource(plugin) {
+  const source = join(od, 'plugins', plugin);
+  if (plugin === simkit.folder && !fs.existsSync(join(source, 'manifest.json')))
+    return join(hub, 'plugins', plugin);
+  return source;
+}
 const launchProgram = require('./programs.cjs')(
   join(od, 'plugins', 'com.kylemcd.programs.sdPlugin'), out, resolveProgram, indicators,
   currentApps['zen.exe'] || (process.env.ProgramFiles && join(process.env.ProgramFiles, 'Zen Browser', 'zen.exe')),
@@ -110,7 +113,7 @@ function convert(key, look = {}) {
   const plugin = key.action.plugin;
   assert(/^[\w.-]+\.sdPlugin$/.test(plugin));
   plugins.add(plugin);
-  const manifest = read(join(od, 'plugins', plugin, 'manifest.json'));
+  const manifest = read(join(pluginSource(plugin), 'manifest.json'));
   assert(
     manifest.Actions.some((a) => a.UUID === uuid),
     'Unknown ' + uuid,
@@ -172,11 +175,12 @@ for (const [kind, prefix] of [
     controls[kind + '.' + i] = b;
   });
 }
+const canvases = require('./page-icons.cjs')(read(join(pluginSource(simkit.folder), 'artwork.json')));
 write(join(out, 'racing-canvases.json'), canvases);
 write(join(out, 'racing-programs.json'), indicators);
 for (const plugin of plugins) {
   const dest = join(out, 'plugins', plugin),
-    src = join(od, 'plugins', plugin);
+    src = pluginSource(plugin);
   if (process.argv.includes('--standalone') || !fs.existsSync(join(hub, 'plugins', plugin))) {
     if (plugin !== 'com.kylemcd.dictation-to-linear.sdPlugin')
       fs.cpSync(src, dest, {
@@ -215,10 +219,13 @@ for (const plugin of plugins) {
   if (fs.existsSync(settings) && (process.argv.includes('--standalone') || !fs.existsSync(join(hub, rel))))
     write(join(out, rel), read(settings));
 }
+Object.assign(controls, require('./program-gestures.cjs')(controls, indicators, hub));
+fs.mkdirSync(join(out, 'helpers'), { recursive: true });
+fs.copyFileSync(join(__dirname, 'close-program.ps1'), join(out, 'helpers', 'close-program.ps1'));
 write(join(out, 'profiles', profile.id + '.json'), profile);
 console.log({
   pages: ordered.length,
-  keys: Object.keys(controls).filter((x) => x.includes('keys.')).length,
+  keys: Object.keys(controls).filter((x) => /keys\.\d+$/.test(x)).length,
   controls: Object.keys(controls).length,
   plugins: [...plugins],
 });

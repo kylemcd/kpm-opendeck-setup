@@ -10,17 +10,22 @@ const p = load('profiles/racing-desk-masterhub.json'),
   dial = b.dial.params;
 const pages = new Set(['', ...p.pages.map((x) => x.id)]);
 const canvases = load('racing-canvases.json');
+assert.equal(new Set([...pages].map(id => canvases[id])).size, 10);
+assert.equal(new Set([...pages].map(id => canvases.marks[id])).size, 10);
 assert.equal(pages.size, 10);
-assert.equal(dial.dialPages.length, 6);
+assert.equal(b.dial.action, 'core.nextPage');
+assert.deepEqual(dial.dialPages, ['', 'rd04', 'rd02', 'rd03', 'rd05', 'rd06']);
 for (const id of pages) {
   assert.ok(dial.dialPages.includes(dial.parents[id]));
   assert.match(canvases[id], /^data:image\/png;base64,/);
+  assert.match(canvases.marks[id], /^data:image\/png;base64,/);
 }
-const keys = Object.keys(b).filter((k) => k.includes('keys.'));
+const keys = Object.keys(b).filter((k) => /keys\.\d+$/.test(k));
 assert.equal(keys.length, 134);
-assert.equal(Object.keys(b).length, 145);
+assert.equal(Object.keys(b).length, 160);
 const actions = new Set();
 function verify(binding) {
+  if (binding === b.dial) return;
   const { action, params } = binding;
   if (action === 'core.multi') {
     assert.ok(params.steps.length);
@@ -43,11 +48,17 @@ function verify(binding) {
   );
   actions.add(plugin);
 }
-Object.values(b).forEach(verify);
+Object.entries(b).filter(([id]) => !id.endsWith(':double')).forEach(([, binding]) => verify(binding));
 assert.equal(actions.size, 10);
 assert.equal(b['rd05/keys.0'].action, 'net.simkit.streamdeck/net.simkit.streamdeck.application');
 const indicators = load('racing-programs.json');
 assert.deepEqual(indicators.simkit, ['KPM Sim Kit.exe']);
+const gestures = require('./program-gestures.cjs')(b, indicators, path.join(process.env.APPDATA, 'dev.hubdeck.app'));
+assert.ok(fs.existsSync(path.join(root, 'helpers', 'close-program.ps1')));
+for (const [id, binding] of Object.entries(gestures)) {
+  assert.equal(b[id].action, binding.action);
+  for (const [name, value] of Object.entries(binding.params)) assert.equal(b[id].params[name], value);
+}
 for (let i = 1; i < 15; i++) {
   const key = b['rd05/keys.' + i];
   assert.equal(key.action, 'core.launch');
