@@ -1,0 +1,635 @@
+diff --git a/app/src-tauri/src/engine/faces.rs b/app/src-tauri/src/engine/faces.rs
+index 24ad3a2..4b95f38 100644
+--- a/app/src-tauri/src/engine/faces.rs
++++ b/app/src-tauri/src/engine/faces.rs
+@@ -140,7 +140,8 @@ fn tick(r1: f32, r2: f32, a: f32, stroke: &str, opacity: f32, w: f32) -> String
+ }
+ 
+ /// A volume or any other level of 0..=1, with its icon under it; `muted`: grey-red, the crossed speaker.
+-pub fn level(look: &Look, v: f32, caption: &str, icon: Option<(&str, &str)>, muted: Option<&str>, h: f32, rotation: i32) -> String {
++#[allow(clippy::too_many_arguments)]
++pub fn level_readout(look: &Look, v: f32, caption: &str, icon: Option<(&str, &str)>, muted: Option<&str>, h: f32, rotation: i32, reading: Option<&str>) -> String {
+     let (from, to, r, w) = (-135.0, 135.0, 101.0, 11.0);
+     let v = v.clamp(0.0, 1.0);
+     let mut body = track(r, from, to, w);
+@@ -151,7 +152,12 @@ pub fn level(look: &Look, v: f32, caption: &str, icon: Option<(&str, &str)>, mut
+         return face(look, 350.0, 0.30, &body, rotation);
+     }
+     body += &tube(r, from, from + (to - from) * v, h, h + 34.0, w);
+-    body += &t(C, 139.0, 76.0, WHITE, 500, &format!("{}", (v * 100.0).round() as i32));
++    if let Some(text) = reading {
++        let size = (260.0 / text.chars().count().max(4) as f32).min(65.0);
++        body += &t(C, 113.0 + 0.34 * size, size, WHITE, 500, text);
++    } else {
++        body += &t(C, 139.0, 76.0, WHITE, 500, &format!("{}", (v * 100.0).round() as i32));
++    }
+     body += &line(168.0, 18.0, DIM, 600, 34.0, caption);
+     if let Some((name, tone)) = icon {
+         body += &solid_mark(name, C - 15.5, 193.0, 31.0, tone);
+@@ -648,8 +654,8 @@ mod tests {
+         let look = Look::default();
+         let long = "A very long name of something that never ends";
+         for svg in [
+-            level(&look, 1.0, long, Some(("volume-2", "#79d9ec")), None, 190.0, 0),
+-            level(&look, 0.0, long, None, Some("muted"), 190.0, 0),
++            level_readout(&look, 1.0, long, Some(("volume-2", "#79d9ec")), None, 190.0, 0, None),
++            level_readout(&look, 0.0, long, None, Some("muted"), 190.0, 0, None),
+             load(&look, Some(1.0), long, Some(long), &[], 200.0, 90),
+             load(&look, None, "CPU", None, &[], 200.0, 0),
+             heat(&look, Some(104.0), long, false, 0),
+diff --git a/app/src-tauri/src/engine/mod.rs b/app/src-tauri/src/engine/mod.rs
+index 75247d8..ed9f686 100644
+--- a/app/src-tauri/src/engine/mod.rs
++++ b/app/src-tauri/src/engine/mod.rs
+@@ -35,6 +35,7 @@ pub mod demo;
+ pub mod desks;
+ pub mod diagnostics;
+ mod dialscene;
++mod racing;
+ pub mod doctor;
+ pub mod elevated;
+ pub(crate) mod exec;
+@@ -1260,6 +1261,8 @@ impl Engine {
+             renderer: Renderer::default(),
+             sent: HashMap::new(),
+             feedback: None,
++            racing: racing::Dial::load(data_dir),
++            programs: racing::Programs::load(data_dir),
+             slot_table: parse_slot_table(),
+             dial_dirty: true,
+             scenes: vec![scenes::Scene::new()],
+@@ -2525,6 +2528,8 @@ struct Worker {
+     /// Last SVG sent per screen, so unchanged keys are not re-sent.
+     sent: HashMap<String, String>,
+     feedback: Option<(Feedback, Instant)>,
++    racing: racing::Dial,
++    programs: racing::Programs,
+     slot_table: HashMap<String, i32>,
+     /// Every dial is to be drawn.
+     dial_dirty: bool,
+@@ -3172,6 +3177,13 @@ impl Worker {
+                 self.feedback = None;
+                 self.dial_dirty = true;
+             }
++            let page_dial = self.lock().on_hub(0).and_then(|p|p.controls.get("dial")).is_some_and(|b| b.params.get("dialPages").is_some());
++            if self.racing.tick(&self.data_dir,page_dial) {self.dial_dirty=true;}
++            let show_programs = {
++                let s = self.lock();
++                s.of(0).page.as_deref() == Some("rd05") && s.of(0).active.as_deref() == Some("racing-desk-masterhub")
++            };
++            if self.programs.tick(show_programs) { self.redraw_keys(); }
+             // only the newest dial state is drawn, at most every DIAL_FRAME
+             // games animate the dial at up to 30 fps
+             if std::mem::take(&mut self.dial_dirty) {
+@@ -3745,6 +3757,13 @@ impl Worker {
+     /// A step of a multi-action or a switch. What works on the deck itself (the open windows, a desk) has no control of its own
+     /// here: such a step came to nothing (found 2026-12-22).
+     fn run_step(&mut self, step: &Binding) {
++        if plugins::is_plugin_action(&step.action) {
++            let context=format!("multi-action/keys.{}",self.scheduled.len());
++            for down in [true,false] {
++                plugins::input(&step.action,&context,&step.params,InputEvent::Press(down),false);
++            }
++            return;
++        }
+         let on_deck = sheet::is(&step.action) || [hush::ACTION, crank::ACTION, desks::ACTION].contains(&step.action.as_str());
+         if on_deck {
+             self.fire_binding("multi-action", step, InputEvent::Press(true));
+@@ -3841,6 +3860,16 @@ impl Worker {
+             return;
+         }
+         if plugins::is_plugin_action(&binding.action) {
++            if id.starts_with("knobs.") && matches!(event, InputEvent::Turn(_) | InputEvent::Press(true)) {
++                self.racing.last_knob = Some(id.to_string());
++                self.turning.felt(event);
++                self.turning.comes_back(None);
++                self.feedback_look = Some(binding.look.clone());
++                if binding.action.starts_with("net.simkit.streamdeck/") {
++                    let cached = self.plugin_looks.get(id).and_then(|l| l.feedback.clone()).unwrap_or_default();
++                    self.simkit_level(binding, cached);
++                }
++            }
+             plugins::input(&binding.action, id, &binding.params, event, binding.swap_turns);
+             // a Stream Deck two-state action flips on key-up, as Stream Deck does
+             if event == InputEvent::Press(false)
+@@ -4012,7 +4041,13 @@ impl Worker {
+         match result {
+             Ok(out) => {
+                 if let Some(page) = out.page {
+-                    let page = if page == exec::NEXT_PAGE || page == exec::PREVIOUS_PAGE { self.page_beside(hub, page == exec::NEXT_PAGE) } else { (!page.is_empty()).then_some(page) };
++                    let page = if id == "dial" && binding.action == "core.nextPage" && binding.params.get("dialPages").is_some() {
++                        let current = self.lock().of(hub).page.clone().unwrap_or_default();
++                        match event {
++                            InputEvent::Turn(ticks) => racing::navigate(&binding.params, &current, ticks).filter(|p| !p.is_empty()),
++                            _ => None,
++                        }
++                    } else if page == exec::NEXT_PAGE || page == exec::PREVIOUS_PAGE { self.page_beside(hub, page == exec::NEXT_PAGE) } else { (!page.is_empty()).then_some(page) };
+                     self.show_page(hub, page);
+                     // a turn passes page after page: the dial says where the hand is, as with profiles
+                     if let InputEvent::Turn(d) = event {
+@@ -4225,6 +4260,9 @@ impl Worker {
+             }
+             s.of_mut(hub).page = page;
+         }
++        self.racing.page_since=Some(Instant::now());
++        self.feedback = None;
++        self.dial_dirty=true;
+         self.gestures.clear();
+         self.next_page_came();
+         self.watch_live();
+@@ -4450,7 +4488,10 @@ impl Worker {
+                             let pair = audio_pair(b);
+                             let shown_state = if sdplugins::is_sd_action(&b.action) || pair.is_some() { None } else { state };
+                             let look = self.plugin_look(&id, self.now_playing_look(b, b.look_for(shown_state)));
+-                            let look = self.joystick_look(b, self.sd_look(&id, b, look));
++                            let mut look = self.joystick_look(b, self.sd_look(&id, b, look));
++                            if profile.as_ref().is_some_and(|p| p.id == "racing-desk-masterhub") {
++                                self.programs.mark(&id, b, &mut look);
++                            }
+                             let look = match pair {
+                                 Some((first, second)) => Look { pair: Some((first, second, state == Some(true))), ..look },
+                                 None => look,
+@@ -5182,6 +5223,29 @@ impl Worker {
+         }
+     }
+ 
++    fn simkit_level(&mut self, binding: &Binding, data: (Option<f32>, String, String)) {
++        let (level, text, label) = data;
++        let ffb = binding.params["action"].as_str().is_some_and(|a| a.starts_with("iracing.ffb-"));
++        if !ffb && level.is_none() { return; }
++        let mut look = binding.look.clone();
++        look.icon_color = look.icon_color.or_else(|| look.led.clone());
++        look.icon = Some(if ffb { "gauge" } else { "sun" }.into());
++        let at = Instant::now();
++        let (value, caption) = if ffb {
++            let reading = if text.trim().is_empty() { "NO SIM".to_string() } else { text };
++            let number = reading.trim().trim_end_matches("Nm").trim().replace(',', ".").parse::<f32>().ok().filter(|n| n.is_finite());
++            let v = number.unwrap_or(0.0);
++            let name = if reading.contains("Nm") { "FFB Nm" } else { "FFB strength" };
++            self.racing.reading = Some((at, number.map_or(reading, |n| format!("{n:.1}"))));
++            (Some((v / 100.0).clamp(0.0, 1.0)), name.to_owned())
++        } else {
++            (level, if label.is_empty() { "Brightness".into() } else { label })
++        };
++        self.feedback = Some((Feedback { value, caption }, at));
++        self.feedback_look = Some(look);
++        self.dial_dirty = true;
++    }
++
+     fn on_plugin(&mut self, plugin: &str, m: serde_json::Value) {
+         let context = m["context"].as_str().or(m["control"].as_str()).unwrap_or("").to_string();
+         let mut look = self.plugin_looks.get(&context).cloned().unwrap_or_default();
+@@ -5241,13 +5305,20 @@ impl Worker {
+                 // knobs have no screen: what they set shows on the dial, but only while they are turned
+                 // or pressed (a song's clock ticking on a knob must not take the dial)
+                 let dial = if self.several() { context.starts_with("dial") } else { context == "dial" || context.ends_with("/dial") };
+-                if !dial && sdplugins::touched_lately(&context) {
+-                    let (v, main, t) = look.feedback.clone().unwrap_or_default();
+-                    // the user's own label for the knob names it on the dial ("Spotify 45%")
+-                    let own = self.lock().binding(&context).and_then(|b| b.look.label.clone()).filter(|l| !l.trim().is_empty());
+-                    let t = own.unwrap_or(t);
+-                    let caption = [t, main].into_iter().filter(|x| !x.is_empty()).collect::<Vec<_>>().join(" ");
+-                    self.feedback = Some((Feedback { value: v, caption }, Instant::now()));
++                if !dial && sdplugins::touched_lately(&context)
++                    && (!context.starts_with("knobs.") || self.racing.last_knob.as_deref() == Some(context.as_str())) {
++                    let data = look.feedback.clone().unwrap_or_default();
++                    let binding = self.lock().binding(&context).cloned();
++                    if let Some(b) = binding.as_ref().filter(|b| b.action == "net.simkit.streamdeck/net.simkit.streamdeck.dial") {
++                        self.simkit_level(b, data);
++                    } else {
++                        let (v, main, title) = data;
++                        let title = binding.and_then(|b| b.look.label).filter(|t| !t.trim().is_empty()).unwrap_or(title);
++                        let caption = [title, main].into_iter().filter(|x| !x.is_empty()).collect::<Vec<_>>().join(" ");
++                        if v.is_some() || !caption.trim().is_empty() {
++                            self.feedback = Some((Feedback { value: v, caption }, Instant::now()));
++                        }
++                    }
+                 }
+                 self.dial_dirty = true;
+             }
+@@ -5385,6 +5456,13 @@ impl Worker {
+                     now.insert(own(id), rules::apply(b.look_for(None), &at).0);
+                 }
+             }
++            if p.id == "racing-desk-masterhub" {
++                for (key, b) in p.controls.iter().filter(|(k, _)| k.starts_with("rd05/keys.")) {
++                    let mut look = now.get(key).cloned().unwrap_or_else(|| b.look_for(None));
++                    self.programs.mark(key, b, &mut look);
++                    if look.badge.is_some() { now.insert(key.clone(), look); }
++                }
++            }
+         }
+         let mut sent = LIVE_LOOKS.lock().unwrap_or_else(|e| e.into_inner());
+         if sent.0 != id || sent.1 != now {
+@@ -5418,7 +5496,14 @@ impl Worker {
+                     Some((pg, _)) => page.as_deref() == Some(pg),
+                     None => !(base.starts_with("keys.") && page.is_some()),
+                 };
+-                if let (true, Some((plugin, action))) = (on_page, b.action.split_once('/')) {
++                // Racing Desk uses page-qualified contexts. Keep Sim Kit's dynamic
++                // key images subscribed while the profile is active so a page turn
++                // never discards them and falls back to the generic TIRES picture.
++                let keep_icon = p.id == "racing-desk-masterhub"
++                    && b.action == "net.simkit.streamdeck/net.simkit.streamdeck.control"
++                    && base.rsplit('/').next().is_some_and(|key| key.starts_with("keys."))
++                    && id == base;
++                if let (true, Some((plugin, action))) = (on_page || keep_icon, b.action.split_once('/')) {
+                     now.insert(id.clone(), (plugin.to_string(), action.to_string(), b.params.clone()));
+                     if sdplugins::is_sd_action(&b.action) {
+                         titles.insert(id.clone(), (plugin.to_string(), action.to_string(), b.params.clone(), sdplugins::title_of(&b.action, b.look.label.as_deref())));
+@@ -5428,6 +5513,10 @@ impl Worker {
+         }
+         // what a plugin set on a control that now shows something else is gone with it
+         for gone in plugins::set_visible(now) {
++            if self.plugin_leds.get(&gone).is_some_and(|(_,owner)|owner=="com.kylemcd.wavelink") {
++                self.plugin_leds.remove(&gone);
++                self.update_leds();
++            }
+             self.plugin_looks.remove(&gone);
+         }
+         plugins::set_titles(titles);
+@@ -6612,6 +6701,11 @@ impl Worker {
+             };
+             let kind = module.kind();
+             let mut reports = Vec::new();
++            // A previous host can leave all five hardware gains at 10%. HubDeck
++            // already dims via RGB, so restore unity once per fader attachment.
++            if before.is_none() && kind == mh_protocol::ModuleKind::Faders {
++                reports.extend(report::led_brightness(kind, LedTarget::All, 100));
++            }
+             match &wanted {
+                 None => reports.extend(report::led_mode(kind, LedTarget::All, LedMode::Rainbow, false)),
+                 Some(lights) => reports.extend(leds_reports(kind, lights, before.flatten().as_ref())),
+@@ -7052,12 +7146,19 @@ impl Worker {
+             let calibration = self.lock().calibration.clone();
+             let game = self.arcade.as_ref().filter(|_| !several || main).map(|a| a.screen(Instant::now()).dial);
+             let mut mochi: Option<(mochi::Plan, String)> = None;
++            let racing_page=self.lock().of(hub).page.clone().unwrap_or_default();
++            let page_pic=binding.and_then(|b|self.racing.picture(&b.params,&racing_page));
+             let svg = match (calibration, game) {
+                 (None, Some(body)) => render::dial_body_svg(&body, rotation),
+                 (Some(c), _) => {
+                     let (_, name) = render::GEOMETRY_PARAMS[c.selected];
+                     render::calibration_dial_svg(name, c.geometry.get(c.selected), c.selected + 1, render::GEOMETRY_PARAMS.len(), rotation)
+                 }
++                (None, None) if value.is_none() && page_pic.is_some() => {
++                    let media = self.racing.page_since.is_none() && self.racing.media.is_some();
++                    let resting = if media { None } else { self.resting_page(hub, &look, rotation) };
++                    resting.unwrap_or_else(|| render::dial_body_svg(&format!(r#"<image href="{}" width="240" height="240"/>"#,page_pic.unwrap()),rotation))
++                }
+                 (None, None) if value.is_none() && sd_strip.is_some() => render::strip_dial_svg(sd_strip.as_deref().unwrap_or_default(), rotation),
+                 (None, None) if value.is_none() && sd_face.is_some() => {
+                     let (v, main, title) = sd_face.clone().expect("checked");
+diff --git a/app/src-tauri/src/engine/racing.rs b/app/src-tauri/src/engine/racing.rs
+new file mode 100644
+index 0000000..8123569
+--- /dev/null
++++ b/app/src-tauri/src/engine/racing.rs
+@@ -0,0 +1,166 @@
++use super::images;
++use serde_json::Value;
++use std::path::Path;
++use std::collections::{HashMap, HashSet};
++use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
++
++// Match launch targets, not key positions. Shortcuts can start a differently named process.
++#[derive(Default)]
++pub struct Programs {
++    targets: HashMap<String, Vec<String>>,
++    running: HashSet<String>,
++    next: Option<Instant>,
++    scan: Option<std::thread::JoinHandle<HashSet<String>>>,
++}
++
++impl Programs {
++    pub fn load(dir: &Path) -> Self {
++        let targets = std::fs::read(dir.join("racing-programs.json")).ok()
++            .and_then(|bytes| serde_json::from_slice(&bytes).ok()).unwrap_or_default();
++        Self { targets, ..Self::default() }
++    }
++
++    pub fn tick(&mut self, visible: bool) -> bool {
++        if !visible || self.targets.is_empty() {
++            self.next = None;
++            return false;
++        }
++        if self.scan.as_ref().is_some_and(|s| s.is_finished()) {
++            let Ok(names) = self.scan.take().unwrap().join() else { return false };
++            let active = self.targets.iter().filter(|(_, exes)| exes.iter().any(|exe| names.contains(&exe.to_lowercase())))
++                .map(|(target, _)| target.clone()).collect::<HashSet<_>>();
++            if active != self.running {
++                self.running = active;
++                return true;
++            }
++        }
++        if self.scan.is_none() && self.next.is_none_or(|n| Instant::now() >= n) {
++            self.next = Some(Instant::now() + Duration::from_millis(1500));
++            self.scan = std::thread::Builder::new().name("program indicators".into()).spawn(|| {
++                use sysinfo::{ProcessRefreshKind, ProcessesToUpdate, System};
++                let mut sys = System::new();
++                sys.refresh_processes_specifics(ProcessesToUpdate::All, true, ProcessRefreshKind::nothing());
++                sys.processes().values().map(|p| p.name().to_string_lossy().to_lowercase()).collect()
++            }).ok();
++        }
++        false
++    }
++
++    pub fn mark(&self, id: &str, b: &super::Binding, look: &mut super::Look) {
++        if !id.starts_with("rd05/keys.") || look.badge.is_some() { return; }
++        let target = match b.action.as_str() {
++            "core.launch" => b.params["target"].as_str().unwrap_or_default(),
++            "net.simkit.streamdeck/net.simkit.streamdeck.application" => "simkit",
++            _ => return,
++        };
++        if self.running.contains(target) {
++            look.badge = Some("\u{200b}".into());
++            look.badge_color = Some("#14d970".into());
++        }
++    }
++}
++
++pub fn navigate(params: &Value, current: &str, ticks: i8) -> Option<String> {
++    let pages = params.get("dialPages")?.as_array()?;
++    if pages.is_empty() {
++        return None;
++    }
++    let parent = params["parents"][current].as_str().unwrap_or(current);
++    let pos = pages.iter().position(|p| p.as_str() == Some(parent)).unwrap_or(0);
++    let i = (pos as isize + ticks as isize).rem_euclid(pages.len() as isize);
++    Some(pages[i as usize].as_str()?.to_owned())
++}
++
++fn packet(dir: &Path, file: &str) -> Option<Value> {
++    let path = dir.join(file);
++    if std::fs::metadata(&path).ok()?.len() > 512000 {
++        return None;
++    }
++    serde_json::from_slice(&std::fs::read(path).ok()?).ok()
++}
++fn fresh(p: &Value, now: u64) -> bool {
++    p["expiresAt"].as_u64().is_some_and(|end| end > now && end <= now + 12000)
++}
++fn read_media(dir: &Path) -> Option<String> {
++    let now = SystemTime::now().duration_since(UNIX_EPOCH).ok()?.as_millis() as u64;
++    if let Some(p) = packet(dir, "masterhub-dial-osd.json").filter(|p| fresh(p, now)) {
++        return p["image"].as_str().filter(|s| images::safe_data_uri(s)).map(String::from);
++    }
++    let lease = packet(dir, "masterhub-now-playing-lease.json")?;
++    if lease["active"] != true || !fresh(&lease, now) {
++        return None;
++    }
++    let p = packet(dir, "masterhub-now-playing.json")?;
++    if p["id"] != lease["id"] {
++        return None;
++    }
++    p["image"].as_str().filter(|s| images::safe_data_uri(s)).map(String::from)
++}
++#[derive(Default)]
++pub struct Dial {
++    pub canvases: Value,
++    pub reading: Option<(Instant, String)>,
++    pub last_knob: Option<String>,
++    pub media: Option<String>,
++    pub page_since: Option<Instant>,
++    poll: Option<Instant>,
++}
++impl Dial {
++    pub fn load(dir: &Path) -> Self {
++        let canvases = std::fs::read(dir.join("racing-canvases.json")).ok().and_then(|v| serde_json::from_slice(&v).ok()).unwrap_or_default();
++        Self { canvases, ..Self::default() }
++    }
++    pub fn tick(&mut self, dir: &Path, enabled: bool) -> bool {
++        let mut dirty = false;
++        if self.page_since.is_some_and(|at| at.elapsed() >= Duration::from_secs(3)) {
++            self.page_since = None;
++            dirty = true;
++        }
++        if !enabled {
++            return dirty;
++        }
++        if self.poll.is_none_or(|t| t.elapsed() >= Duration::from_millis(125)) {
++            self.poll = Some(Instant::now());
++            let next = read_media(dir);
++            if next != self.media {
++                self.media = next;
++                dirty = true
++            }
++        }
++        dirty
++    }
++    pub fn picture<'a>(&'a self, params: &'a Value, page: &str) -> Option<&'a str> {
++        params.get("dialPages")?;
++        let canvas = &self.canvases;
++        let parent = params["parents"][page].as_str().unwrap_or("");
++        let img = canvas[page].as_str().or_else(|| canvas[parent].as_str())?;
++        if self.page_since.is_none()
++            && let Some(s) = self.media.as_deref()
++        {
++            return Some(s);
++        }
++        images::safe_data_uri(img).then_some(img)
++    }
++}
++#[cfg(test)]
++mod tests {
++    use super::*;
++    #[test]
++    fn plain_ffb_keeps_tenths_while_brightness_stays_whole() {
++        use super::super::{Look, render};
++        let look = Look::default();
++        for reading in ["12.7", "12.0", "NO SIM"] {
++            let svg = render::dial_readout_svg(&look, Some((Some(0.127), "FFB strength")), 0, Some(reading));
++            assert!(svg.contains(reading));
++        }
++        assert!(render::dial_svg(&look, Some((Some(0.4), "Brightness")), 0).contains(">40<"));
++    }
++    #[test]
++    fn nested_pages_wrap() {
++        let p = serde_json::json!({"dialPages":["","stream","audio"],"parents":{"extras":"","levels":"stream"}});
++        assert_eq!(navigate(&p, "extras", -1).unwrap(), "audio");
++        assert_eq!(navigate(&p, "levels", 2).unwrap(), "");
++        assert_eq!(navigate(&p, "", 1).unwrap(), "stream");
++        assert_eq!(navigate(&Value::Null, "", 1), None);
++    }
++}
+diff --git a/app/src-tauri/src/engine/render/dials.rs b/app/src-tauri/src/engine/render/dials.rs
+index bcfc268..2ea0539 100644
+--- a/app/src-tauri/src/engine/render/dials.rs
++++ b/app/src-tauri/src/engine/render/dials.rs
+@@ -18,6 +18,10 @@ pub fn calibration_dial_svg(name: &str, value: f32, step: usize, steps: usize, r
+ /// Dial screen: the binding's icon and label, or a value ring with a number while something is
+ /// being turned (`value` 0.0..=1.0, `caption` under it).
+ pub fn dial_svg(look: &Look, value: Option<(Option<f32>, &str)>, rotation: i32) -> String {
++    dial_readout_svg(look, value, rotation, None)
++}
++
++pub fn dial_readout_svg(look: &Look, value: Option<(Option<f32>, &str)>, rotation: i32, reading: Option<&str>) -> String {
+     use super::super::house::hue;
+     let label = look.label.as_deref().unwrap_or("").trim();
+     let icon_name = look.icon.as_deref().filter(|n| icon_svg(n).is_some());
+@@ -28,7 +32,7 @@ pub fn dial_svg(look: &Look, value: Option<(Option<f32>, &str)>, rotation: i32)
+             // "Music: muted" / "Music: wyciszone": the crossed speaker instead of a 0 (a 0 reads as a volume, not as "off")
+             let muted = caption.rsplit_once(": ").filter(|(_, w)| ["muted", "wyciszone"].contains(&w.to_lowercase().as_str()));
+             let icon = icon_name.map(|n| (n, ic.as_str()));
+-            faces::level(look, v, muted.map_or(caption, |(name, _)| name), icon, muted.map(|(_, word)| word), faces::hue(look, hue::SOUND), rotation)
++            faces::level_readout(look, v, muted.map_or(caption, |(name, _)| name), icon, muted.map(|(_, word)| word), faces::hue(look, hue::SOUND), rotation, reading)
+         }
+         None if !picture_as_icon(look) && look.image.as_deref().and_then(super::super::images::uri).is_some() => {
+             let (s, bg, fg) = (DIAL_PX as f32, color(look.bg.as_ref(), DEFAULT_BG), color(look.fg.as_ref(), DEFAULT_FG));
+diff --git a/app/src-tauri/src/engine/sdplugins.rs b/app/src-tauri/src/engine/sdplugins.rs
+index 9455fca..9f8ceaf 100644
+--- a/app/src-tauri/src/engine/sdplugins.rs
++++ b/app/src-tauri/src/engine/sdplugins.rs
+@@ -254,7 +254,7 @@ pub fn read(v: &Value, dir: &Path) -> Result<SdManifest, String> {
+     .find(|c| !c.is_empty())
+     .ok_or("no CodePath")?;
+     let platforms = v.get("OS").and_then(Value::as_array).map(|a| a.iter().filter_map(|o| o["Platform"].as_str().map(str::to_string)).collect()).unwrap_or_default();
+-    let node = v.get("Nodejs").is_some_and(Value::is_object) || [".js", ".mjs", ".cjs"].iter().any(|e| code_path.ends_with(e));
++    let node = (!code_path.ends_with(".exe") && v.get("Nodejs").is_some_and(Value::is_object)) || [".js", ".mjs", ".cjs"].iter().any(|e| code_path.ends_with(e));
+     let inspector = Some(s("PropertyInspectorPath")).filter(|p| !p.is_empty());
+     let actions = v
+         .get("Actions")
+@@ -321,6 +321,7 @@ pub fn to_manifest(sd: SdManifest) -> Manifest {
+             if a.encoder {
+                 inputs.push(InputKind::Turn);
+             }
++            if a.uuid=="com.kylemcd.wavelink.channel" { inputs.push(InputKind::Slide); }
+             ManifestAction { id: a.uuid.clone(), name: a.name.clone(), description: a.tooltip.clone(), icon: a.icon.clone().unwrap_or_default(), inputs, params: Vec::new() }
+         })
+         .collect();
+@@ -566,6 +567,10 @@ pub fn outgoing(m: &Value) -> Option<Value> {
+             payload["titleParameters"] = json!({"fontFamily": "", "fontSize": 9, "fontStyle": "", "fontUnderline": false, "showTitle": shows_title(&format!("x/{action}")), "titleAlignment": "bottom", "titleColor": "#ffffff"});
+             "titleParametersDidChange"
+         }
++        ("slide", _) if action=="com.kylemcd.wavelink.channel" => {
++            payload["value"]=m["value"].clone();
++            "slide"
++        }
+         ("keyDown", "Encoder") => "dialDown",
+         ("keyUp", "Encoder") => "dialUp",
+         ("keyDown", _) => "keyDown",
+@@ -654,6 +659,10 @@ pub fn incoming(plugin: &str, dir: &Path, m: &Value, shown: Option<&(String, Str
+                 .collect()
+         }
+         "getGlobalSettings" => vec![Incoming::Reply(json!({"event": "didReceiveGlobalSettings", "id": m["id"], "payload": {"settings": global(plugin)}}))],
++        // Only allow the active Wave Link binding to set its own physical fader LED.
++        "setFeedback" if plugin == "com.kylemcd.wavelink" && context.starts_with("faders.") && p.get("hubdeckLed").is_some() => {
++            vec![Incoming::Engine(json!({"event":"setLed","context":context,"color":p["hubdeckLed"]}))]
++        }
+         "setFeedback" => {
+             // pictures in a layout (`icon`, a cover...) as data URIs HubDeck can draw
+             let mut f = p.clone();
+diff --git a/app/src-tauri/src/engine/steel.rs b/app/src-tauri/src/engine/steel.rs
+index abee6ad..ae48def 100644
+--- a/app/src-tauri/src/engine/steel.rs
++++ b/app/src-tauri/src/engine/steel.rs
+@@ -497,6 +497,10 @@ pub fn ground(look: &Look) -> Option<&str> {
+ }
+ 
+ pub fn level(renderer: &Renderer, l: &Level) -> String {
++    level_readout(None, renderer, l)
++}
++
++pub fn level_readout(reading: Option<&str>, renderer: &Renderer, l: &Level) -> String {
+     let red = 352.0;
+     // the shutter: 0 open, 1 shut; the lamps go out before it shuts and come back as it opens
+     let t = l.since_mute;
+@@ -544,8 +548,8 @@ pub fn level(renderer: &Renderer, l: &Level) -> String {
+     };
+     if !dark {
+         // what the hand has set, so every notch counts at once
+-        let digits = ((wanted * 100.0).round() as i32).to_string();
+-        let (px, y) = if digits.len() == 3 { (76.0, 144.0) } else { (84.0, 147.0) };
++        let digits = reading.map(str::to_owned).unwrap_or_else(|| ((wanted * 100.0).round() as i32).to_string());
++        let (px, y) = if reading.is_some() { ((220.0 / digits.len().max(3) as f32).min(63.0), 138.0) } else if digits.len() == 3 { (76.0, 144.0) } else { (84.0, 147.0) };
+         body += &text(C - 1.0, y, px, "#ffffff", 1.0, 500, &digits);
+         body += &name(171.0, 18.0, 1.0);
+     }
+diff --git a/app/src-tauri/src/engine/turning.rs b/app/src-tauri/src/engine/turning.rs
+index 1bc5eae..595a9d6 100644
+--- a/app/src-tauri/src/engine/turning.rs
++++ b/app/src-tauri/src/engine/turning.rs
+@@ -284,18 +284,53 @@ impl Worker {
+             .collect()
+     }
+ 
+-    /// The page a turn came to, said on the dial with its neighbours. `step`: the way through the pages.
+-    pub(super) fn page_turned(&mut self, hub: usize, step: i32) {
+-        let (pages, at) = {
++    fn page_items(&self, hub: usize) -> Option<(Vec<steel::Item>, usize)> {
++        Some({
+             let s = self.lock();
+-            let Some(p) = s.on_hub(hub) else { return };
++            let p = s.on_hub(hub)?;
+             let main = Words::of(&s.store.settings.language).pick("Main", "Główna", "メイン");
+-            (page_names(p, main), s.of(hub).page.as_ref().and_then(|id| p.pages.iter().position(|x| x.id == *id)).map_or(0, |i| i + 1))
+-        };
+-        self.feedback = Some((Feedback { value: None, caption: pages[at].0.clone() }, Instant::now()));
++            let names = page_names(p, main);
++            let current = s.of(hub).page.as_deref().unwrap_or("");
++            let pos = |id: &str| p.pages.iter().position(|x| x.id == id).map_or(0, |i| i + 1);
++            let dial = p.controls.get("dial");
++            let parent = dial.and_then(|b| b.params["parents"][current].as_str()).unwrap_or(current);
++            if let Some(order) = dial.and_then(|b| b.params["dialPages"].as_array())
++                && let Some(at) = order.iter().position(|id| id.as_str() == Some(parent)) {
++                // A child occupies its parent's slot until the next turn.
++                let items = order.iter().enumerate().map(|(i, id)| {
++                    let id = if i == at { current } else { id.as_str().unwrap_or("") };
++                    let (name, icon) = &names[pos(id)];
++                    let mut entry = item(name.clone(), icon, house::hue::NAV);
++                    if p.id == "racing-desk-masterhub"
++                        && let Some(uri) = self.racing.canvases["marks"][id].as_str()
++                        && super::images::safe_data_uri(uri)
++                    {
++                        if id.is_empty() { entry.name = "Racing".into(); }
++                        entry.mark = format!(r#"<image href="{uri}" x="12" y="12" width="144" height="144"/>"#);
++                    }
++                    entry
++                }).collect::<Vec<_>>();
++                (items, at)
++            } else {
++                (names.into_iter().map(|(name, icon)| item(name, &icon, house::hue::NAV)).collect(), pos(current))
++            }
++        })
++    }
++
++    pub(super) fn resting_page(&self, hub: usize, look: &Look, rotation: i32) -> Option<String> {
++        let (items, at) = self.page_items(hub)?;
++        let edge = if self.steel_face() { steel::Edge::Fluted } else { steel::Edge::Smooth };
++        Some(steel::choice(&self.renderer, &steel::Choice {
++            edge, items: &items, ground: steel::ground(look), at: at as f32,
++            chosen: at, since: 3.0, speed: 0.0, rotation,
++        }))
++    }
++
++    pub(super) fn page_turned(&mut self, hub: usize, step: i32) {
++        let Some((pages, at)) = self.page_items(hub) else { return };
++        self.feedback = Some((Feedback { value: None, caption: pages[at].name.clone() }, Instant::now()));
+         self.dial_dirty = true;
+-        let items = pages.into_iter().map(|(name, icon)| item(name, &icon, house::hue::NAV)).collect();
+-        self.chose(Picked { at, names: Vec::new(), step }, items);
++        self.chose(Picked { at, names: Vec::new(), step }, pages);
+     }
+ 
+     /// The sources of a monitor.
+@@ -320,8 +355,9 @@ impl Worker {
+     /// The face of a level on the dial `dial`: in steel, or the plain one when that is chosen in Look. `by_hand`: it is turned now.
+     #[allow(clippy::too_many_arguments)]
+     pub(super) fn level_svg(&mut self, dial: &str, look: &Look, value: f32, caption: &str, by_hand: bool, rotation: i32, now: Instant) -> String {
++        let reading = self.racing.reading.as_ref().filter(|(at, _)| by_hand && self.feedback.as_ref().is_some_and(|(_, t)| t == at)).map(|(_, s)| s.as_str());
+         if !self.steel_face() {
+-            return render::dial_svg(look, Some((Some(value), caption)), rotation);
++            return render::dial_readout_svg(look, Some((Some(value), caption)), rotation, reading);
+         }
+         let (name, muted) = who(caption);
+         let value = match self.turning.back {
+@@ -351,7 +387,8 @@ impl Worker {
+         self.turning.moves |= soft.moves(now);
+         let soft = soft.clone();
+         let word = Words::of(&self.lock().store.settings.language).pick("muted", "wyciszone", "ミュート");
+-        steel::level(
++        steel::level_readout(
++            reading,
+             &self.renderer,
+             &steel::Level {
+                 name,

@@ -26,3 +26,33 @@ test('native browser launcher keeps icon, process and target in sync with Zen av
   assert.match(image, />Zen</);
   assert.doesNotMatch(image, /Firefox/);
 });
+
+test('Programs uses installed art and routes the former Stream Deck key to HubDeck', t => {
+  const local = fs.mkdtempSync(path.join(os.tmpdir(), 'deck-icons-'));
+  t.after(() => fs.rmSync(local, { recursive: true, force: true }));
+  const target = path.join(local, 'HubDeck', 'hubdeck.exe');
+  const icon = path.join(local, 'Programs', 'iracing-screenshot-tool', 'resources', 'icon.png');
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.mkdirSync(path.dirname(icon), { recursive: true });
+  fs.writeFileSync(target, '');
+  const { Resvg } = require('../opendeck-wave-link/node_modules/@resvg/resvg-js');
+  const logo = color => new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><rect width="32" height="32" fill="${color}"/></svg>`).render().asPng();
+  fs.writeFileSync(icon, logo('red'));
+  const hubIcon = path.join(local, 'hub.png');
+  fs.writeFileSync(hubIcon, logo('blue'));
+  const hub = { action: 'core.launch', params: { target: 'Stream Deck.lnk' } };
+  const shot = { action: 'core.launch', params: { target: 'shot.lnk' } };
+  const controls = { 'rd05/keys.14': hub, 'rd05/keys.6': shot };
+  const indicators = { 'Stream Deck.lnk': ['StreamDeck.exe'], 'shot.lnk': ['iRacing Screenshot Tool.exe'] };
+  const apply = () => require('./program-tiles.cjs')(controls, indicators, local, hubIcon, local);
+  apply();
+  assert.equal(hub.params.target, target);
+  assert.deepEqual(indicators[target], ['hubdeck.exe']);
+  assert.equal(indicators['Stream Deck.lnk'], undefined);
+  assert.equal(shot.params.target, 'shot.lnk');
+  const before = shot.look.image;
+  fs.writeFileSync(icon, logo('green'));
+  apply();
+  assert.notEqual(shot.look.image, before);
+  for (const key of [hub, shot]) assert.ok(fs.existsSync(path.join(local, 'images', key.look.image)));
+});

@@ -153,6 +153,7 @@ for (const name of ordered) {
     controls[id] = convert(key, picture(name, key));
   });
 }
+require('./program-tiles.cjs')(controls, indicators, out, currentApps.hubDeckIcon);
 const wave = 'com.kylemcd.wavelink.sdPlugin';
 const lights = read(join(od, 'plugins', wave, 'masterhub-lighting.json'));
 function hex(rgb) {

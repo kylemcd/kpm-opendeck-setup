@@ -2,6 +2,10 @@
 
 This Windows setup moves the MasterHUB controls from OpenDeck to HubDeck. The Stream Deck XL stays in OpenDeck. HubDeck owns the hardware directly. Do not run both hardware drivers together.
 
+## Plugin-based upgrades
+
+[The Racing Desk plugin and update procedure](RACING-DESK.md) cover the separately tested migration. Use `update-racing.ps1` to build and test new releases privately. The remaining sections describe the original full-patch installation and its rollback path.
+
 ## Controls
 
 The large dial uses HubDeck’s Next Page action with a custom rotation list and press shortcut. Turning from a child page starts from its parent. Turn the large dial to cycle through Racing, Streaming, Audio, Replay, Programs and Tools. Press to return to Racing. Predictions and Racing extras open from Racing, Cameras from Replay, and Stream levels from Streaming. Each child page has a return button. Predictions returns to Racing with a native page action. The original plugin’s picker-specific Back behavior is not part of that button.
@@ -9,6 +13,8 @@ The large dial uses HubDeck’s Next Page action with a custom rotation list and
 The blue knob adjusts the configured Sim Kit light in five-point steps and toggles power on press. Green controls AMPDeck+ playback. Yellow adjusts FFB through the two existing SimHub roles and shows strength on press. Both Plain and Steel display FFB strength to one decimal place and brightness as a whole number. The dial then restores the active song or page selector. The five Wave Link faders use absolute positions. Two roller bindings adjust the saved mixes when their module is attached.
 
 The Programs page keeps the official Sim Kit action in the first slot. The other 14 keys use HubDeck’s Open action with local shortcuts, executables or Windows Store IDs. The converter stores individual key pictures in the HubDeck images directory. The custom Programs plugin and its hold-to-quit gesture are no longer used on this page.
+
+With hubDeckIcon set in the apps file, the converter replaces the last Stream Deck shortcut with the installed HubDeck app. A double press hides the window in the tray so the deck keeps working. The iRacing Screenshot Tool key uses the camera logo from its installed resources when available.
 
 The converter replaces the standard Firefox shortcut with Zen Browser when it finds `zen.exe` in the local apps list or the default Program Files folder. It uses Zen’s installed logo and keeps Firefox when Zen is unavailable.
 
@@ -34,7 +40,7 @@ The host restores the fader module’s hardware brightness to 100% when it conne
 
 Page icons come from the official Sim Kit plugin’s `artwork.json`. The dial keeps HubDeck’s selector visible at rest, with the current page centered between its neighbors. Each child page takes its parent’s spot. An active song returns three seconds after navigation. The converter also saves full-color fallback images for older builds. Run `npm ci --prefix ../opendeck-wave-link` from this directory to install the SVG renderer before converting. The glyph mapping lives in `page-icons.cjs`. To refresh the artwork, quit HubDeck and copy only the newly staged `racing-canvases.json` into the backed-up HubDeck data directory, then restart HubDeck.
 
-Use PowerShell 7, Git, Node 22 or newer, pnpm, stable Rust with the Windows MSVC toolchain, Visual Studio C++ build tools, and WebView2. The patch targets [HubDeck v1.1.1](https://github.com/Przemotar/hubdeck/tree/v1.1.1), revision 610bcc8921a9169d353a41b4bc30fcf9a010cbb9. Upstream is dual-licensed MIT or Apache-2.0. Keep its notices and licenses with distributions. The setup repository stores the local patch and conversion code. Obtain the application and third-party plugins separately.
+Use PowerShell 7, Git, Node 22 or newer, pnpm, stable Rust with the Windows MSVC toolchain, Visual Studio C++ build tools, and WebView2. The patch targets [HubDeck v1.1.2](https://github.com/Przemotar/hubdeck/tree/v1.1.2), revision 83063a7b51493620ae409053e7e478be15631df8. Upstream is dual-licensed MIT or Apache-2.0. Keep its notices and licenses with distributions. The setup repository stores the local patch and conversion code. Obtain the application and third-party plugins separately.
 
 Run from this directory. Use a new private folder outside Git. The staging folder includes local app paths, plugin credentials, artwork and executables. Keep all generated files local.
 
@@ -42,7 +48,7 @@ Run from this directory. Use a new private folder outside Git. The staging folde
 $private = Join-Path $env:LOCALAPPDATA ("RacingDesk-" + (Get-Date -Format yyyyMMdd-HHmmss))
 New-Item -ItemType Directory $private
 ./build.ps1 -Source "$private/source"
-$apps = @{}
+$apps = @{ hubDeckIcon = "$private/source/app/src-tauri/icons/build/hubdeck-win-256.png" }
 Get-Process ChatGPT,Elgato.WaveLink,zen -ErrorAction SilentlyContinue |
   Where-Object Path | ForEach-Object { $apps[(Split-Path $_.Path -Leaf)] = $_.Path }
 $apps | ConvertTo-Json | Set-Content "$private/apps.json"

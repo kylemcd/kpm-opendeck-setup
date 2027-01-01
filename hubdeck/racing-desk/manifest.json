@@ -1,0 +1,46 @@
+{
+  "id": "com.kylemcd.racingdesk",
+  "name": "Racing Desk",
+  "version": "1.0.0",
+  "command": "node desk.cjs",
+  "permissions": [
+    "files",
+    "processes",
+    "network"
+  ],
+  "actions": [
+    {
+      "id": "windows",
+      "name": "Restore desktop windows",
+      "inputs": ["press"]
+    },
+    {
+      "id": "pages",
+      "name": "Racing Desk page dial",
+      "icon": "layout-grid",
+      "inputs": [
+        "press",
+        "turn"
+      ]
+    },
+    {
+      "id": "channel",
+      "name": "Wave Link absolute fader",
+      "inputs": [
+        "slide"
+      ],
+      "params": [
+        {
+          "key": "targetId",
+          "label": "Channel ID",
+          "type": "text"
+        },
+        {
+          "key": "mixId",
+          "label": "Mix ID",
+          "type": "text"
+        }
+      ]
+    }
+  ]
+}
